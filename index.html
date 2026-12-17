@@ -1,1151 +1,894 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Math Money Game</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+    <meta charset="utf-8">
+    <title>Blocky Zombie Survival</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background-color: #e0f7fa;
-            text-align: center;
-            padding: 20px;
-        }
-        .card {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            display: inline-block;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            max-width: 100%;
-            box-sizing: border-box;
-            position: relative;
-            z-index: 2;
-        }
-        button {
-            padding: 10px 20px;
-            font-size: 16px;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-        input {
-            padding: 8px;
-            font-size: 16px;
-            margin: 5px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-        }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 8px;
-            font-size: 14px;
-        }
-        th {
-            background-color: #f2f2f2;
-        }
-        #robot-container {
-            margin: 15px auto;
-            display: none;
-        }
-        #robot-img {
-            width: 80px;
-            height: 80px;
-            background-color: #b0bec5;
-            border-radius: 10px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
+            background-color: #111;
             color: white;
-            font-weight: bold;
-        }
-        .page {
-            display: none;
-        }
-        .page.active {
-            display: block;
-        }
-
-        #menu-page {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-color: #2b2b2b;
-            background-image: 
-                linear-gradient(rgba(0,0,0,0.3) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0,0,0,0.3) 1px, transparent 1px);
-            background-size: 32px 32px;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            z-index: 10;
-        }
-        #menu-page.active {
-            display: flex;
-        }
-        .minecraft-menu-container {
             text-align: center;
-            width: 400px;
-            max-width: 90%;
-            z-index: 2;
-            margin-bottom: 120px;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            overflow: hidden;
+            user-select: none;
         }
-        .minecraft-title {
-            color: #ffffff;
-            font-size: 36px;
-            font-weight: bold;
-            text-shadow: 4px 4px #000000;
-            margin-bottom: 30px;
-            letter-spacing: 2px;
-        }
-        .minecraft-btn {
-            background-color: #727272;
-            color: #ffffff;
-            border: 3px solid #1f1f1f;
-            border-top-color: #a8a8a8;
-            border-left-color: #a8a8a8;
-            padding: 12px;
-            font-size: 18px;
-            font-weight: bold;
-            width: 100%;
-            margin-bottom: 10px;
-            cursor: pointer;
-            box-shadow: inset 0 2px 0 rgba(255,255,255,0.2);
-            text-shadow: 2px 2px #000000;
-        }
-        .minecraft-btn:hover {
-            background-color: #8a8a8a;
-            border-color: #3b3b3b;
-            border-top-color: #c6c6c6;
-            border-left-color: #c6c6c6;
-            color: #ffff55;
-        }
-
-        #sitting-player {
+        #hud {
             position: absolute;
-            bottom: 10px;
+            top: 10px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            text-shadow: 1px 1px black;
+            pointer-events: none;
+        }
+        #hotbar {
+            position: absolute;
+            bottom: 65px;
             left: 50%;
             transform: translateX(-50%);
-            font-size: 160px;
-            z-index: 1;
-            user-select: none;
-            filter: drop-shadow(0 15px 15px rgba(0,0,0,0.6));
+            display: flex;
+            gap: 8px;
+            z-index: 15;
+            pointer-events: none;
+        }
+        .hotbar-slot {
+            position: relative;
+            width: 58px;
+            height: 58px;
+            background: rgba(30, 30, 30, 0.85);
+            border: 3px solid #ddd;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(0,0,0,0.7);
+        }
+        .wood-icon {
+            width: 22px;
+            height: 22px;
+            background: #9c6b3f;
+            border: 2px solid #5c3c1e;
+            margin-bottom: 3px;
+        }
+        #woodCount {
+            position: absolute;
+            bottom: 3px;
+            right: 5px;
+            font-size: 12px;
+            color: #ffd700;
+            text-shadow: 1px 1px black;
+        }
+        #openShopPrompt {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            pointer-events: none;
+            display: none;
+        }
+        #tabletShop {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #2b2b2b;
+            border: 6px solid #4a4a4a;
+            border-radius: 12px;
+            padding: 20px;
+            width: 340px;
+            max-height: 80vh;
+            overflow-y: auto;
+            text-align: left;
+            display: none;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+            z-index: 30;
+        }
+        #tabletShop h2 {
+            margin-top: 0;
+            text-align: center;
+            color: #ffd700;
+            font-size: 20px;
+        }
+        .shop-item {
+            background: #3c3c3c;
+            border: 2px solid #555;
+            padding: 8px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        button {
+            font-size: 13px;
+            padding: 6px 10px;
+            cursor: pointer;
+            background: #5a5a5a;
+            color: white;
+            border: 1px solid white;
+            border-radius: 4px;
+            margin-top: 5px;
+            width: 100%;
+        }
+        button:hover {
+            background: #7a7a7a;
+        }
+        #crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 20px;
+            pointer-events: none;
+        }
+        #pauseScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            font-size: 32px;
+            font-weight: bold;
+            z-index: 20;
+            pointer-events: none;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
         }
     </style>
 </head>
 <body>
 
-    <!-- MAIN MENU PAGE -->
-    <div id="menu-page" class="page active">
-        <div class="minecraft-menu-container">
-            <div class="minecraft-title">Math Money Game</div>
-            <button class="minecraft-btn" onclick="switchPage('game-page')">Play Game</button>
-            <button class="minecraft-btn" onclick="switchPage('challenges-page')">Challenges</button>
-            <button class="minecraft-btn" onclick="switchPage('settings-page')">Settings</button>
-            <button class="minecraft-btn" id="menu-auth-btn" onclick="handleMenuAuthClick()" style="background-color: #2196f3;">Sign In / Create Account</button>
-        </div>
-        <div id="sitting-player" title="Huge Sitting Player Playing Game">🧎🎮💻</div>
+    <div id="crosshair">+</div>
+    <div id="openShopPrompt">Press <b>B</b> Shop | <b>Right-Click</b> Place Wood | <b>Left-Click</b> Break Wood</div>
+    <div id="pauseScreen">PAUSED - Click screen to resume</div>
+
+    <div id="hud">
+        Life: <span id="lifeNum">10</span> |
+        Stage: <span id="stageNum">1</span> |
+        Zombies: <span id="zombieCount">5</span> |
+        Coins: <span id="coins">0</span> |
+        Sword: <span id="swordName">Wooden Sword</span>
     </div>
 
-    <!-- AUTH / LOGIN PAGE -->
-    <div id="auth-page" class="page">
-        <div class="card">
-            <h1>Save to Account</h1>
-            <p>Enter a username and password to save your progress!</p>
-            <input type="text" id="username" placeholder="Username"><br>
-            <input type="password" id="password" placeholder="Password"><br>
-            <button onclick="signUp()" style="background-color: #2196f3; color: white;">Sign Up</button>
-            <button onclick="signIn()" style="background-color: #4caf50; color: white;">Sign In</button>
-            <p id="auth-status" style="color: red;"></p>
-            <br>
-            <button onclick="switchPage('menu-page')">Back to Menu</button>
+    <div id="hotbar">
+        <div class="hotbar-slot" title="Right-Click Place Wood / Left-Click Break Wood">
+            <div class="wood-icon"></div>
+            <span>Wood</span>
+            <span id="woodCount">0</span>
         </div>
     </div>
 
-    <!-- SETTINGS PAGE -->
-    <div id="settings-page" class="page">
-        <div class="card">
-            <h1>Settings</h1>
-            <p>
-                <label for="cheats-toggle">Cheats:</label>
-                <input type="checkbox" id="cheats-toggle" onchange="toggleCheats()" style="transform: scale(1.5); margin-left: 10px;">
-            </p>
-            <br>
-            <button onclick="switchPage('menu-page')">Back to Menu</button>
+    <div id="tabletShop">
+        <h2>📱 Survival Tablet</h2>
+        <div style="text-align: center; margin-bottom: 10px; font-weight: bold; color: #00ffcc;">
+            Coins: <span id="tabletCoins">0</span>
         </div>
+
+        <div class="shop-item">
+            <span>Camera Perspective</span>
+            <button id="viewToggleBtn">Switch to 3rd Person</button>
+        </div>
+
+        <div class="shop-item">
+            <span id="currentSwordText">Sword: Wooden Sword (Dmg: 1)</span>
+            <button id="buySwordBtn">Buy Stone Sword (10 Coins)</button>
+        </div>
+
+        <div class="shop-item">
+            <span>Wood Block (+1 in Hotbar, Right-Click to Place)</span>
+            <button id="buyWoodBtn">Buy 1 Wood (5 Coins)</button>
+        </div>
+
+        <div class="shop-item">
+            <span id="tntText">TNT Level 1 (Radius: 6.5)</span>
+            <button id="buyTntBtn">Place TNT (50 Coins)</button>
+            <button id="upgradeTntBtn">Upgrade TNT Radius (40 Coins)</button>
+        </div>
+
+        <div class="shop-item">
+            <span>Super Jump (Press Q to Jump High)</span>
+            <button id="buySuperJumpBtn">Buy Super Jump (10 Coins)</button>
+        </div>
+
+        <div class="shop-item">
+            <span>Invisibility (Press T to Hide)</span>
+            <button id="buyInvisibilityBtn">Buy Invisibility (20 Coins)</button>
+        </div>
+
+        <button id="closeShopBtn" style="background: #a93226; margin-top: 10px;">Close Tablet</button>
     </div>
 
-    <!-- CHALLENGES MENU PAGE -->
-    <div id="challenges-page" class="page">
-        <div class="card">
-            <h1>Challenges</h1>
-            <p>Select a challenge to test your skills:</p>
-            <button onclick="startFiveMinuteChallenge()" style="background-color: #2196f3; color: white;">Five-Minute Challenge</button><br><br>
-            <button onclick="startThreeMinuteChallenge()" style="background-color: #e91e63; color: white;">3-Min Challenge (Cost: 1,000,000,000,000,000 Coins)</button><br><br>
-            <button onclick="switchPage('menu-page')">Back to Menu</button>
-        </div>
-    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-    <!-- CHALLENGE GAME PAGE -->
-    <div id="challenge-game-page" class="page">
-        <div class="card">
-            <h1>Challenge</h1>
-            <p>Time Left: <span id="challenge-timer">5:00</span></p>
-            <p>Questions Correct: <span id="challenge-correct">0</span> / 10</p>
-            
-            <h3 id="challenge-question">Press Start Timer when ready!</h3>
-            
-            <input type="number" id="challenge-answer" placeholder="Your answer" disabled>
-            <br>
-            <button id="start-timer-btn" onclick="beginChallengeTimer()" style="background-color: #4caf50; color: white;">Start Timer</button>
-            <button id="challenge-submit-btn" onclick="checkChallengeAnswer()" style="display:none;">Submit</button>
-            
-            <br><br>
-            <button id="challenge-back-btn" onclick="switchPage('challenges-page')">Back to Challenges</button>
-        </div>
-    </div>
+    <script>
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x7ec0ee);
 
-    <!-- WORLDS PAGE -->
-    <div id="worlds-page" class="page">
-        <div class="card">
-            <h1>Worlds Menu</h1>
-            <p>Select a world to teleport to:</p>
-            
-            <div style="border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; border-radius: 5px;">
-                <h3>World 1</h3>
-                <p id="world-1-indicator">You're here</p>
-                <button id="world-1-teleport-btn" onclick="teleportWorld(1)" style="display:none; background-color: #4caf50; color: white;">Teleport</button>
-            </div>
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
 
-            <div style="border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; border-radius: 5px;">
-                <h3>World 2 (Requires Wow Divine Level)</h3>
-                <p id="world-2-indicator">Teleport</p>
-                <button id="world-2-teleport-btn" onclick="teleportWorld(2)" style="background-color: #2196f3; color: white;">Teleport</button>
-            </div>
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+        scene.add(ambientLight);
 
-            <br>
-            <button onclick="switchPage('game-page')">Back to Game</button>
-        </div>
-    </div>
+        // Grass Arena Platform
+        const arenaGeo = new THREE.BoxGeometry(80, 1, 80);
+        const arenaMat = new THREE.MeshStandardMaterial({ color: 0x557a2b });
+        const arena = new THREE.Mesh(arenaGeo, arenaMat);
+        arena.position.set(0, -0.5, 0);
+        scene.add(arena);
 
-    <!-- ADMIN PANEL PAGE -->
-    <div id="admin-page" class="page">
-        <div class="card" style="width: 700px; max-width: 95%;">
-            <h1>Admin User Data</h1>
-            <p>List of all registered players in Supabase:</p>
-            <div style="max-height: 300px; overflow-y: auto;">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Username</th>
-                            <th>Coins</th>
-                            <th>Level</th>
-                            <th>Robots</th>
-                            <th>Upgrade</th>
-                            <th>Updated At</th>
-                        </tr>
-                    </thead>
-                    <tbody id="admin-table-body">
-                        <!-- Filled by JS -->
-                    </tbody>
-                </table>
-            </div>
-            <br>
-            <button onclick="switchPage('menu-page')">Back to Menu</button>
-        </div>
-    </div>
+        // Create Blocky Player (Steve Style)
+        const playerGroup = new THREE.Group();
 
-    <!-- MAIN GAME PAGE -->
-    <div id="game-page" class="page">
-        <div class="card">
-            <h1>Math Money Game</h1>
-            <p>Current World: <span id="current-world-display">1</span></p>
-            <p>Level: <span id="level">Noob</span></p>
-            <p>Coins: <span id="coins">0</span></p>
-            <p>Last Updated: <span id="updated-at">Never</span></p>
-            <p>Correct in current level: <span id="correctCount">0</span> / <span id="targetCount">2</span></p>
-            <p id="secret-robot-status" style="color: #e91e63; font-weight: bold; display: none;">Secret Robot Active! Time Left: <span id="secret-robot-timer">600</span>s</p>
-            
-            <h3 id="question">Loading question...</h3>
-            <h3 id="question2" style="display:none; color: #d32f2f;"></h3>
-            
-            <div id="robot-container">
-                <div id="robot-img">🤖</div>
-                <p><span id="robot-status">Robo-is thinking...</span> <span id="countdown">5</span>s</p>
-            </div>
+        const headMat = new THREE.MeshStandardMaterial({ color: 0xd8a078 });
+        const head = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.6), headMat);
+        head.position.y = 1.7;
+        playerGroup.add(head);
 
-            <input type="number" id="answer" placeholder="Your answer">
-            <br>
-            <button onclick="checkAnswer()">Submit</button>
+        const bodyMat = new THREE.MeshStandardMaterial({ color: 0x008b8b });
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.8, 0.3), bodyMat);
+        body.position.y = 1.1;
+        playerGroup.add(body);
 
-            <h3>Shop / Level Up</h3>
-            <div id="robot-shop-buttons" style="display: none;">
-                <button id="buy-robot-btn" onclick="buyRobot()">Buy Robo-Solver (5 Coins)</button><br>
-                <button id="upgrade-btn" onclick="buyUpgradedRobot()" style="display:none;">Upgrade Robot (10 Coins)</button><br>
-            </div>
+        const legMat = new THREE.MeshStandardMaterial({ color: 0x1c39bb });
+        const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), legMat);
+        leftLeg.position.set(-0.15, 0.4, 0);
+        const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), legMat);
+        rightLeg.position.set(0.15, 0.4, 0);
+        playerGroup.add(leftLeg);
+        playerGroup.add(rightLeg);
 
-            <button onclick="buyLevel('Pro', 100)">Buy Pro Level (100 Coins)</button><br>
-            <button onclick="buyLevel('God', 1000)">Buy God Level (1,000 Coins)</button><br>
-            <button onclick="buyLevel('Hacker', 1000000)">Buy Hacker Level (1,000,000 Coins)</button><br>
-            <button onclick="buyLevel('Rat Hacker', 100000000)">Buy Rat Hacker Level (100,000,000 Coins)</button><br>
-            <button onclick="buyLevel('Lion Hacker', 1000000000)">Buy Lion Hacker Level (1,000,000,000 Coins)</button><br>
-            <button onclick="buyLevel('Zombie Hacker', 100000000000)">Buy Zombie Hacker Level (100,000,000,000 Coins)</button><br>
-            <button onclick="buyLevel('Zombie Divine', 1000000000000)">Buy Zombie Divine Level (1 Trillion Coins)</button><br>
-            <button onclick="buyLevel('Wow Divine', 100000000000000)" id="wow-divine-btn">Buy Wow Divine Level (100 Trillion Coins)</button><br>
-            <button onclick="buyLevel('God Noob', 100000000000000000)" class="world2-level" style="display:none;">Buy God Noob Level (Cost: 100,000,000,000,000,000 Coins)</button><br>
-            <button onclick="buyLevel('God Pro', 1000000000000000000)" class="world2-level" style="display:none;">Buy God Pro Level (Cost: 1,000,000,000,000,000,000 Coins)</button>
-            
-            <br><br>
-            <button onclick="openWorldsMenu()" style="background-color: #9c27b0; color: white;">Worlds</button>
+        const swordGeo = new THREE.BoxGeometry(0.1, 1.0, 0.1);
+        const swordMat = new THREE.MeshStandardMaterial({ color: 0x8b5a2b });
+        const sword = new THREE.Mesh(swordGeo, swordMat);
+        sword.position.set(0.4, 1.1, 0.4);
+        sword.rotation.x = 0.3;
+        playerGroup.add(sword);
 
-            <br><br>
-            <button id="secret-menu-btn" onclick="openSecretMenu()" style="background-color: #cfd8dc; font-size: 14px;">Secret Level Menu</button>
+        playerGroup.position.set(0, 0, 0);
+        scene.add(playerGroup);
 
-            <div id="secret-menu" style="display:none; margin-top: 15px; border-top: 2px dashed #b0bec5; padding-top: 10px;">
-                <h4>Secret Level & Coin Changer</h4>
-                <select id="secret-level-select" style="padding: 5px; font-size: 14px;">
-                    <!-- Filled dynamically by JS based on world -->
-                </select>
-                <br>
-                <button onclick="applySecretLevel()" style="padding: 5px 10px; font-size: 14px; margin-top: 5px;">Change Level</button>
-                <br><br>
-                <input type="number" id="secret-coins-input" placeholder="Set coins amount" style="padding: 5px; font-size: 14px; width: 140px;">
-                <br>
-                <button onclick="applySecretCoins()" style="padding: 5px 10px; font-size: 14px; margin-top: 5px;">Set Coins</button>
-                <br><br>
-                <button onclick="spawnSecretRobot()" style="padding: 5px 10px; font-size: 14px; background-color: #e91e63; color: white;">Spawn Secret Robot Now</button>
-                <br><br>
-                <button id="admin-panel-btn" onclick="openAdminPanel()" style="padding: 5px 10px; font-size: 14px; background-color: #ff9800; color: white; display: none;">Open Admin Panel</button>
-            </div>
-
-            <br><br>
-            <button onclick="switchPage('menu-page')">Back to Menu</button>
-            <br>
-            <center>Version 23</center>
-        </div>
-    </div>
-
-    <!-- Main JS Script as a Module -->
-    <script type="module">
-        import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
-        const SUPABASE_URL = 'https://iksvxnqcfxpumcmkdqua.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_qaPdPXUWeVj9TH57pcGKrA_A9fi-aDt';
-
-        let supabase = null;
-        try {
-            supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        } catch (e) {
-            console.error("Supabase failed to initialize:", e);
-        }
-
-        let currentUser = null;
+        let life = 10;
+        let hurtCooldown = 0;
+        let stage = 1;
         let coins = 0;
-        let correctCount = 0;
-        let currentLevel = "Noob";
-        let currentWorld = 1;
-        let updatedAt = "Never";
-        let isAdmin = false;
-        let num1, num2, correctAnswer;
-        let num3, num4, correctAnswer2;
-        let robotActive = false;
-        let robotUpgraded = false;
-        let robotCount = 0;
-        let robotUpgradeLevel = 0;
-        let robotTimer = null;
-        let countdownTimer = null;
+        let swordLevel = 1;
+        let tntLevel = 1;
+        let woodCount = 0;
+        let woodBlocks = [];
+        let zombies = [];
+        let zombiesRemaining = 5;
+        let isThirdPerson = false;
+        let isPaused = false;
+        let isShopOpen = false;
 
-        let secretRobotActive = false;
-        let secretRobotInterval = null;
-        let secretRobotCountdownInterval = null;
-        let secretRobotTimeLeft = 600;
+        // Special Power-ups
+        let hasSuperJump = false;
+        let verticalVelocity = 0;
+        let isJumping = false;
 
-        let challengeCorrectCount = 0;
-        let challengeTimeLeft = 300;
-        let challengeTimerInterval = null;
-        let challengeNum1, challengeNum2, challengeCorrectAnswer;
+        let hasInvisibility = false;
+        let isInvisible = false;
 
-        function updateMenuAuthButton() {
-            let btn = document.getElementById("menu-auth-btn");
-            if (currentUser) {
-                btn.innerText = "Sign Out";
-                btn.style.backgroundColor = "#d32f2f";
+        // 31 Swords Definition
+        const swords = [
+            { name: "Wooden Sword", dmg: 1, color: 0x8b5a2b, cost: 0 },
+            { name: "Stone Sword", dmg: 2, color: 0x808080, cost: 10 },
+            { name: "Iron Sword", dmg: 4, color: 0xd8d8d8, cost: 25 },
+            { name: "Gold Sword", dmg: 7, color: 0xffd700, cost: 50 },
+            { name: "Diamond Sword", dmg: 12, color: 0x00ffff, cost: 90 },
+            { name: "Netherite Sword", dmg: 20, color: 0x333333, cost: 150 },
+            { name: "Emerald Sword", dmg: 35, color: 0x00a86b, cost: 250 },
+            { name: "Ruby Sword", dmg: 60, color: 0xe0115f, cost: 400 },
+            { name: "Sapphire Sword", dmg: 100, color: 0x0f52ba, cost: 650 },
+            { name: "Amethyst Sword", dmg: 160, color: 0x9966cc, cost: 1000 },
+            { name: "God Sword", dmg: 250, color: 0xff4500, cost: 1500 },
+            { name: "Copper Sword", dmg: 320, color: 0xb87333, cost: 2100 },
+            { name: "Obsidian Sword", dmg: 410, color: 0x1e142d, cost: 2800 },
+            { name: "Frost Sword", dmg: 520, color: 0x7df9ff, cost: 3600 },
+            { name: "Flame Sword", dmg: 650, color: 0xff5500, cost: 4500 },
+            { name: "Lightning Sword", dmg: 800, color: 0xfff700, cost: 5600 },
+            { name: "Shadow Sword", dmg: 980, color: 0x2b2d42, cost: 6800 },
+            { name: "Jade Sword", dmg: 1200, color: 0x00a36c, cost: 8200 },
+            { name: "Topaz Sword", dmg: 1450, color: 0xffc87c, cost: 9800 },
+            { name: "Cobalt Sword", dmg: 1750, color: 0x0047ab, cost: 11600 },
+            { name: "Titanium Sword", dmg: 2100, color: 0x878681, cost: 13600 },
+            { name: "Crystal Sword", dmg: 2500, color: 0xe0ffff, cost: 15800 },
+            { name: "Lava Sword", dmg: 2950, color: 0xcf1020, cost: 18200 },
+            { name: "Starlight Sword", dmg: 3450, color: 0xfffacd, cost: 21000 },
+            { name: "Void Sword", dmg: 4000, color: 0x120024, cost: 24000 },
+            { name: "Solar Sword", dmg: 4650, color: 0xffae00, cost: 27500 },
+            { name: "Lunar Sword", dmg: 5350, color: 0xc0c0ff, cost: 31500 },
+            { name: "Dragon Sword", dmg: 6150, color: 0x8b0000, cost: 36000 },
+            { name: "Phoenix Sword", dmg: 7050, color: 0xff6f00, cost: 41000 },
+            { name: "Titan Sword", dmg: 8100, color: 0x4682b4, cost: 47000 },
+            { name: "Omega Sword", dmg: 10000, color: 0xff00ff, cost: 55000 }
+        ];
+
+        const lifeNumEl = document.getElementById("lifeNum");
+        const stageNumEl = document.getElementById("stageNum");
+        const zombieCountEl = document.getElementById("zombieCount");
+        const coinsEl = document.getElementById("coins");
+        const tabletCoins = document.getElementById("tabletCoins");
+        const woodCountEl = document.getElementById("woodCount");
+        const swordNameEl = document.getElementById("swordName");
+        const currentSwordText = document.getElementById("currentSwordText");
+        const buySwordBtn = document.getElementById("buySwordBtn");
+        const buyWoodBtn = document.getElementById("buyWoodBtn");
+        const tntText = document.getElementById("tntText");
+        const buyTntBtn = document.getElementById("buyTntBtn");
+        const upgradeTntBtn = document.getElementById("upgradeTntBtn");
+        const buySuperJumpBtn = document.getElementById("buySuperJumpBtn");
+        const buyInvisibilityBtn = document.getElementById("buyInvisibilityBtn");
+        const viewToggleBtn = document.getElementById("viewToggleBtn");
+        const tabletShop = document.getElementById("tabletShop");
+        const openShopPrompt = document.getElementById("openShopPrompt");
+        const closeShopBtn = document.getElementById("closeShopBtn");
+        const crosshair = document.getElementById("crosshair");
+        const pauseScreen = document.getElementById("pauseScreen");
+
+        function updateUI() {
+            lifeNumEl.textContent = life;
+            coinsEl.textContent = coins;
+            tabletCoins.textContent = coins;
+            woodCountEl.textContent = woodCount;
+        }
+
+        function resetToStageOne() {
+            life = 10;
+            hurtCooldown = 0;
+            stage = 1;
+            playerGroup.position.set(0, 0, 0);
+            verticalVelocity = 0;
+            isJumping = false;
+
+            woodBlocks.forEach(b => scene.remove(b));
+            woodBlocks = [];
+
+            updateUI();
+            spawnStage();
+        }
+
+        const keys = { w: false, a: false, s: false, d: false };
+        const speed = 0.2;
+
+        let yaw = 0;
+        let pitch = 0;
+        let isPointerLocked = false;
+
+        renderer.domElement.addEventListener("mousedown", (e) => {
+            if (isShopOpen) return;
+
+            if (e.button === 0) {
+                if (!isThirdPerson && !isPointerLocked) {
+                    renderer.domElement.requestPointerLock();
+                    return;
+                }
+                if (!isPaused) {
+                    tryBreakWoodBlock();
+                }
+            } else if (e.button === 2 && !isPaused) {
+                placeWoodBlock();
+            }
+        });
+
+        window.addEventListener("contextmenu", (e) => {
+            e.preventDefault();
+        });
+
+        document.addEventListener("pointerlockchange", () => {
+            isPointerLocked = (document.pointerLockElement === renderer.domElement);
+            if (!isPointerLocked && !isThirdPerson && !isShopOpen) {
+                isPaused = true;
+                pauseScreen.style.display = "flex";
+                openShopPrompt.style.display = "none";
+            } else if (!isShopOpen) {
+                isPaused = false;
+                pauseScreen.style.display = "none";
+                openShopPrompt.style.display = "block";
+            }
+        });
+
+        document.addEventListener("mousemove", (e) => {
+            if (isPointerLocked && !isThirdPerson && !isPaused && !isShopOpen) {
+                yaw -= e.movementX * 0.003;
+                pitch -= e.movementY * 0.003;
+                pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, pitch));
+            }
+        });
+
+        function toggleCamera() {
+            isThirdPerson = !isThirdPerson;
+            if (isThirdPerson) {
+                document.exitPointerLock();
+                viewToggleBtn.textContent = "Switch to 1st Person";
+                playerGroup.visible = !isInvisible;
+                crosshair.style.display = "none";
+                openShopPrompt.style.display = "block";
             } else {
-                btn.innerText = "Sign In / Create Account";
-                btn.style.backgroundColor = "#2196f3";
+                viewToggleBtn.textContent = "Switch to 3rd Person";
+                playerGroup.visible = false;
+                crosshair.style.display = "block";
+                openShopPrompt.style.display = "none";
+                renderer.domElement.requestPointerLock();
             }
         }
 
-        function handleMenuAuthClick() {
-            if (currentUser) {
-                signOut();
-            } else {
-                switchPage('auth-page');
-            }
-        }
-
-        async function signUp() {
-            if (!supabase) return;
-            let username = document.getElementById("username").value;
-            let password = document.getElementById("password").value;
-            if (!username || !password) {
-                document.getElementById("auth-status").innerText = "Enter username and password!";
+        document.addEventListener("keydown", (e) => {
+            if (e.code === "F5") {
+                e.preventDefault();
+                toggleCamera();
                 return;
             }
-            let email = username + "@mygame.local";
-            let { data, error } = await supabase.auth.signUp({ email, password });
-            if (error) {
-                document.getElementById("auth-status").innerText = error.message;
-            } else {
-                currentUser = data.user;
-                if (!currentUser) {
-                    let signInRes = await supabase.auth.signInWithPassword({ email, password });
-                    currentUser = signInRes.data.user;
-                }
-                if (currentUser) {
-                    await supabase.from('player_data').insert([{ 
-                        user_id: currentUser.id, 
-                        username: username,
-                        coins: 0, 
-                        level: 'Noob', 
-                        is_administrator: false,
-                        robot_count: 0,
-                        robot_upgrade_level: 0
-                    }]);
 
-                    await loadPlayerData();
-                    alert("Account created and signed in!");
-                    updateMenuAuthButton();
-                    switchPage('menu-page');
+            if (e.code === "Escape") {
+                if (isShopOpen) {
+                    closeTabletShop();
+                    return;
+                }
+                keys.w = false;
+                keys.a = false;
+                keys.s = false;
+                keys.d = false;
+                if (!isThirdPerson) {
+                    isPaused = true;
+                    pauseScreen.style.display = "flex";
+                    openShopPrompt.style.display = "none";
+                }
+            }
+
+            if (e.code === "KeyB") {
+                if (isShopOpen) {
+                    closeTabletShop();
                 } else {
-                    alert("Sign up successful! Please sign in.");
-                    switchPage('auth-page');
+                    openTabletShop();
+                }
+            }
+
+            if (isPaused || isShopOpen) return;
+
+            if (e.key === 'w' || e.key === 'W') keys.w = true;
+            if (e.key === 'a' || e.key === 'A') keys.a = true;
+            if (e.key === 's' || e.key === 'S') keys.s = true;
+            if (e.key === 'd' || e.key === 'D') keys.d = true;
+
+            if (e.code === "Space") {
+                attackZombies();
+            }
+            if (e.code === "KeyE") {
+                placeTnt();
+            }
+            if ((e.code === "KeyQ") && hasSuperJump && !isJumping) {
+                verticalVelocity = 0.4;
+                isJumping = true;
+            }
+            if ((e.code === "KeyT") && hasInvisibility) {
+                isInvisible = !isInvisible;
+                playerGroup.visible = !isInvisible && isThirdPerson;
+            }
+        });
+
+        document.addEventListener("keyup", (e) => {
+            if (e.key === 'w' || e.key === 'W') keys.w = false;
+            if (e.key === 'a' || e.key === 'A') keys.a = false;
+            if (e.key === 's' || e.key === 'S') keys.s = false;
+            if (e.key === 'd' || e.key === 'D') keys.d = false;
+        });
+
+        function openTabletShop() {
+            isShopOpen = true;
+            isPaused = true;
+            tabletShop.style.display = "block";
+            openShopPrompt.style.display = "none";
+            document.exitPointerLock();
+            keys.w = keys.a = keys.s = keys.d = false;
+        }
+
+        function closeTabletShop() {
+            isShopOpen = false;
+            tabletShop.style.display = "none";
+            if (!isThirdPerson) {
+                renderer.domElement.requestPointerLock();
+            } else {
+                isPaused = false;
+                openShopPrompt.style.display = "block";
+            }
+        }
+
+        closeShopBtn.addEventListener("click", closeTabletShop);
+        viewToggleBtn.addEventListener("click", toggleCamera);
+
+        function placeWoodBlock() {
+            if (woodCount <= 0) return;
+
+            const lookDir = new THREE.Vector3();
+            camera.getWorldDirection(lookDir);
+
+            const horizDir = new THREE.Vector3(lookDir.x, 0, lookDir.z);
+            if (horizDir.lengthSq() < 0.0001) {
+                horizDir.set(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+            } else {
+                horizDir.normalize();
+            }
+
+            const blockSize = 2;
+            const targetX = playerGroup.position.x + horizDir.x * 3;
+            const targetZ = playerGroup.position.z + horizDir.z * 3;
+
+            const bx = Math.max(-38, Math.min(38, Math.round(targetX / blockSize) * blockSize));
+            const bz = Math.max(-38, Math.min(38, Math.round(targetZ / blockSize) * blockSize));
+            const by = 1;
+
+            const playerDistXZ = Math.hypot(bx - playerGroup.position.x, bz - playerGroup.position.z);
+            if (playerDistXZ < 1.2 && playerGroup.position.y < 1.8) return;
+
+            const exists = woodBlocks.some(b =>
+                Math.abs(b.position.x - bx) < 0.1 &&
+                Math.abs(b.position.z - bz) < 0.1
+            );
+            if (exists) return;
+
+            const woodGeo = new THREE.BoxGeometry(blockSize, blockSize, blockSize);
+            const woodMat = new THREE.MeshStandardMaterial({ color: 0x9c6b3f });
+            const woodMesh = new THREE.Mesh(woodGeo, woodMat);
+            woodMesh.position.set(bx, by, bz);
+
+            const edges = new THREE.EdgesGeometry(woodGeo);
+            const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x4a2e14 }));
+            woodMesh.add(line);
+
+            scene.add(woodMesh);
+            woodBlocks.push(woodMesh);
+
+            woodCount--;
+            updateUI();
+        }
+
+        function tryBreakWoodBlock() {
+            if (woodBlocks.length === 0) return;
+
+            const raycaster = new THREE.Raycaster();
+            raycaster.far = 8;
+            raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+
+            const hits = raycaster.intersectObjects(woodBlocks, false);
+            if (hits.length > 0) {
+                const hitBlock = hits[0].object;
+                const idx = woodBlocks.indexOf(hitBlock);
+                if (idx !== -1) {
+                    scene.remove(hitBlock);
+                    woodBlocks.splice(idx, 1);
+                    woodCount++;
+                    updateUI();
                 }
             }
         }
 
-        async function signIn() {
-            if (!supabase) return;
-            let username = document.getElementById("username").value;
-            let password = document.getElementById("password").value;
-            if (!username || !password) {
-                document.getElementById("auth-status").innerText = "Enter username and password!";
-                return;
-            }
-            let email = username + "@mygame.local";
-            let { data, error } = await supabase.auth.signInWithPassword({ email, password });
-            if (error) {
-                document.getElementById("auth-status").innerText = error.message;
-            } else {
-                currentUser = data.user;
-                await loadPlayerData();
-                alert("Signed in successfully!");
-                updateMenuAuthButton();
-                switchPage('menu-page');
-            }
+        function createMinecraftZombie() {
+            const zGroup = new THREE.Group();
+
+            const headMat = new THREE.MeshStandardMaterial({ color: 0x3b7a57 });
+            const head = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.6), headMat);
+            head.position.y = 1.7;
+            zGroup.add(head);
+
+            const bodyMat = new THREE.MeshStandardMaterial({ color: 0x224c5e });
+            const body = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.8, 0.3), bodyMat);
+            body.position.y = 1.1;
+            zGroup.add(body);
+
+            const armMat = new THREE.MeshStandardMaterial({ color: 0x3b7a57 });
+            const leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), armMat);
+            leftArm.position.set(-0.45, 1.2, -0.3);
+            leftArm.rotation.x = -Math.PI / 2;
+
+            const rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), armMat);
+            rightArm.position.set(0.45, 1.2, -0.3);
+            rightArm.rotation.x = -Math.PI / 2;
+
+            zGroup.add(leftArm);
+            zGroup.add(rightArm);
+
+            const legMat = new THREE.MeshStandardMaterial({ color: 0x323285 });
+            const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), legMat);
+            leftLeg.position.set(-0.15, 0.4, 0);
+            const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), legMat);
+            rightLeg.position.set(0.15, 0.4, 0);
+            zGroup.add(leftLeg);
+            zGroup.add(rightLeg);
+
+            return zGroup;
         }
 
-        async function signOut() {
-            if (supabase) {
-                await supabase.auth.signOut();
-            }
-            currentUser = null;
-            coins = 0;
-            currentLevel = "Noob";
-            currentWorld = 1;
-            updatedAt = "Never";
-            isAdmin = false;
-            correctCount = 0;
-            robotCount = 0;
-            robotUpgradeLevel = 0;
-            robotActive = false;
-            robotUpgraded = false;
-            document.getElementById("robot-container").style.display = "none";
-            document.getElementById("admin-panel-btn").style.display = "none";
-            updateDisplay();
-            alert("Signed out!");
-            updateMenuAuthButton();
-            switchPage('menu-page');
-        }
+        function spawnStage() {
+            zombies.forEach(z => scene.remove(z.mesh));
+            zombies = [];
 
-        async function loadPlayerData() {
-            if (!supabase || !currentUser) return;
-            let { data, error } = await supabase
-                .from('player_data')
-                .select('*')
-                .eq('user_id', currentUser.id)
-                .maybeSingle();
+            zombiesRemaining = 4 + stage * 2;
+            zombieCountEl.textContent = zombiesRemaining;
+            stageNumEl.textContent = stage;
 
-            if (data) {
-                coins = data.coins;
-                currentLevel = data.level;
-                isAdmin = data.is_administrator || false;
-                robotCount = data.robot_count || 0;
-                robotUpgradeLevel = data.robot_upgrade_level || 0;
-                updatedAt = data.updated_at ? new Date(data.updated_at).toLocaleString() : "Just now";
+            for (let i = 0; i < zombiesRemaining; i++) {
+                const zMesh = createMinecraftZombie();
+                zMesh.position.set((Math.random() - 0.5) * 70, 0, (Math.random() - 0.5) * 70);
+                scene.add(zMesh);
 
-                let isCheatsOn = document.getElementById("cheats-toggle").checked;
-                let maxRobots = currentWorld === 2 ? 50 : 5;
-                if (robotCount > 0 && isCheatsOn) {
-                    robotActive = true;
-                    document.getElementById("robot-container").style.display = "block";
-                    if (robotCount < maxRobots) {
-                        document.getElementById("buy-robot-btn").innerText = `Buy Robo-Solver (${robotCount}/${maxRobots}) (5 Coins)`;
-                    } else {
-                        document.getElementById("buy-robot-btn").innerText = "Max Robots Reached";
-                        document.getElementById("buy-robot-btn").disabled = true;
-                        document.getElementById("upgrade-btn").style.display = "inline-block";
-                    }
-                }
-                let maxUpgrades = currentWorld === 2 ? 50 : 5;
-                if (robotUpgradeLevel > 0 && isCheatsOn) {
-                    robotUpgraded = true;
-                    document.getElementById("robot-img").innerText = "😈";
-                    document.getElementById("robot-img").style.backgroundColor = "#b71c1c";
-                    document.getElementById("robot-status").innerText = `DESTRUCTION BOT (Lvl ${robotUpgradeLevel}/${maxUpgrades}) crushing...`;
-                    document.getElementById("upgrade-btn").style.display = "inline-block";
-                    let upgradeBtn = document.getElementById("upgrade-btn");
-                    if (robotUpgradeLevel < maxUpgrades) {
-                        upgradeBtn.innerText = `Upgrade Robot (${robotUpgradeLevel}/${maxUpgrades}) (10 Coins)`;
-                    } else {
-                        upgradeBtn.innerText = "Max Upgrade Reached";
-                        upgradeBtn.disabled = true;
-                    }
-                }
-            } else {
-                let username = currentUser.email ? currentUser.email.split('@')[0] : 'Unknown';
-                await supabase.from('player_data').insert([{ 
-                    user_id: currentUser.id, 
-                    username: username,
-                    coins: 0, 
-                    level: 'Noob', 
-                    is_administrator: false,
-                    robot_count: 0,
-                    robot_upgrade_level: 0
-                }]);
-                coins = 0;
-                currentLevel = 'Noob';
-                isAdmin = false;
-                robotCount = 0;
-                robotUpgradeLevel = 0;
-                updatedAt = "Just now";
-            }
-
-            if (isAdmin) {
-                document.getElementById("admin-panel-btn").style.display = "inline-block";
-            } else {
-                document.getElementById("admin-panel-btn").style.display = "none";
-            }
-
-            updateWorldsUI();
-            updateDisplay();
-        }
-
-        async function savePlayerData() {
-            if (!supabase || !currentUser) return;
-            let now = new Date();
-            let { error } = await supabase
-                .from('player_data')
-                .update({ 
-                    coins: coins, 
-                    level: currentLevel, 
-                    robot_count: robotCount,
-                    robot_upgrade_level: robotUpgradeLevel,
-                    updated_at: now 
-                })
-                .eq('user_id', currentUser.id);
-            if (!error) {
-                updatedAt = now.toLocaleString();
-                updateDisplay();
-            }
-        }
-
-        function updateDisplay() {
-            document.getElementById("coins").innerText = coins;
-            document.getElementById("level").innerText = currentLevel;
-            document.getElementById("current-world-display").innerText = currentWorld;
-            document.getElementById("updated-at").innerText = updatedAt;
-            document.getElementById("correctCount").innerText = correctCount;
-            document.getElementById("targetCount").innerText = getTargetCount();
-        }
-
-        function switchPage(pageId) {
-            if (pageId !== 'challenge-game-page') {
-                clearInterval(challengeTimerInterval);
-            }
-            if (pageId === 'game-page') {
-                generateQuestion();
-            }
-            
-            let pages = document.querySelectorAll('.page');
-            pages.forEach(p => p.classList.remove('active'));
-            document.getElementById(pageId).classList.add('active');
-        }
-
-        async function openAdminPanel() {
-            if (!supabase || !isAdmin) return;
-            let { data, error } = await supabase
-                .from('player_data')
-                .select('*');
-
-            let tbody = document.getElementById("admin-table-body");
-            tbody.innerHTML = "";
-
-            if (error) {
-                alert("Error loading admin data: " + error.message);
-                return;
-            }
-
-            if (data) {
-                data.forEach(row => {
-                    let tr = document.createElement("tr");
-                    tr.innerHTML = `
-                        <td>${row.username || 'Unknown'}</td>
-                        <td>${row.coins}</td>
-                        <td>${row.level}</td>
-                        <td>${row.robot_count || 0}</td>
-                        <td>${row.robot_upgrade_level || 0}</td>
-                        <td>${row.updated_at ? new Date(row.updated_at).toLocaleString() : 'N/A'}</td>
-                    `;
-                    tbody.appendChild(tr);
+                zombies.push({
+                    mesh: zMesh,
+                    hp: stage * 2,
+                    maxHp: stage * 2
                 });
             }
-
-            document.getElementById("secret-menu").style.display = "none";
-            switchPage('admin-page');
         }
 
-        function toggleCheats() {
-            let isChecked = document.getElementById("cheats-toggle").checked;
-            let robotShopDiv = document.getElementById("robot-shop-buttons");
+        function attackZombies() {
+            if (isPaused || isShopOpen) return;
+            let currentSword = swords[swordLevel - 1];
 
-            if (isChecked) {
-                robotShopDiv.style.display = "block";
-                if (robotCount > 0) {
-                    robotActive = true;
-                    document.getElementById("robot-container").style.display = "block";
+            for (let index = zombies.length - 1; index >= 0; index--) {
+                const z = zombies[index];
+                const dist = playerGroup.position.distanceTo(z.mesh.position);
+                if (dist < 3.0) {
+                    z.hp -= currentSword.dmg;
+                    if (z.hp <= 0) {
+                        scene.remove(z.mesh);
+                        zombies.splice(index, 1);
+                        coins += 5 + stage;
+                        updateUI();
+                        zombiesRemaining--;
+                        zombieCountEl.textContent = zombiesRemaining;
+
+                        if (zombiesRemaining === 0) {
+                            stage++;
+                            setTimeout(spawnStage, 1000);
+                            return;
+                        }
+                    }
                 }
-            } else {
-                robotShopDiv.style.display = "none";
-                robotActive = false;
-                robotUpgraded = false;
-                document.getElementById("robot-container").style.display = "none";
-                clearTimeout(robotTimer);
-                clearInterval(countdownTimer);
             }
         }
 
-        function getTargetCount() {
-            if (currentLevel === "Lion Hacker" || currentLevel === "Zombie Hacker" || currentLevel === "Zombie Divine" || currentLevel === "Wow Divine" || currentLevel === "God Noob" || currentLevel === "God Pro") {
-                return 10;
+        function placeTnt() {
+            if (isPaused || isShopOpen) return;
+            if (coins >= 50) {
+                coins -= 50;
+                updateUI();
+
+                const tntGroup = new THREE.Group();
+                const tntBodyMat = new THREE.MeshStandardMaterial({ color: 0xcc2222 });
+                const whiteStripeMat = new THREE.MeshStandardMaterial({ color: 0xdddddd });
+
+                const mainBlock = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.8, 0.8), tntBodyMat);
+                tntGroup.add(mainBlock);
+
+                const whiteBand = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.25, 0.82), whiteStripeMat);
+                tntGroup.add(whiteBand);
+
+                const fuseMat = new THREE.MeshStandardMaterial({ color: 0x332211 });
+                const fuse = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.3), fuseMat);
+                fuse.position.y = 0.55;
+                tntGroup.add(fuse);
+
+                const forward = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+                tntGroup.position.copy(playerGroup.position).addScaledVector(forward, 2);
+                tntGroup.position.y = 0.4;
+                scene.add(tntGroup);
+
+                setTimeout(() => {
+                    scene.remove(tntGroup);
+                    triggerExplosion(tntGroup.position);
+                }, 2000);
             }
-            return 2;
         }
 
-        function generateQuestion() {
-            let operators = ['+', '-', '*', '/'];
-            let op = operators[Math.floor(Math.random() * operators.length)];
+        function triggerExplosion(pos) {
+            let blastRadius = 4 + (tntLevel * 2.5);
+            let defeatedCount = 0;
 
-            if (op === '+') {
-                num1 = Math.floor(Math.random() * 50) + 10;
-                num2 = Math.floor(Math.random() * 50) + 10;
-                correctAnswer = num1 + num2;
-                document.getElementById("question").innerText = `What is ${num1} + ${num2}?`;
-            } else if (op === '-') {
-                num1 = Math.floor(Math.random() * 50) + 20;
-                num2 = Math.floor(Math.random() * 20) + 1;
-                correctAnswer = num1 - num2;
-                document.getElementById("question").innerText = `What is ${num1} - ${num2}?`;
-            } else if (op === '*') {
-                num1 = Math.floor(Math.random() * 12) + 2;
-                num2 = Math.floor(Math.random() * 12) + 2;
-                correctAnswer = num1 * num2;
-                document.getElementById("question").innerText = `What is ${num1} × ${num2}?`;
-            } else if (op === '/') {
-                num2 = Math.floor(Math.random() * 10) + 2;
-                let multiplier = Math.floor(Math.random() * 10) + 2;
-                num1 = num2 * multiplier;
-                correctAnswer = multiplier;
-                document.getElementById("question").innerText = `What is ${num1} ÷ ${num2}?`;
-            }
-
-            if (robotUpgraded) {
-                let op2 = operators[Math.floor(Math.random() * operators.length)];
-                if (op2 === '+') {
-                    num3 = Math.floor(Math.random() * 50) + 10;
-                    num4 = Math.floor(Math.random() * 50) + 10;
-                    correctAnswer2 = num3 + num4;
-                    document.getElementById("question2").innerText = `What is ${num3} + ${num4}?`;
-                } else if (op2 === '-') {
-                    num3 = Math.floor(Math.random() * 50) + 20;
-                    num4 = Math.floor(Math.random() * 20) + 1;
-                    correctAnswer2 = num3 - num4;
-                    document.getElementById("question2").innerText = `What is ${num3} - ${num4}?`;
-                } else if (op2 === '*') {
-                    num3 = Math.floor(Math.random() * 12) + 2;
-                    num4 = Math.floor(Math.random() * 12) + 2;
-                    correctAnswer2 = num3 * num4;
-                    document.getElementById("question2").innerText = `What is ${num3} × ${num4}?`;
-                } else if (op2 === '/') {
-                    num4 = Math.floor(Math.random() * 10) + 2;
-                    let multiplier2 = Math.floor(Math.random() * 10) + 2;
-                    num3 = num4 * multiplier2;
-                    correctAnswer2 = multiplier2;
-                    document.getElementById("question2").innerText = `What is ${num3} ÷ ${num4}?`;
+            for (let i = zombies.length - 1; i >= 0; i--) {
+                let z = zombies[i];
+                let dist = pos.distanceTo(z.mesh.position);
+                if (dist < blastRadius) {
+                    scene.remove(z.mesh);
+                    zombies.splice(i, 1);
+                    defeatedCount++;
+                    coins += 4;
                 }
-                document.getElementById("question2").style.display = "block";
             }
 
-            if (robotActive) {
-                startRobotCycle();
+            zombiesRemaining -= defeatedCount;
+            zombieCountEl.textContent = Math.max(0, zombiesRemaining);
+            updateUI();
+
+            if (zombiesRemaining === 0) {
+                stage++;
+                setTimeout(spawnStage, 1000);
             }
         }
 
-        function checkAnswer() {
-            let userAnswer = parseInt(document.getElementById("answer").value);
-            if (userAnswer === correctAnswer) {
-                correctCount++;
-                let target = getTargetCount();
-                if (correctCount >= target) {
-                    correctCount = 0;
-                    giveReward();
+        buySwordBtn.addEventListener("click", () => {
+            if (swordLevel < swords.length) {
+                let nextSword = swords[swordLevel];
+                if (coins >= nextSword.cost) {
+                    coins -= nextSword.cost;
+                    swordLevel++;
+                    swordNameEl.textContent = nextSword.name;
+                    currentSwordText.textContent = `Sword: ${nextSword.name} (Dmg: ${nextSword.dmg})`;
+                    sword.material.color.setHex(nextSword.color);
+
+                    if (swordLevel < swords.length) {
+                        let followingSword = swords[swordLevel];
+                        buySwordBtn.textContent = `Buy ${followingSword.name} (${followingSword.cost} Coins)`;
+                    } else {
+                        buySwordBtn.textContent = "Max Swords Reached!";
+                        buySwordBtn.disabled = true;
+                    }
                 }
-                alert("Correct!");
-            } else {
-                alert("Wrong! Try again.");
             }
-            updateDisplay();
-            document.getElementById("answer").value = "";
-            generateQuestion();
-        }
+            updateUI();
+        });
 
-        function buyRobot() {
-            let maxRobots = currentWorld === 2 ? 50 : 5;
-            if (robotCount >= maxRobots) {
-                alert("Max Robots Reached for this world!");
-                return;
-            }
-
+        buyWoodBtn.addEventListener("click", () => {
             if (coins >= 5) {
                 coins -= 5;
-                robotCount++;
-                updateDisplay();
-                savePlayerData();
-                
-                robotActive = true;
-                document.getElementById("robot-container").style.display = "block";
-                
-                if (robotCount < maxRobots) {
-                    document.getElementById("buy-robot-btn").innerText = `Buy Robo-Solver (${robotCount}/${maxRobots}) (5 Coins)`;
-                } else {
-                    document.getElementById("buy-robot-btn").innerText = "Max Robots Reached";
-                    document.getElementById("buy-robot-btn").disabled = true;
-                    document.getElementById("upgrade-btn").style.display = "inline-block";
-                }
-
-                alert("Beep boop! Robo-Solver activated! (" + robotCount + "/" + maxRobots + ")");
-                startRobotCycle();
-            } else {
-                alert("Not enough coins for the robot!");
+                woodCount += 1;
+                updateUI();
             }
-        }
+        });
 
-        function buyUpgradedRobot() {
-            let maxUpgrades = currentWorld === 2 ? 50 : 5;
-            if (robotUpgradeLevel >= maxUpgrades) {
-                alert("Max Upgrade Reached for this world!");
-                return;
+        buyTntBtn.addEventListener("click", () => { placeTnt(); });
+
+        upgradeTntBtn.addEventListener("click", () => {
+            if (coins >= 40) {
+                coins -= 40;
+                tntLevel++;
+                tntText.textContent = `TNT Level ${tntLevel} (Radius: ${4 + (tntLevel * 2.5)})`;
+                updateUI();
             }
+        });
 
-            if (coins >= 10) {
+        buySuperJumpBtn.addEventListener("click", () => {
+            if (!hasSuperJump && coins >= 10) {
                 coins -= 10;
-                robotUpgradeLevel++;
-                updateDisplay();
-                savePlayerData();
-                
-                robotUpgraded = true;
-                document.getElementById("robot-img").innerText = "😈";
-                document.getElementById("robot-img").style.backgroundColor = "#b71c1c";
-                document.getElementById("robot-status").innerText = `DESTRUCTION BOT (Lvl ${robotUpgradeLevel}/${maxUpgrades}) crushing...`;
-                
-                let upgradeBtn = document.getElementById("upgrade-btn");
-                if (robotUpgradeLevel < maxUpgrades) {
-                    upgradeBtn.innerText = `Upgrade Robot (${robotUpgradeLevel}/${maxUpgrades}) (10 Coins)`;
-                } else {
-                    upgradeBtn.innerText = "Max Upgrade Reached";
-                    upgradeBtn.disabled = true;
+                hasSuperJump = true;
+                buySuperJumpBtn.textContent = "Super Jump Unlocked!";
+                buySuperJumpBtn.disabled = true;
+                updateUI();
+            }
+        });
+
+        buyInvisibilityBtn.addEventListener("click", () => {
+            if (!hasInvisibility && coins >= 20) {
+                coins -= 20;
+                hasInvisibility = true;
+                buyInvisibilityBtn.textContent = "Invisibility Unlocked (Press T)";
+                buyInvisibilityBtn.disabled = true;
+                updateUI();
+            }
+        });
+
+        function collidesWithWood(x, z, radius) {
+            const halfBlock = 1.0;
+            for (const block of woodBlocks) {
+                const dx = Math.abs(x - block.position.x);
+                const dz = Math.abs(z - block.position.z);
+                if (dx < halfBlock + radius && dz < halfBlock + radius) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (!isPaused && !isShopOpen) {
+                if (hurtCooldown > 0) hurtCooldown--;
+
+                if (isThirdPerson || isPointerLocked) {
+                    const forward = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+                    const right = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+
+                    const moveVec = new THREE.Vector3();
+                    if (keys.w) moveVec.addScaledVector(forward, speed);
+                    if (keys.s) moveVec.addScaledVector(forward, -speed);
+                    if (keys.a) moveVec.addScaledVector(right, -speed);
+                    if (keys.d) moveVec.addScaledVector(right, speed);
+
+                    const nextX = Math.max(-38, Math.min(38, playerGroup.position.x + moveVec.x));
+                    const nextZ = Math.max(-38, Math.min(38, playerGroup.position.z + moveVec.z));
+
+                    if (playerGroup.position.y >= 1.9 || !collidesWithWood(nextX, playerGroup.position.z, 0.45)) {
+                        playerGroup.position.x = nextX;
+                    }
+                    if (playerGroup.position.y >= 1.9 || !collidesWithWood(playerGroup.position.x, nextZ, 0.45)) {
+                        playerGroup.position.z = nextZ;
+                    }
                 }
 
-                alert(`ROBO UPGRADED! Level ${robotUpgradeLevel}/${maxUpgrades}`);
-                startRobotCycle();
-            } else {
-                alert("Not enough coins to upgrade the robot!");
-            }
-        }
-
-        function startRobotCycle() {
-            clearTimeout(robotTimer);
-            clearInterval(countdownTimer);
-
-            let maxUpgrades = currentWorld === 2 ? 50 : 5;
-            let timeLeft = robotUpgraded ? (maxUpgrades + 1 - robotUpgradeLevel) : 5;
-            if (timeLeft < 1) timeLeft = 1;
-            document.getElementById("countdown").innerText = timeLeft;
-
-            countdownTimer = setInterval(() => {
-                timeLeft--;
-                document.getElementById("countdown").innerText = timeLeft;
-                if (timeLeft <= 0) {
-                    clearInterval(countdownTimer);
+                if (isJumping) {
+                    playerGroup.position.y += verticalVelocity;
+                    verticalVelocity -= 0.02;
+                    if (playerGroup.position.y <= 0) {
+                        playerGroup.position.y = 0;
+                        isJumping = false;
+                        verticalVelocity = 0;
+                    }
                 }
-            }, 1000);
 
-            let speed = robotUpgraded ? (2000 - (robotUpgradeLevel * 40)) : 5000;
-            if (speed < 200) speed = 200;
+                playerGroup.rotation.y = yaw;
 
-            robotTimer = setTimeout(() => {
-                correctCount += robotUpgraded ? (1 + robotUpgradeLevel) : 1;
-                let target = getTargetCount();
-                if (correctCount >= target) {
-                    correctCount = 0;
-                    giveReward();
+                for (let i = 0; i < zombies.length; i++) {
+                    const z = zombies[i];
+                    if (!isInvisible) {
+                        const prevPos = z.mesh.position.clone();
+                        z.mesh.lookAt(playerGroup.position);
+                        const zSpeed = 0.03 + (stage * 0.003);
+                        z.mesh.translateOnAxis(new THREE.Vector3(0, 0, 1), zSpeed);
+
+                        if (collidesWithWood(z.mesh.position.x, z.mesh.position.z, 0.45)) {
+                            z.mesh.position.copy(prevPos);
+                        }
+
+                        // Zombie damages player when close
+                        const distToPlayer = Math.hypot(
+                            z.mesh.position.x - playerGroup.position.x,
+                            z.mesh.position.z - playerGroup.position.z
+                        );
+                        if (distToPlayer < 1.1 && playerGroup.position.y < 1.2 && hurtCooldown === 0) {
+                            life = Math.max(0, life - 1);
+                            hurtCooldown = 45;
+                            updateUI();
+
+                            if (life <= 0) {
+                                resetToStageOne();
+                                break;
+                            }
+                        }
+                    }
                 }
-                updateDisplay();
-                generateQuestion();
-            }, speed);
-        }
+            }
 
-        function giveReward() {
-            if (currentLevel === "Noob") coins += 5;
-            else if (currentLevel === "Pro") coins += 100;
-            else if (currentLevel === "God") coins += 1000;
-            else if (currentLevel === "Hacker") coins += 1000000;
-            else if (currentLevel === "Rat Hacker") coins += 100000000;
-            else if (currentLevel === "Lion Hacker") coins += 1000000000;
-            else if (currentLevel === "Zombie Hacker") coins += 100000000000;
-            else if (currentLevel === "Zombie Divine") coins += 1000000000000;
-            else if (currentLevel === "Wow Divine") coins += 100000000000000;
-            else if (currentLevel === "God Noob") coins += 10000000000000000;
-            else if (currentLevel === "God Pro") coins += 10000000000000000000;
-            updateDisplay();
-            savePlayerData();
-        }
-
-        function buyLevel(levelName, cost) {
-            if (coins >= cost) {
-                coins -= cost;
-                currentLevel = levelName;
-                correctCount = 0;
-                updateDisplay();
-                savePlayerData();
-                updateWorldsUI();
-                alert("You leveled up to " + levelName + "!");
+            if (isThirdPerson) {
+                const offset = new THREE.Vector3(0, 4, 7).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+                camera.position.copy(playerGroup.position).add(offset);
+                camera.lookAt(playerGroup.position.clone().add(new THREE.Vector3(0, 1, 0)));
             } else {
-                alert("Not enough coins!");
-            }
-        }
+                camera.position.copy(playerGroup.position).add(new THREE.Vector3(0, 1.6, 0));
 
-        function openSecretMenu() {
-            let pin = prompt("Enter PIN:");
-            if (pin === "2018") {
-                document.getElementById("secret-menu").style.display = "block";
-            } else if (pin !== null) {
-                alert("Incorrect PIN!");
-            }
-        }
-
-        function openWorldsMenu() {
-            document.getElementById("secret-menu").style.display = "none";
-            updateWorldsUI();
-            switchPage('worlds-page');
-        }
-
-        function updateWorldsUI() {
-            let levelSelect = document.getElementById("secret-level-select");
-            let world2Btn = document.getElementById("world-2-teleport-btn");
-            let world2Indicator = document.getElementById("world-2-indicator");
-
-            let hasUnlockedWorld2 = (currentLevel === "Wow Divine" || currentLevel === "God Noob" || currentLevel === "God Pro" || isAdmin);
-
-            if (!hasUnlockedWorld2) {
-                world2Indicator.innerText = "🔒 Locked (Requires Wow Divine)";
-                world2Btn.style.display = "none";
-            } else {
-                world2Indicator.innerText = "Teleport";
-                world2Btn.style.display = "inline-block";
+                const quaternion = new THREE.Quaternion();
+                const euler = new THREE.Euler(pitch, yaw, 0, 'YXZ');
+                quaternion.setFromEuler(euler);
+                camera.quaternion.copy(quaternion);
             }
 
-            if (currentWorld === 1) {
-                document.getElementById("world-1-indicator").innerText = "You're here";
-                document.getElementById("world-1-teleport-btn").style.display = "none";
-
-                document.querySelectorAll('.world2-level').forEach(el => el.style.display = 'none');
-                document.getElementById("wow-divine-btn").style.display = "inline-block";
-
-                levelSelect.innerHTML = `
-                    <option value="Noob">Noob</option>
-                    <option value="Pro">Pro</option>
-                    <option value="God">God</option>
-                    <option value="Hacker">Hacker</option>
-                    <option value="Rat Hacker">Rat Hacker</option>
-                    <option value="Lion Hacker">Lion Hacker</option>
-                    <option value="Zombie Hacker">Zombie Hacker</option>
-                    <option value="Zombie Divine">Zombie Divine</option>
-                    <option value="Wow Divine">Wow Divine</option>
-                `;
-            } else {
-                document.getElementById("world-1-indicator").innerText = "Teleport";
-                document.getElementById("world-1-teleport-btn").style.display = "inline-block";
-
-                document.querySelectorAll('.world2-level').forEach(el => el.style.display = 'inline-block');
-                document.getElementById("wow-divine-btn").style.display = "none";
-
-                levelSelect.innerHTML = `
-                    <option value="God Noob">God Noob</option>
-                    <option value="God Pro">God Pro</option>
-                `;
-            }
+            renderer.render(scene, camera);
         }
 
-        function teleportWorld(targetWorld) {
-            if (targetWorld === 2) {
-                let hasUnlockedWorld2 = (currentLevel === "Wow Divine" || currentLevel === "God Noob" || currentLevel === "God Pro" || isAdmin);
-                if (!hasUnlockedWorld2) {
-                    alert("You need the Wow Divine level to enter World 2!");
-                    return;
-                }
-                currentWorld = 2;
-                alert("Welcome to World 2!");
-            } else {
-                currentWorld = 1;
-                alert("Welcome back to World 1!");
-            }
-            updateWorldsUI();
-            switchPage('game-page');
-        }
+        updateUI();
+        spawnStage();
+        animate();
 
-        function applySecretLevel() {
-            let selectedLevel = document.getElementById("secret-level-select").value;
-            currentLevel = selectedLevel;
-            correctCount = 0;
-            updateDisplay();
-            savePlayerData();
-            updateWorldsUI();
-            alert("Level changed to " + currentLevel + "!");
-            document.getElementById("secret-menu").style.display = "none";
-        }
-
-        function applySecretCoins() {
-            let customCoins = parseInt(document.getElementById("secret-coins-input").value);
-            if (!isNaN(customCoins)) {
-                coins = customCoins;
-                updateDisplay();
-                savePlayerData();
-                alert("Coins updated to " + coins + "!");
-                document.getElementById("secret-menu").style.display = "none";
-                document.getElementById("secret-coins-input").value = "";
-            } else {
-                alert("Please enter a valid number for coins!");
-            }
-        }
-
-        function spawnSecretRobot() {
-            if (secretRobotActive) {
-                alert("A secret robot is already active!");
-                return;
-            }
-
-            secretRobotActive = true;
-            secretRobotTimeLeft = 600;
-            document.getElementById("secret-robot-status").style.display = "block";
-            document.getElementById("secret-robot-timer").innerText = secretRobotTimeLeft;
-            alert("A secret robot has spawned! It will generate 100,000,000 dollars per second for 10 minutes!");
-            document.getElementById("secret-menu").style.display = "none";
-
-            secretRobotInterval = setInterval(() => {
-                coins += 100000000;
-                updateDisplay();
-                savePlayerData();
-            }, 1000);
-
-            secretRobotCountdownInterval = setInterval(() => {
-                secretRobotTimeLeft--;
-                document.getElementById("secret-robot-timer").innerText = secretRobotTimeLeft;
-
-                if (secretRobotTimeLeft <= 0) {
-                    clearInterval(secretRobotInterval);
-                    clearInterval(secretRobotCountdownInterval);
-                    secretRobotActive = false;
-                    document.getElementById("secret-robot-status").style.display = "none";
-                    alert("The secret robot's 10 minutes are up and it has left!");
-                }
-            }, 1000);
-        }
-
-        setInterval(() => {
-            let chance = Math.random();
-            if (chance < 0.90 && !secretRobotActive && currentUser) {
-                alert("A secret robot has spawned! Go check it out!");
-                spawnSecretRobot();
-            }
-        }, 600000);
-
-        function startFiveMinuteChallenge() {
-            challengeCorrectCount = 0;
-            challengeTimeLeft = 300;
-            document.getElementById("challenge-correct").innerText = challengeCorrectCount;
-            updateTimerDisplay();
-            document.getElementById("challenge-question").innerText = "Press Start Timer when ready!";
-            document.getElementById("challenge-answer").value = "";
-            document.getElementById("challenge-answer").disabled = true;
-            document.getElementById("start-timer-btn").style.display = "inline-block";
-            document.getElementById("challenge-submit-btn").style.display = "none";
-            document.getElementById("challenge-back-btn").style.display = "inline-block";
-            
-            switchPage('challenge-game-page');
-        }
-
-        function startThreeMinuteChallenge() {
-            let challengeCost = 1000000000000000;
-            if (coins >= challengeCost) {
-                coins -= challengeCost;
-                updateDisplay();
-                savePlayerData();
-                
-                challengeCorrectCount = 0;
-                challengeTimeLeft = 180;
-                document.getElementById("challenge-correct").innerText = challengeCorrectCount;
-                updateTimerDisplay();
-                document.getElementById("challenge-question").innerText = "Press Start Timer when ready!";
-                document.getElementById("challenge-answer").value = "";
-                document.getElementById("challenge-answer").disabled = true;
-                document.getElementById("start-timer-btn").style.display = "inline-block";
-                document.getElementById("challenge-submit-btn").style.display = "none";
-                document.getElementById("challenge-back-btn").style.display = "inline-block";
-                
-                switchPage('challenge-game-page');
-            } else {
-                alert("Not enough coins! You need 1,000,000,000,000,000 coins to play the 3-Min Challenge.");
-            }
-        }
-
-        function updateTimerDisplay() {
-            let minutes = Math.floor(challengeTimeLeft / 60);
-            let seconds = challengeTimeLeft % 60;
-            if (seconds < 10) {
-                seconds = "0" + seconds;
-            }
-            document.getElementById("challenge-timer").innerText = minutes + ":" + seconds;
-        }
-
-        function beginChallengeTimer() {
-            document.getElementById("start-timer-btn").style.display = "none";
-            document.getElementById("challenge-submit-btn").style.display = "inline-block";
-            document.getElementById("challenge-answer").disabled = false;
-            document.getElementById("challenge-answer").focus();
-            
-            generateChallengeQuestion();
-
-            clearInterval(challengeTimerInterval);
-            challengeTimerInterval = setInterval(() => {
-                challengeTimeLeft--;
-                updateTimerDisplay();
-                
-                if (challengeTimeLeft <= 0) {
-                    clearInterval(challengeTimerInterval);
-                    alert("Time's up! Returning to menu.");
-                    switchPage('menu-page');
-                }
-            }, 1000);
-        }
-
-        function generateChallengeQuestion() {
-            let operators = ['+', '-'];
-            let op = operators[Math.floor(Math.random() * operators.length)];
-
-            if (op === '+') {
-                challengeNum1 = Math.floor(Math.random() * 20) + 1;
-                challengeNum2 = Math.floor(Math.random() * 20) + 1;
-                challengeCorrectAnswer = challengeNum1 + challengeNum2;
-                document.getElementById("challenge-question").innerText = `What is ${challengeNum1} + ${challengeNum2}?`;
-            } else {
-                challengeNum1 = Math.floor(Math.random() * 20) + 10;
-                challengeNum2 = Math.floor(Math.random() * 10) + 1;
-                if (challengeNum1 < challengeNum2) {
-                    let temp = challengeNum1;
-                    challengeNum1 = challengeNum2;
-                    challengeNum2 = temp;
-                }
-                challengeCorrectAnswer = challengeNum1 - challengeNum2;
-                document.getElementById("challenge-question").innerText = `What is ${challengeNum1} - ${challengeNum2}?`;
-            }
-        }
-
-        function checkChallengeAnswer() {
-            let userAnswer = parseInt(document.getElementById("challenge-answer").value);
-            if (userAnswer === challengeCorrectAnswer) {
-                challengeCorrectCount++;
-                document.getElementById("challenge-correct").innerText = challengeCorrectCount;
-                
-                if (challengeCorrectCount >= 10) {
-                    clearInterval(challengeTimerInterval);
-                    document.getElementById("challenge-question").innerText = "You successfully completed the challenge!";
-                    document.getElementById("challenge-answer").style.display = "none";
-                    document.getElementById("challenge-submit-btn").style.display = "none";
-                    document.getElementById("challenge-back-btn").style.display = "none";
-                    
-                    let card = document.querySelector("#challenge-game-page .card");
-                    let winBtn = document.createElement("button");
-                    winBtn.id = "win-menu-btn";
-                    winBtn.innerText = "You Won Go To Menu";
-                    winBtn.style.backgroundColor = "#4caf50";
-                    winBtn.style.color = "white";
-                    winBtn.onclick = function() {
-                        winBtn.remove();
-                        document.getElementById("challenge-answer").style.display = "inline-block";
-                        switchPage('menu-page');
-                    };
-                    card.appendChild(winBtn);
-                    return;
-                }
-                alert("Correct!");
-            } else {
-                alert("Wrong! Try again.");
-            }
-            document.getElementById("challenge-answer").value = "";
-            generateChallengeQuestion();
-        }
-
-        window.switchPage = switchPage;
-        window.signUp = signUp;
-        window.signIn = signIn;
-        window.signOut = signOut;
-        window.toggleCheats = toggleCheats;
-        window.buyRobot = buyRobot;
-        window.buyUpgradedRobot = buyUpgradedRobot;
-        window.checkAnswer = checkAnswer;
-        window.buyLevel = buyLevel;
-        window.openSecretMenu = openSecretMenu;
-        window.openWorldsMenu = openWorldsMenu;
-        window.updateWorldsUI = updateWorldsUI;
-        window.teleportWorld = teleportWorld;
-        window.applySecretLevel = applySecretLevel;
-        window.applySecretCoins = applySecretCoins;
-        window.spawnSecretRobot = spawnSecretRobot;
-        window.startFiveMinuteChallenge = startFiveMinuteChallenge;
-        window.startThreeMinuteChallenge = startThreeMinuteChallenge;
-        window.beginChallengeTimer = beginChallengeTimer;
-        window.checkChallengeAnswer = checkChallengeAnswer;
-        window.handleMenuAuthClick = handleMenuAuthClick;
-        window.openAdminPanel = openAdminPanel;
+        window.addEventListener("resize", () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
     </script>
+
 </body>
 </html>
