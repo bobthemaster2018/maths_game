@@ -2,6 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Blocky Zombie Survival</title>
     <style>
         body {
@@ -12,6 +13,7 @@
             margin: 0;
             overflow: hidden;
             user-select: none;
+            touch-action: none;
         }
         #hud {
             position: absolute;
@@ -21,6 +23,7 @@
             font-weight: bold;
             text-shadow: 1px 1px black;
             pointer-events: none;
+            z-index: 12;
         }
         #hotbar {
             position: absolute;
@@ -74,6 +77,7 @@
             font-size: 14px;
             pointer-events: none;
             display: none;
+            z-index: 12;
         }
         #tabletShop {
             position: absolute;
@@ -85,6 +89,7 @@
             border-radius: 12px;
             padding: 20px;
             width: 340px;
+            max-width: 90vw;
             max-height: 80vh;
             overflow-y: auto;
             text-align: left;
@@ -130,6 +135,7 @@
             color: white;
             font-size: 20px;
             pointer-events: none;
+            z-index: 10;
         }
         #pauseScreen {
             position: absolute;
@@ -145,6 +151,69 @@
             width: 100%;
             height: 100%;
             background: rgba(0,0,0,0.6);
+        }
+
+        /* On-Screen Tablet Touch Controls */
+        #tabletControls {
+            display: none;
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 18;
+        }
+        .dpad {
+            position: absolute;
+            bottom: 25px;
+            left: 20px;
+            display: grid;
+            grid-template-columns: 54px 54px 54px;
+            grid-template-rows: 54px 54px 54px;
+            gap: 4px;
+            pointer-events: auto;
+        }
+        .touch-btn {
+            background: rgba(50, 50, 50, 0.78);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+            width: auto;
+            touch-action: none;
+        }
+        .touch-btn:active {
+            background: rgba(130, 130, 130, 0.9);
+        }
+        .action-pad {
+            position: absolute;
+            bottom: 25px;
+            right: 20px;
+            display: grid;
+            grid-template-columns: repeat(2, 68px);
+            gap: 8px;
+            pointer-events: auto;
+        }
+        .action-btn {
+            height: 52px;
+            font-size: 12px;
+        }
+        #tabletShopBtn {
+            position: absolute;
+            top: 45px;
+            right: 15px;
+            width: auto;
+            padding: 8px 14px;
+            background: rgba(40, 40, 40, 0.85);
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            font-weight: bold;
+            pointer-events: auto;
+            z-index: 19;
         }
     </style>
 </head>
@@ -170,10 +239,39 @@
         </div>
     </div>
 
+    <div id="tabletControls">
+        <button id="tabletShopBtn">🛒 Shop</button>
+
+        <div class="dpad">
+            <div></div>
+            <button class="touch-btn" id="btnW">W</button>
+            <div></div>
+            <button class="touch-btn" id="btnA">A</button>
+            <div></div>
+            <button class="touch-btn" id="btnD">D</button>
+            <div></div>
+            <button class="touch-btn" id="btnS">S</button>
+            <div></div>
+        </div>
+
+        <div class="action-pad">
+            <button class="touch-btn action-btn" id="btnAttack">⚔️ Hit</button>
+            <button class="touch-btn action-btn" id="btnJump">⬆️ Jump</button>
+            <button class="touch-btn action-btn" id="btnPlaceWood">🪵 Place</button>
+            <button class="touch-btn action-btn" id="btnBreakWood">🪓 Break</button>
+            <button class="touch-btn action-btn" id="btnTnt" style="grid-column: span 2;">💣 TNT</button>
+        </div>
+    </div>
+
     <div id="tabletShop">
         <h2>📱 Survival Tablet</h2>
         <div style="text-align: center; margin-bottom: 10px; font-weight: bold; color: #00ffcc;">
             Coins: <span id="tabletCoins">0</span>
+        </div>
+
+        <div class="shop-item">
+            <span id="tabletModeText">Tablet Touch Controls: OFF</span>
+            <button id="toggleTabletModeBtn">Turn Tablet Mode ON</button>
         </div>
 
         <div class="shop-item">
@@ -275,6 +373,7 @@
         let isThirdPerson = false;
         let isPaused = false;
         let isShopOpen = false;
+        let isTabletMode = false;
 
         // Special Power-ups
         let hasSuperJump = false;
@@ -335,6 +434,10 @@
         const buySuperJumpBtn = document.getElementById("buySuperJumpBtn");
         const buyInvisibilityBtn = document.getElementById("buyInvisibilityBtn");
         const viewToggleBtn = document.getElementById("viewToggleBtn");
+        const tabletModeText = document.getElementById("tabletModeText");
+        const toggleTabletModeBtn = document.getElementById("toggleTabletModeBtn");
+        const tabletControls = document.getElementById("tabletControls");
+        const tabletShopBtn = document.getElementById("tabletShopBtn");
         const tabletShop = document.getElementById("tabletShop");
         const openShopPrompt = document.getElementById("openShopPrompt");
         const closeShopBtn = document.getElementById("closeShopBtn");
@@ -347,6 +450,38 @@
             tabletCoins.textContent = coins;
             woodCountEl.textContent = woodCount;
         }
+
+        function setTabletMode(enabled) {
+            isTabletMode = enabled;
+            tabletModeText.textContent = `Tablet Touch Controls: ${isTabletMode ? "ON" : "OFF"}`;
+            toggleTabletModeBtn.textContent = isTabletMode ? "Turn Tablet Mode OFF" : "Turn Tablet Mode ON";
+
+            if (isTabletMode) {
+                document.exitPointerLock();
+                isPaused = false;
+                pauseScreen.style.display = "none";
+                openShopPrompt.style.display = "none";
+                if (!isShopOpen) {
+                    tabletControls.style.display = "block";
+                }
+            } else {
+                tabletControls.style.display = "none";
+                if (!isShopOpen && !isThirdPerson) {
+                    renderer.domElement.requestPointerLock();
+                } else if (!isShopOpen) {
+                    openShopPrompt.style.display = "block";
+                }
+            }
+        }
+
+        toggleTabletModeBtn.addEventListener("click", () => {
+            setTabletMode(!isTabletMode);
+        });
+
+        tabletShopBtn.addEventListener("click", () => {
+            if (isShopOpen) closeTabletShop();
+            else openTabletShop();
+        });
 
         function resetToStageOne() {
             life = 10;
@@ -369,9 +504,11 @@
         let yaw = 0;
         let pitch = 0;
         let isPointerLocked = false;
+        let lastTouchX = null;
+        let lastTouchY = null;
 
         renderer.domElement.addEventListener("mousedown", (e) => {
-            if (isShopOpen) return;
+            if (isShopOpen || isTabletMode) return;
 
             if (e.button === 0) {
                 if (!isThirdPerson && !isPointerLocked) {
@@ -386,17 +523,95 @@
             }
         });
 
+        // Touch drag on canvas to look around on a tablet
+        renderer.domElement.addEventListener("touchstart", (e) => {
+            if (!isTabletMode || isShopOpen) return;
+            if (e.touches.length > 0) {
+                lastTouchX = e.touches[0].clientX;
+                lastTouchY = e.touches[0].clientY;
+            }
+        }, { passive: true });
+
+        renderer.domElement.addEventListener("touchmove", (e) => {
+            if (!isTabletMode || isShopOpen || lastTouchX === null) return;
+            const touch = e.touches[0];
+            const dx = touch.clientX - lastTouchX;
+            const dy = touch.clientY - lastTouchY;
+            lastTouchX = touch.clientX;
+            lastTouchY = touch.clientY;
+
+            yaw -= dx * 0.005;
+            if (!isThirdPerson) {
+                pitch -= dy * 0.004;
+                pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, pitch));
+            }
+        }, { passive: true });
+
+        renderer.domElement.addEventListener("touchend", () => {
+            lastTouchX = null;
+            lastTouchY = null;
+        });
+
+        function bindHoldButton(id, keyName) {
+            const el = document.getElementById(id);
+            const press = (e) => { e.preventDefault(); keys[keyName] = true; };
+            const release = (e) => { e.preventDefault(); keys[keyName] = false; };
+            el.addEventListener("touchstart", press, { passive: false });
+            el.addEventListener("touchend", release, { passive: false });
+            el.addEventListener("touchcancel", release, { passive: false });
+            el.addEventListener("mousedown", press);
+            el.addEventListener("mouseup", release);
+            el.addEventListener("mouseleave", release);
+        }
+
+        bindHoldButton("btnW", "w");
+        bindHoldButton("btnA", "a");
+        bindHoldButton("btnS", "s");
+        bindHoldButton("btnD", "d");
+
+        document.getElementById("btnAttack").addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            attackZombies();
+        }, { passive: false });
+
+        document.getElementById("btnJump").addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            triggerJump();
+        }, { passive: false });
+
+        document.getElementById("btnPlaceWood").addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            placeWoodBlock();
+        }, { passive: false });
+
+        document.getElementById("btnBreakWood").addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            tryBreakWoodBlock();
+        }, { passive: false });
+
+        document.getElementById("btnTnt").addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            placeTnt();
+        }, { passive: false });
+
+        function triggerJump() {
+            if (isPaused || isShopOpen || isJumping) return;
+            verticalVelocity = hasSuperJump ? 0.42 : 0.26;
+            isJumping = true;
+        }
+
         window.addEventListener("contextmenu", (e) => {
             e.preventDefault();
         });
 
         document.addEventListener("pointerlockchange", () => {
             isPointerLocked = (document.pointerLockElement === renderer.domElement);
-            if (!isPointerLocked && !isThirdPerson && !isShopOpen) {
+            if (isTabletMode || isShopOpen) return;
+            if (!isPointerLocked && !isThirdPerson) {
                 isPaused = true;
                 pauseScreen.style.display = "flex";
                 openShopPrompt.style.display = "none";
-            } else if (!isShopOpen) {
+            } else {
                 isPaused = false;
                 pauseScreen.style.display = "none";
                 openShopPrompt.style.display = "block";
@@ -404,7 +619,7 @@
         });
 
         document.addEventListener("mousemove", (e) => {
-            if (isPointerLocked && !isThirdPerson && !isPaused && !isShopOpen) {
+            if (isPointerLocked && !isThirdPerson && !isPaused && !isShopOpen && !isTabletMode) {
                 yaw -= e.movementX * 0.003;
                 pitch -= e.movementY * 0.003;
                 pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, pitch));
@@ -418,13 +633,13 @@
                 viewToggleBtn.textContent = "Switch to 1st Person";
                 playerGroup.visible = !isInvisible;
                 crosshair.style.display = "none";
-                openShopPrompt.style.display = "block";
+                if (!isTabletMode) openShopPrompt.style.display = "block";
             } else {
                 viewToggleBtn.textContent = "Switch to 3rd Person";
                 playerGroup.visible = false;
                 crosshair.style.display = "block";
                 openShopPrompt.style.display = "none";
-                renderer.domElement.requestPointerLock();
+                if (!isTabletMode) renderer.domElement.requestPointerLock();
             }
         }
 
@@ -444,7 +659,7 @@
                 keys.a = false;
                 keys.s = false;
                 keys.d = false;
-                if (!isThirdPerson) {
+                if (!isThirdPerson && !isTabletMode) {
                     isPaused = true;
                     pauseScreen.style.display = "flex";
                     openShopPrompt.style.display = "none";
@@ -472,9 +687,8 @@
             if (e.code === "KeyE") {
                 placeTnt();
             }
-            if ((e.code === "KeyQ") && hasSuperJump && !isJumping) {
-                verticalVelocity = 0.4;
-                isJumping = true;
+            if (e.code === "KeyQ") {
+                triggerJump();
             }
             if ((e.code === "KeyT") && hasInvisibility) {
                 isInvisible = !isInvisible;
@@ -494,6 +708,7 @@
             isPaused = true;
             tabletShop.style.display = "block";
             openShopPrompt.style.display = "none";
+            tabletControls.style.display = "none";
             document.exitPointerLock();
             keys.w = keys.a = keys.s = keys.d = false;
         }
@@ -501,7 +716,10 @@
         function closeTabletShop() {
             isShopOpen = false;
             tabletShop.style.display = "none";
-            if (!isThirdPerson) {
+            if (isTabletMode) {
+                isPaused = false;
+                tabletControls.style.display = "block";
+            } else if (!isThirdPerson) {
                 renderer.domElement.requestPointerLock();
             } else {
                 isPaused = false;
@@ -799,7 +1017,7 @@
             if (!isPaused && !isShopOpen) {
                 if (hurtCooldown > 0) hurtCooldown--;
 
-                if (isThirdPerson || isPointerLocked) {
+                if (isThirdPerson || isPointerLocked || isTabletMode) {
                     const forward = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
                     const right = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
 
@@ -844,7 +1062,6 @@
                             z.mesh.position.copy(prevPos);
                         }
 
-                        // Zombie damages player when close
                         const distToPlayer = Math.hypot(
                             z.mesh.position.x - playerGroup.position.x,
                             z.mesh.position.z - playerGroup.position.z
