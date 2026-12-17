@@ -221,6 +221,10 @@
             height: 52px;
             font-size: 12px;
         }
+        #btnHide {
+            display: none;
+            grid-column: span 2;
+        }
     </style>
 </head>
 <body>
@@ -265,6 +269,7 @@
             <button class="touch-btn action-btn" id="btnPlaceWood">🪵 Place</button>
             <button class="touch-btn action-btn" id="btnBreakWood">🪓 Break</button>
             <button class="touch-btn action-btn" id="btnTnt" style="grid-column: span 2;">💣 TNT</button>
+            <button class="touch-btn action-btn" id="btnHide">👻 Hide: OFF</button>
         </div>
     </div>
 
@@ -306,7 +311,7 @@
         </div>
 
         <div class="shop-item">
-            <span>Invisibility (Press T to Hide)</span>
+            <span>Invisibility (Press T or Tap Hide)</span>
             <button id="buyInvisibilityBtn">Buy Invisibility (20 Coins)</button>
         </div>
 
@@ -438,6 +443,7 @@
         const upgradeTntBtn = document.getElementById("upgradeTntBtn");
         const buySuperJumpBtn = document.getElementById("buySuperJumpBtn");
         const buyInvisibilityBtn = document.getElementById("buyInvisibilityBtn");
+        const btnHide = document.getElementById("btnHide");
         const viewToggleBtn = document.getElementById("viewToggleBtn");
         const tabletModeText = document.getElementById("tabletModeText");
         const toggleTabletModeBtn = document.getElementById("toggleTabletModeBtn");
@@ -454,6 +460,14 @@
             coinsEl.textContent = coins;
             tabletCoins.textContent = coins;
             woodCountEl.textContent = woodCount;
+            btnHide.textContent = `👻 Hide: ${isInvisible ? "ON" : "OFF"}`;
+        }
+
+        function toggleInvisibility() {
+            if (!hasInvisibility || isPaused || isShopOpen) return;
+            isInvisible = !isInvisible;
+            playerGroup.visible = !isInvisible && isThirdPerson;
+            updateUI();
         }
 
         function setTabletMode(enabled) {
@@ -598,6 +612,11 @@
             placeTnt();
         }, { passive: false });
 
+        btnHide.addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            toggleInvisibility();
+        }, { passive: false });
+
         function triggerJump() {
             if (isPaused || isShopOpen || isJumping) return;
             verticalVelocity = hasSuperJump ? 0.42 : 0.26;
@@ -695,8 +714,7 @@
                 triggerJump();
             }
             if ((e.code === "KeyT") && hasInvisibility) {
-                isInvisible = !isInvisible;
-                playerGroup.visible = !isInvisible && isThirdPerson;
+                toggleInvisibility();
             }
         });
 
@@ -997,8 +1015,9 @@
             if (!hasInvisibility && coins >= 20) {
                 coins -= 20;
                 hasInvisibility = true;
-                buyInvisibilityBtn.textContent = "Invisibility Unlocked (Press T)";
+                buyInvisibilityBtn.textContent = "Invisibility Unlocked (Press T or Tap Hide)";
                 buyInvisibilityBtn.disabled = true;
+                btnHide.style.display = "flex";
                 updateUI();
             }
         });
