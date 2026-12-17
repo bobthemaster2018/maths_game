@@ -25,6 +25,25 @@
             pointer-events: none;
             z-index: 12;
         }
+        #shopToggleBtn {
+            position: absolute;
+            bottom: 132px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: auto;
+            padding: 8px 18px;
+            background: rgba(40, 40, 40, 0.9);
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            z-index: 22;
+        }
+        #shopToggleBtn:hover {
+            background: rgba(70, 70, 70, 0.95);
+        }
         #hotbar {
             position: absolute;
             bottom: 65px;
@@ -202,25 +221,13 @@
             height: 52px;
             font-size: 12px;
         }
-        #tabletShopBtn {
-            position: absolute;
-            top: 45px;
-            right: 15px;
-            width: auto;
-            padding: 8px 14px;
-            background: rgba(40, 40, 40, 0.85);
-            border: 2px solid #ffd700;
-            color: #ffd700;
-            font-weight: bold;
-            pointer-events: auto;
-            z-index: 19;
-        }
     </style>
 </head>
 <body>
 
     <div id="crosshair">+</div>
-    <div id="openShopPrompt">Press <b>B</b> Shop | <b>Right-Click</b> Place Wood | <b>Left-Click</b> Break Wood</div>
+    <button id="shopToggleBtn">🛒 Shop</button>
+    <div id="openShopPrompt">Click <b>Shop</b> or Press <b>B</b> | <b>Right-Click</b> Place Wood | <b>Left-Click</b> Break Wood</div>
     <div id="pauseScreen">PAUSED - Click screen to resume</div>
 
     <div id="hud">
@@ -240,8 +247,6 @@
     </div>
 
     <div id="tabletControls">
-        <button id="tabletShopBtn">🛒 Shop</button>
-
         <div class="dpad">
             <div></div>
             <button class="touch-btn" id="btnW">W</button>
@@ -437,7 +442,7 @@
         const tabletModeText = document.getElementById("tabletModeText");
         const toggleTabletModeBtn = document.getElementById("toggleTabletModeBtn");
         const tabletControls = document.getElementById("tabletControls");
-        const tabletShopBtn = document.getElementById("tabletShopBtn");
+        const shopToggleBtn = document.getElementById("shopToggleBtn");
         const tabletShop = document.getElementById("tabletShop");
         const openShopPrompt = document.getElementById("openShopPrompt");
         const closeShopBtn = document.getElementById("closeShopBtn");
@@ -478,7 +483,7 @@
             setTabletMode(!isTabletMode);
         });
 
-        tabletShopBtn.addEventListener("click", () => {
+        shopToggleBtn.addEventListener("click", () => {
             if (isShopOpen) closeTabletShop();
             else openTabletShop();
         });
@@ -523,7 +528,6 @@
             }
         });
 
-        // Touch drag on canvas to look around on a tablet
         renderer.domElement.addEventListener("touchstart", (e) => {
             if (!isTabletMode || isShopOpen) return;
             if (e.touches.length > 0) {
