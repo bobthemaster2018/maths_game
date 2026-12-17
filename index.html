@@ -98,7 +98,7 @@
             display: none;
             z-index: 12;
         }
-        #tabletShop {
+        #tabletShop, #ownerModal {
             position: absolute;
             top: 50%;
             left: 50%;
@@ -116,7 +116,11 @@
             box-shadow: 0 0 30px rgba(0,0,0,0.8);
             z-index: 30;
         }
-        #tabletShop h2 {
+        #ownerModal {
+            border-color: #ff9800;
+            z-index: 40;
+        }
+        #tabletShop h2, #ownerModal h2 {
             margin-top: 0;
             text-align: center;
             color: #ffd700;
@@ -129,6 +133,18 @@
             margin-bottom: 8px;
             border-radius: 6px;
             font-size: 13px;
+        }
+        input, select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 6px 8px;
+            margin-top: 6px;
+            border-radius: 4px;
+            border: 1px solid #888;
+            background: #1e1e1e;
+            color: white;
+            font-size: 13px;
+            user-select: text;
         }
         button {
             font-size: 13px;
@@ -280,6 +296,11 @@
         </div>
 
         <div class="shop-item">
+            <span>Owner Controls (PIN Required)</span>
+            <button id="ownerOnlyBtn" style="background: #b86b00;">🔐 For Owner Only</button>
+        </div>
+
+        <div class="shop-item">
             <span id="tabletModeText">Tablet Touch Controls: OFF</span>
             <button id="toggleTabletModeBtn">Turn Tablet Mode ON</button>
         </div>
@@ -316,6 +337,39 @@
         </div>
 
         <button id="closeShopBtn" style="background: #a93226; margin-top: 10px;">Close Tablet</button>
+    </div>
+
+    <div id="ownerModal">
+        <h2>🔐 Owner Only</h2>
+
+        <div id="ownerPinBox" class="shop-item">
+            <span>Enter Owner PIN:</span>
+            <input type="password" id="ownerPinInput" maxlength="10" placeholder="Type PIN">
+            <button id="submitPinBtn">Unlock Owner Menu</button>
+            <div id="pinError" style="color: #ff6b6b; font-size: 12px; margin-top: 5px; display: none;">Wrong PIN!</div>
+        </div>
+
+        <div id="ownerPanelBox" style="display: none;">
+            <div class="shop-item">
+                <span>Set How Many Logs (Wood) You Have:</span>
+                <input type="number" id="ownerLogsInput" min="0" value="0">
+                <button id="setOwnerLogsBtn">Set Wood</button>
+            </div>
+
+            <div class="shop-item">
+                <span>Give Yourself Any Sword:</span>
+                <select id="ownerSwordSelect"></select>
+                <button id="setOwnerSwordBtn">Equip Sword</button>
+            </div>
+
+            <div class="shop-item">
+                <span>Set Your Money (Coins):</span>
+                <input type="number" id="ownerCoinsInput" min="0" value="0">
+                <button id="setOwnerCoinsBtn">Set Coins</button>
+            </div>
+        </div>
+
+        <button id="closeOwnerBtn" style="background: #a93226; margin-top: 10px;">Close</button>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -383,6 +437,7 @@
         let isThirdPerson = false;
         let isPaused = false;
         let isShopOpen = false;
+        let isOwnerOpen = false;
         let isTabletMode = false;
 
         // Special Power-ups
@@ -455,6 +510,46 @@
         const crosshair = document.getElementById("crosshair");
         const pauseScreen = document.getElementById("pauseScreen");
 
+        // Owner Menu Elements
+        const ownerOnlyBtn = document.getElementById("ownerOnlyBtn");
+        const ownerModal = document.getElementById("ownerModal");
+        const ownerPinBox = document.getElementById("ownerPinBox");
+        const ownerPinInput = document.getElementById("ownerPinInput");
+        const submitPinBtn = document.getElementById("submitPinBtn");
+        const pinError = document.getElementById("pinError");
+        const ownerPanelBox = document.getElementById("ownerPanelBox");
+        const ownerLogsInput = document.getElementById("ownerLogsInput");
+        const setOwnerLogsBtn = document.getElementById("setOwnerLogsBtn");
+        const ownerSwordSelect = document.getElementById("ownerSwordSelect");
+        const setOwnerSwordBtn = document.getElementById("setOwnerSwordBtn");
+        const ownerCoinsInput = document.getElementById("ownerCoinsInput");
+        const setOwnerCoinsBtn = document.getElementById("setOwnerCoinsBtn");
+        const closeOwnerBtn = document.getElementById("closeOwnerBtn");
+
+        swords.forEach((s, idx) => {
+            const opt = document.createElement("option");
+            opt.value = idx + 1;
+            opt.textContent = `${s.name} (Dmg: ${s.dmg})`;
+            ownerSwordSelect.appendChild(opt);
+        });
+
+        function syncSwordUI() {
+            const current = swords[swordLevel - 1];
+            swordNameEl.textContent = current.name;
+            currentSwordText.textContent = `Sword: ${current.name} (Dmg: ${current.dmg})`;
+            sword.material.color.setHex(current.color);
+            ownerSwordSelect.value = swordLevel;
+
+            if (swordLevel < swords.length) {
+                const nextSword = swords[swordLevel];
+                buySwordBtn.textContent = `Buy ${nextSword.name} (${nextSword.cost} Coins)`;
+                buySwordBtn.disabled = false;
+            } else {
+                buySwordBtn.textContent = "Max Swords Reached!";
+                buySwordBtn.disabled = true;
+            }
+        }
+
         function updateUI() {
             lifeNumEl.textContent = life;
             coinsEl.textContent = coins;
@@ -462,6 +557,59 @@
             woodCountEl.textContent = woodCount;
             btnHide.textContent = `👻 Hide: ${isInvisible ? "ON" : "OFF"}`;
         }
+
+        ownerOnlyBtn.addEventListener("click", () => {
+            isOwnerOpen = true;
+            ownerPinInput.value = "";
+            pinError.style.display = "none";
+            ownerLogsInput.value = woodCount;
+            ownerCoinsInput.value = coins;
+            ownerSwordSelect.value = swordLevel;
+            ownerModal.style.display = "block";
+        });
+
+        submitPinBtn.addEventListener("click", () => {
+            if (ownerPinInput.value === "2018") {
+                pinError.style.display = "none";
+                ownerPinBox.style.display = "none";
+                ownerPanelBox.style.display = "block";
+            } else {
+                pinError.style.display = "block";
+            }
+        });
+
+        ownerPinInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") submitPinBtn.click();
+        });
+
+        setOwnerLogsBtn.addEventListener("click", () => {
+            const val = parseInt(ownerLogsInput.value, 10);
+            if (!isNaN(val) && val >= 0) {
+                woodCount = val;
+                updateUI();
+            }
+        });
+
+        setOwnerSwordBtn.addEventListener("click", () => {
+            const chosenLevel = parseInt(ownerSwordSelect.value, 10);
+            if (!isNaN(chosenLevel) && chosenLevel >= 1 && chosenLevel <= swords.length) {
+                swordLevel = chosenLevel;
+                syncSwordUI();
+            }
+        });
+
+        setOwnerCoinsBtn.addEventListener("click", () => {
+            const val = parseInt(ownerCoinsInput.value, 10);
+            if (!isNaN(val) && val >= 0) {
+                coins = val;
+                updateUI();
+            }
+        });
+
+        closeOwnerBtn.addEventListener("click", () => {
+            isOwnerOpen = false;
+            ownerModal.style.display = "none";
+        });
 
         function toggleInvisibility() {
             if (!hasInvisibility || isPaused || isShopOpen) return;
@@ -527,7 +675,7 @@
         let lastTouchY = null;
 
         renderer.domElement.addEventListener("mousedown", (e) => {
-            if (isShopOpen || isTabletMode) return;
+            if (isShopOpen || isOwnerOpen || isTabletMode) return;
 
             if (e.button === 0) {
                 if (!isThirdPerson && !isPointerLocked) {
@@ -543,7 +691,7 @@
         });
 
         renderer.domElement.addEventListener("touchstart", (e) => {
-            if (!isTabletMode || isShopOpen) return;
+            if (!isTabletMode || isShopOpen || isOwnerOpen) return;
             if (e.touches.length > 0) {
                 lastTouchX = e.touches[0].clientX;
                 lastTouchY = e.touches[0].clientY;
@@ -551,7 +699,7 @@
         }, { passive: true });
 
         renderer.domElement.addEventListener("touchmove", (e) => {
-            if (!isTabletMode || isShopOpen || lastTouchX === null) return;
+            if (!isTabletMode || isShopOpen || isOwnerOpen || lastTouchX === null) return;
             const touch = e.touches[0];
             const dx = touch.clientX - lastTouchX;
             const dy = touch.clientY - lastTouchY;
@@ -629,7 +777,7 @@
 
         document.addEventListener("pointerlockchange", () => {
             isPointerLocked = (document.pointerLockElement === renderer.domElement);
-            if (isTabletMode || isShopOpen) return;
+            if (isTabletMode || isShopOpen || isOwnerOpen) return;
             if (!isPointerLocked && !isThirdPerson) {
                 isPaused = true;
                 pauseScreen.style.display = "flex";
@@ -642,7 +790,7 @@
         });
 
         document.addEventListener("mousemove", (e) => {
-            if (isPointerLocked && !isThirdPerson && !isPaused && !isShopOpen && !isTabletMode) {
+            if (isPointerLocked && !isThirdPerson && !isPaused && !isShopOpen && !isOwnerOpen && !isTabletMode) {
                 yaw -= e.movementX * 0.003;
                 pitch -= e.movementY * 0.003;
                 pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, pitch));
@@ -667,6 +815,11 @@
         }
 
         document.addEventListener("keydown", (e) => {
+            if (isOwnerOpen) {
+                if (e.code === "Escape") closeOwnerBtn.click();
+                return;
+            }
+
             if (e.code === "F5") {
                 e.preventDefault();
                 toggleCamera();
@@ -737,6 +890,8 @@
 
         function closeTabletShop() {
             isShopOpen = false;
+            isOwnerOpen = false;
+            ownerModal.style.display = "none";
             tabletShop.style.display = "none";
             if (isTabletMode) {
                 isPaused = false;
@@ -966,17 +1121,7 @@
                 if (coins >= nextSword.cost) {
                     coins -= nextSword.cost;
                     swordLevel++;
-                    swordNameEl.textContent = nextSword.name;
-                    currentSwordText.textContent = `Sword: ${nextSword.name} (Dmg: ${nextSword.dmg})`;
-                    sword.material.color.setHex(nextSword.color);
-
-                    if (swordLevel < swords.length) {
-                        let followingSword = swords[swordLevel];
-                        buySwordBtn.textContent = `Buy ${followingSword.name} (${followingSword.cost} Coins)`;
-                    } else {
-                        buySwordBtn.textContent = "Max Swords Reached!";
-                        buySwordBtn.disabled = true;
-                    }
+                    syncSwordUI();
                 }
             }
             updateUI();
@@ -1119,6 +1264,7 @@
             renderer.render(scene, camera);
         }
 
+        syncSwordUI();
         updateUI();
         spawnStage();
         animate();
