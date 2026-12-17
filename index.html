@@ -316,7 +316,7 @@
         </div>
 
         <div class="shop-item">
-            <span>Wood Block (+1 in Hotbar, Right-Click to Place)</span>
+            <span>Wood Block (+1 in Hotbar, Right-Click to Place & Stack)</span>
             <button id="buyWoodBtn">Buy 1 Wood (5 Coins)</button>
         </div>
 
@@ -327,8 +327,9 @@
         </div>
 
         <div class="shop-item">
-            <span>Super Jump (Press Q to Jump High)</span>
+            <span id="superJumpText">Super Jump (Press Q to Jump High)</span>
             <button id="buySuperJumpBtn">Buy Super Jump (10 Coins)</button>
+            <button id="upgradeSuperJumpBtn" style="display: none;">Upgrade Super Jump (15 Coins)</button>
         </div>
 
         <div class="shop-item">
@@ -442,6 +443,7 @@
 
         // Special Power-ups
         let hasSuperJump = false;
+        let superJumpLevel = 0;
         let verticalVelocity = 0;
         let isJumping = false;
 
@@ -496,7 +498,9 @@
         const tntText = document.getElementById("tntText");
         const buyTntBtn = document.getElementById("buyTntBtn");
         const upgradeTntBtn = document.getElementById("upgradeTntBtn");
+        const superJumpText = document.getElementById("superJumpText");
         const buySuperJumpBtn = document.getElementById("buySuperJumpBtn");
+        const upgradeSuperJumpBtn = document.getElementById("upgradeSuperJumpBtn");
         const buyInvisibilityBtn = document.getElementById("buyInvisibilityBtn");
         const btnHide = document.getElementById("btnHide");
         const viewToggleBtn = document.getElementById("viewToggleBtn");
@@ -767,7 +771,11 @@
 
         function triggerJump() {
             if (isPaused || isShopOpen || isJumping) return;
-            verticalVelocity = hasSuperJump ? 0.42 : 0.26;
+            if (hasSuperJump) {
+                verticalVelocity = 0.38 + superJumpLevel * 0.10;
+            } else {
+                verticalVelocity = 0.26;
+            }
             isJumping = true;
         }
 
@@ -926,16 +934,19 @@
 
             const bx = Math.max(-38, Math.min(38, Math.round(targetX / blockSize) * blockSize));
             const bz = Math.max(-38, Math.min(38, Math.round(targetZ / blockSize) * blockSize));
-            const by = 1;
+
+            let topY = 0;
+            for (const b of woodBlocks) {
+                if (Math.abs(b.position.x - bx) < 0.1 && Math.abs(b.position.z - bz) < 0.1) {
+                    topY = Math.max(topY, b.position.y + 1);
+                }
+            }
+            const by = topY + 1;
 
             const playerDistXZ = Math.hypot(bx - playerGroup.position.x, bz - playerGroup.position.z);
-            if (playerDistXZ < 1.2 && playerGroup.position.y < 1.8) return;
-
-            const exists = woodBlocks.some(b =>
-                Math.abs(b.position.x - bx) < 0.1 &&
-                Math.abs(b.position.z - bz) < 0.1
-            );
-            if (exists) return;
+            if (playerDistXZ < 1.2 && playerGroup.position.y < by + 1 && playerGroup.position.y + 1.8 > by - 1) {
+                return;
+            }
 
             const woodGeo = new THREE.BoxGeometry(blockSize, blockSize, blockSize);
             const woodMat = new THREE.MeshStandardMaterial({ color: 0x9c6b3f });
@@ -1080,7 +1091,7 @@
 
                 const forward = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
                 tntGroup.position.copy(playerGroup.position).addScaledVector(forward, 2);
-                tntGroup.position.y = 0.4;
+                tntGroup.position.y = Math.max(0.4, playerGroup.position.y + 0.4);
                 scene.add(tntGroup);
 
                 setTimeout(() => {
@@ -1150,8 +1161,22 @@
             if (!hasSuperJump && coins >= 10) {
                 coins -= 10;
                 hasSuperJump = true;
+                superJumpLevel = 1;
+                superJumpText.textContent = `Super Jump Level ${superJumpLevel}`;
                 buySuperJumpBtn.textContent = "Super Jump Unlocked!";
                 buySuperJumpBtn.disabled = true;
+                upgradeSuperJumpBtn.style.display = "block";
+                updateUI();
+            }
+        });
+
+        upgradeSuperJumpBtn.addEventListener("click", () => {
+            const upgradeCost = 15 * superJumpLevel;
+            if (hasSuperJump && coins >= upgradeCost) {
+                coins -= upgradeCost;
+                superJumpLevel++;
+                superJumpText.textContent = `Super Jump Level ${superJumpLevel}`;
+                upgradeSuperJumpBtn.textContent = `Upgrade Super Jump (${15 * superJumpLevel} Coins)`;
                 updateUI();
             }
         });
@@ -1167,13 +1192,37 @@
             }
         });
 
-        function collidesWithWood(x, z, radius) {
+        function getGroundHeight(x, z, currentY) {
+            let groundY = 0;
             const halfBlock = 1.0;
+            const radius = 0.45;
+
             for (const block of woodBlocks) {
                 const dx = Math.abs(x - block.position.x);
                 const dz = Math.abs(z - block.position.z);
                 if (dx < halfBlock + radius && dz < halfBlock + radius) {
-                    return true;
+                    const blockTop = block.position.y + 1;
+                    if (currentY >= blockTop - 0.35 && blockTop > groundY) {
+                        groundY = blockTop;
+                    }
+                }
+            }
+            return groundY;
+        }
+
+        function collidesWithWood(x, z, radius) {
+            const halfBlock = 1.0;
+            for (const block of woodBlocks) {
+                const blockBottom = block.position.y - 1;
+                const blockTop = block.position.y + 1;
+                const playerTop = playerGroup.position.y + 1.8;
+
+                if (playerGroup.position.y < blockTop - 0.1 && playerTop > blockBottom + 0.1) {
+                    const dx = Math.abs(x - block.position.x);
+                    const dz = Math.abs(z - block.position.z);
+                    if (dx < halfBlock + radius && dz < halfBlock + radius) {
+                        return true;
+                    }
                 }
             }
             return false;
@@ -1198,19 +1247,24 @@
                     const nextX = Math.max(-38, Math.min(38, playerGroup.position.x + moveVec.x));
                     const nextZ = Math.max(-38, Math.min(38, playerGroup.position.z + moveVec.z));
 
-                    if (playerGroup.position.y >= 1.9 || !collidesWithWood(nextX, playerGroup.position.z, 0.45)) {
+                    if (!collidesWithWood(nextX, playerGroup.position.z, 0.45)) {
                         playerGroup.position.x = nextX;
                     }
-                    if (playerGroup.position.y >= 1.9 || !collidesWithWood(playerGroup.position.x, nextZ, 0.45)) {
+                    if (!collidesWithWood(playerGroup.position.x, nextZ, 0.45)) {
                         playerGroup.position.z = nextZ;
                     }
                 }
 
-                if (isJumping) {
+                const floorY = getGroundHeight(playerGroup.position.x, playerGroup.position.z, playerGroup.position.y);
+
+                if (isJumping || playerGroup.position.y > floorY) {
+                    isJumping = true;
                     playerGroup.position.y += verticalVelocity;
                     verticalVelocity -= 0.02;
-                    if (playerGroup.position.y <= 0) {
-                        playerGroup.position.y = 0;
+
+                    const landingFloorY = getGroundHeight(playerGroup.position.x, playerGroup.position.z, playerGroup.position.y);
+                    if (playerGroup.position.y <= landingFloorY) {
+                        playerGroup.position.y = landingFloorY;
                         isJumping = false;
                         verticalVelocity = 0;
                     }
@@ -1234,7 +1288,7 @@
                             z.mesh.position.x - playerGroup.position.x,
                             z.mesh.position.z - playerGroup.position.z
                         );
-                        if (distToPlayer < 1.1 && playerGroup.position.y < 1.2 && hurtCooldown === 0) {
+                        if (distToPlayer < 1.1 && Math.abs(playerGroup.position.y - z.mesh.position.y) < 1.2 && hurtCooldown === 0) {
                             life = Math.max(0, life - 1);
                             hurtCooldown = 45;
                             updateUI();
