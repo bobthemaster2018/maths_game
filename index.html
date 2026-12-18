@@ -19,7 +19,7 @@
             position: absolute;
             top: 10px;
             width: 100%;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: bold;
             text-shadow: 1px 1px black;
             pointer-events: none;
@@ -45,54 +45,69 @@
         }
         #hotbar {
             position: absolute;
-            bottom: 18px;
+            bottom: 14px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            gap: 8px;
-            z-index: 15;
-            pointer-events: none;
+            gap: 5px;
+            max-width: 96vw;
+            overflow-x: auto;
+            padding: 4px;
+            z-index: 16;
+            pointer-events: auto;
         }
         .hotbar-slot {
             position: relative;
-            width: 56px;
-            height: 56px;
+            min-width: 52px;
+            height: 54px;
             background: rgba(30, 30, 30, 0.85);
-            border: 3px solid #ddd;
+            border: 2px solid #777;
             border-radius: 6px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: bold;
-            box-shadow: 0 0 10px rgba(0,0,0,0.7);
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(0,0,0,0.7);
+            padding: 2px;
         }
-        .wood-icon {
-            width: 22px;
-            height: 22px;
-            background: #9c6b3f;
-            border: 2px solid #5c3c1e;
-            margin-bottom: 3px;
+        .hotbar-slot.active {
+            border-color: #ffd700;
+            background: rgba(65, 60, 30, 0.92);
         }
-        #woodCount {
+        .slot-swatch {
+            width: 18px;
+            height: 18px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-bottom: 2px;
+        }
+        .slot-num {
             position: absolute;
-            bottom: 3px;
-            right: 5px;
-            font-size: 12px;
+            top: 2px;
+            left: 4px;
+            font-size: 9px;
+            color: #ccc;
+        }
+        .slot-count {
+            position: absolute;
+            bottom: 2px;
+            right: 4px;
+            font-size: 11px;
             color: #ffd700;
             text-shadow: 1px 1px black;
         }
         #openShopPrompt {
             position: absolute;
-            bottom: 84px;
+            bottom: 78px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(0, 0, 0, 0.7);
+            background: rgba(0, 0, 0, 0.72);
             border: 2px solid white;
-            padding: 6px 14px;
+            padding: 5px 12px;
             border-radius: 6px;
-            font-size: 12px;
+            font-size: 11px;
             pointer-events: none;
             display: none;
             z-index: 12;
@@ -107,8 +122,8 @@
             border: 6px solid #4a4a4a;
             border-radius: 12px;
             padding: 20px;
-            width: 340px;
-            max-width: 90vw;
+            width: 350px;
+            max-width: 92vw;
             max-height: 80vh;
             overflow-y: auto;
             text-align: left;
@@ -198,10 +213,10 @@
         }
         #joystickZone {
             position: absolute;
-            bottom: 34px;
-            left: 28px;
-            width: 126px;
-            height: 126px;
+            bottom: 84px;
+            left: 24px;
+            width: 118px;
+            height: 118px;
             border-radius: 50%;
             background: rgba(30, 30, 30, 0.45);
             border: 2px solid rgba(255, 255, 255, 0.55);
@@ -212,10 +227,10 @@
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 52px;
-            height: 52px;
-            margin-left: -26px;
-            margin-top: -26px;
+            width: 48px;
+            height: 48px;
+            margin-left: -24px;
+            margin-top: -24px;
             border-radius: 50%;
             background: rgba(220, 220, 220, 0.78);
             border: 2px solid rgba(255, 255, 255, 0.95);
@@ -223,15 +238,15 @@
         }
         .mc-right-pad {
             position: absolute;
-            bottom: 30px;
-            right: 20px;
+            bottom: 80px;
+            right: 18px;
             display: grid;
-            grid-template-columns: repeat(2, 62px);
-            gap: 8px;
+            grid-template-columns: repeat(2, 60px);
+            gap: 6px;
             pointer-events: auto;
         }
         .mc-btn {
-            height: 50px;
+            height: 46px;
             margin: 0;
             padding: 0;
             width: auto;
@@ -240,7 +255,7 @@
             border-radius: 10px;
             color: white;
             font-weight: bold;
-            font-size: 12px;
+            font-size: 11px;
             touch-action: none;
         }
         .mc-btn:active {
@@ -256,7 +271,7 @@
 
     <div id="crosshair">+</div>
     <button id="shopToggleBtn">🛒 Shop</button>
-    <div id="openShopPrompt">Click <b>Shop</b> or Press <b>B</b> | <b>Right-Click</b> Place Wood | <b>Left-Click</b> Break Wood</div>
+    <div id="openShopPrompt">Shop: <b>B</b> | Place: <b>Right-Click</b> | Break: <b>Left-Click</b> | Door: <b>E</b> | Slot: <b>1-9, 0</b></div>
     <div id="pauseScreen">PAUSED - Click screen to resume</div>
 
     <div id="hud">
@@ -264,16 +279,11 @@
         Stage: <span id="stageNum">1</span> |
         Zombies: <span id="zombieCount">5</span> |
         Coins: <span id="coins">0</span> |
+        Held: <span id="heldBlockName">Wood</span> |
         Sword: <span id="swordName">Wooden Sword</span>
     </div>
 
-    <div id="hotbar">
-        <div class="hotbar-slot" title="Right-Click Place Wood / Left-Click Break Wood">
-            <div class="wood-icon"></div>
-            <span>Wood</span>
-            <span id="woodCount">0</span>
-        </div>
-    </div>
+    <div id="hotbar"></div>
 
     <div id="tabletControls">
         <div id="joystickZone">
@@ -283,10 +293,11 @@
         <div class="mc-right-pad">
             <button class="mc-btn" id="btnAttack">⚔️ Hit</button>
             <button class="mc-btn" id="btnJump">⬆️ Jump</button>
-            <button class="mc-btn" id="btnPlaceWood">🪵 Place</button>
+            <button class="mc-btn" id="btnPlaceWood">🧱 Place</button>
             <button class="mc-btn" id="btnBreakWood">🪓 Break</button>
-            <button class="mc-btn" id="btnTnt" style="grid-column: span 2;">💣 TNT</button>
-            <button class="mc-btn" id="btnHide">👻 Hide: OFF</button>
+            <button class="mc-btn" id="btnDoor">🚪 Door</button>
+            <button class="mc-btn" id="btnTnt">💣 TNT</button>
+            <button class="mc-btn" id="btnHide" style="grid-column: span 2;">👻 Hide: OFF</button>
         </div>
     </div>
 
@@ -322,8 +333,8 @@
         </div>
 
         <div class="shop-item">
-            <span>Wood Block (+1 in Hotbar, Place Anywhere Including Air)</span>
-            <button id="buyWoodBtn">Buy 1 Wood (5 Coins)</button>
+            <strong>Blocks, Grass & Doors (Place Anywhere Including Air)</strong>
+            <div id="blockShopList"></div>
         </div>
 
         <div class="shop-item">
@@ -389,14 +400,8 @@
         let musicNoteIndex = 0;
 
         const calmNotes = [
-            261.63, // C4
-            329.63, // E4
-            392.00, // G4
-            493.88, // B4
-            440.00, // A4
-            329.63, // E4
-            392.00, // G4
-            293.66  // D4
+            261.63, 329.63, 392.00, 493.88,
+            440.00, 329.63, 392.00, 293.66
         ];
 
         function ensureAudioContext() {
@@ -431,7 +436,6 @@
 
             osc.connect(gain);
             gain.connect(audioCtx.destination);
-
             osc.start(now);
             osc.stop(now + 2.2);
         }
@@ -476,7 +480,6 @@
             if (!audioCtx) return;
 
             const now = audioCtx.currentTime;
-
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.type = "square";
@@ -557,8 +560,6 @@
             if (!audioCtx) return;
 
             const now = audioCtx.currentTime;
-
-            // Deep boom
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.type = "sawtooth";
@@ -573,7 +574,6 @@
             osc.start(now);
             osc.stop(now + 0.56);
 
-            // Blast noise burst
             const bufferSize = Math.floor(audioCtx.sampleRate * 0.45);
             const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
             const data = buffer.getChannelData(0);
@@ -590,6 +590,27 @@
             noise.connect(noiseGain);
             noiseGain.connect(audioCtx.destination);
             noise.start(now);
+        }
+
+        function playDoorSound(isOpen) {
+            if (!soundEnabled) return;
+            ensureAudioContext();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(isOpen ? 190 : 250, now);
+            osc.frequency.exponentialRampToValueAtTime(isOpen ? 290 : 140, now + 0.12);
+
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.13);
         }
 
         ["pointerdown", "keydown", "touchstart"].forEach(evt => {
@@ -650,6 +671,29 @@
         playerGroup.position.set(0, 0, 0);
         scene.add(playerGroup);
 
+        // --- 13 Placeable Types: Wood + Grass + Door + 10 More Blocks ---
+        const blockCatalog = [
+            { id: "wood", name: "Wood", color: "#9c6b3f", hex: 0x9c6b3f, cost: 5, kind: "block" },
+            { id: "grass", name: "Grass", color: "#4ea832", hex: 0x4ea832, cost: 4, kind: "grass" },
+            { id: "door", name: "Door", color: "#b5763a", hex: 0xb5763a, cost: 12, kind: "door" },
+            { id: "stone", name: "Stone", color: "#858585", hex: 0x858585, cost: 6, kind: "block" },
+            { id: "cobble", name: "Cobble", color: "#696969", hex: 0x696969, cost: 6, kind: "block" },
+            { id: "brick", name: "Brick", color: "#b84a39", hex: 0xb84a39, cost: 8, kind: "block" },
+            { id: "glass", name: "Glass", color: "#a8e6ff", hex: 0xa8e6ff, cost: 8, kind: "glass" },
+            { id: "glowstone", name: "Glow", color: "#ffd859", hex: 0xffd859, cost: 12, kind: "glow" },
+            { id: "sand", name: "Sand", color: "#e6cf8a", hex: 0xe6cf8a, cost: 5, kind: "block" },
+            { id: "snow", name: "Snow", color: "#f2f8ff", hex: 0xf2f8ff, cost: 5, kind: "block" },
+            { id: "ice", name: "Ice", color: "#7fd8ff", hex: 0x7fd8ff, cost: 7, kind: "ice" },
+            { id: "gold", name: "Gold", color: "#ffd700", hex: 0xffd700, cost: 20, kind: "block" },
+            { id: "diamond", name: "Diamond", color: "#00ffff", hex: 0x00ffff, cost: 30, kind: "block" }
+        ];
+
+        const inventory = {};
+        blockCatalog.forEach(item => { inventory[item.id] = 0; });
+        inventory.grass = 3;
+        inventory.door = 1;
+        let selectedSlotIndex = 0;
+
         let life = 10;
         let hurtCooldown = 0;
         let stepSoundCooldown = 0;
@@ -657,8 +701,7 @@
         let coins = 0;
         let swordLevel = 1;
         let tntLevel = 1;
-        let woodCount = 0;
-        let woodBlocks = [];
+        let placedItems = []; // { mesh, typeId, kind, isOpen, closedRotY }
         let tntBlocks = [];
         let zombies = [];
         let isThirdPerson = false;
@@ -714,11 +757,12 @@
         const zombieCountEl = document.getElementById("zombieCount");
         const coinsEl = document.getElementById("coins");
         const tabletCoins = document.getElementById("tabletCoins");
-        const woodCountEl = document.getElementById("woodCount");
+        const heldBlockNameEl = document.getElementById("heldBlockName");
+        const hotbarEl = document.getElementById("hotbar");
+        const blockShopListEl = document.getElementById("blockShopList");
         const swordNameEl = document.getElementById("swordName");
         const currentSwordText = document.getElementById("currentSwordText");
         const buySwordBtn = document.getElementById("buySwordBtn");
-        const buyWoodBtn = document.getElementById("buyWoodBtn");
         const tntText = document.getElementById("tntText");
         const buyTntBtn = document.getElementById("buyTntBtn");
         const upgradeTntBtn = document.getElementById("upgradeTntBtn");
@@ -761,6 +805,42 @@
             opt.textContent = `${s.name} (Dmg: ${s.dmg})`;
             ownerSwordSelect.appendChild(opt);
         });
+
+        function buildHotbarAndShop() {
+            hotbarEl.innerHTML = "";
+            blockShopListEl.innerHTML = "";
+
+            blockCatalog.forEach((item, idx) => {
+                const keyLabel = idx < 9 ? String(idx + 1) : (idx === 9 ? "0" : "");
+                const slot = document.createElement("div");
+                slot.className = "hotbar-slot" + (idx === selectedSlotIndex ? " active" : "");
+                slot.innerHTML = `
+                    <span class="slot-num">${keyLabel}</span>
+                    <div class="slot-swatch" style="background:${item.color};"></div>
+                    <span>${item.name}</span>
+                    <span class="slot-count" id="count_${item.id}">${inventory[item.id]}</span>
+                `;
+                slot.addEventListener("click", () => {
+                    selectedSlotIndex = idx;
+                    updateUI();
+                });
+                hotbarEl.appendChild(slot);
+
+                const row = document.createElement("div");
+                row.style.marginTop = "6px";
+                const btn = document.createElement("button");
+                btn.textContent = `Buy ${item.name} (${item.cost} Coins)`;
+                btn.addEventListener("click", () => {
+                    if (coins >= item.cost) {
+                        coins -= item.cost;
+                        inventory[item.id]++;
+                        updateUI();
+                    }
+                });
+                row.appendChild(btn);
+                blockShopListEl.appendChild(row);
+            });
+        }
 
         function updateSoundUI() {
             soundStatusText.textContent = `Sound & Calm Music: ${soundEnabled ? "ON" : "OFF"}`;
@@ -805,9 +885,19 @@
             zombieCountEl.textContent = zombies.length;
             coinsEl.textContent = coins;
             tabletCoins.textContent = coins;
-            woodCountEl.textContent = woodCount;
             tntText.textContent = `TNT Level ${tntLevel} (Radius: ${getTntRadius().toFixed(1)})`;
             btnHide.textContent = `👻 Hide: ${isInvisible ? "ON" : "OFF"}`;
+
+            const activeItem = blockCatalog[selectedSlotIndex] || blockCatalog[0];
+            heldBlockNameEl.textContent = activeItem.name;
+
+            const slots = hotbarEl.querySelectorAll(".hotbar-slot");
+            slots.forEach((slotEl, idx) => {
+                slotEl.classList.toggle("active", idx === selectedSlotIndex);
+                const item = blockCatalog[idx];
+                const cntEl = document.getElementById(`count_${item.id}`);
+                if (cntEl) cntEl.textContent = inventory[item.id];
+            });
         }
 
         function spawnZombie() {
@@ -867,8 +957,8 @@
             verticalVelocity = 0;
             isJumping = false;
 
-            woodBlocks.forEach(b => scene.remove(b));
-            woodBlocks = [];
+            placedItems.forEach(p => scene.remove(p.mesh));
+            placedItems = [];
             tntBlocks.forEach(t => scene.remove(t));
             tntBlocks = [];
 
@@ -897,41 +987,131 @@
             return new THREE.Vector3(gx, gy, gz);
         }
 
-        function placeWoodBlock() {
-            if (woodCount <= 0 || isPaused || isShopOpen) return;
+        function createItemMesh(item) {
+            if (item.kind === "door") {
+                const doorGroup = new THREE.Group();
+                const panel = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.9, 1.9, 0.16),
+                    new THREE.MeshStandardMaterial({ color: item.hex })
+                );
+                panel.position.y = 0.45;
+                const knob = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.12, 0.12, 0.24),
+                    new THREE.MeshStandardMaterial({ color: 0xffd700 })
+                );
+                knob.position.set(0.32, 0.45, 0);
+                doorGroup.add(panel, knob);
+                return doorGroup;
+            }
+
+            if (item.kind === "grass") {
+                const grassGroup = new THREE.Group();
+                const baseTurf = new THREE.Mesh(
+                    new THREE.BoxGeometry(1, 0.35, 1),
+                    new THREE.MeshStandardMaterial({ color: item.hex })
+                );
+                baseTurf.position.y = -0.32;
+                const blade1 = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.14, 0.55, 0.14),
+                    new THREE.MeshStandardMaterial({ color: 0x67c942 })
+                );
+                blade1.position.set(-0.2, 0.12, 0.1);
+                const blade2 = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.14, 0.65, 0.14),
+                    new THREE.MeshStandardMaterial({ color: 0x3f8f24 })
+                );
+                blade2.position.set(0.18, 0.17, -0.15);
+                grassGroup.add(baseTurf, blade1, blade2);
+                return grassGroup;
+            }
+
+            const geo = new THREE.BoxGeometry(1, 1, 1);
+            const matParams = { color: item.hex };
+            if (item.kind === "glass" || item.kind === "ice") {
+                matParams.transparent = true;
+                matParams.opacity = 0.68;
+            }
+            if (item.kind === "glow") {
+                matParams.emissive = new THREE.Color(item.hex);
+                matParams.emissiveIntensity = 0.35;
+            }
+            return new THREE.Mesh(geo, new THREE.MeshStandardMaterial(matParams));
+        }
+
+        function placeSelectedItem() {
+            const item = blockCatalog[selectedSlotIndex] || blockCatalog[0];
+            if ((inventory[item.id] || 0) <= 0 || isPaused || isShopOpen) return;
+
             const pos = getTargetBlockSpot();
+            if (item.kind !== "door" && item.kind !== "grass") {
+                const dx = Math.abs(pos.x - playerGroup.position.x);
+                const dz = Math.abs(pos.z - playerGroup.position.z);
+                const dy = pos.y - playerGroup.position.y;
+                if (dx < 0.7 && dz < 0.7 && dy > -0.5 && dy < 1.8) return;
+            }
 
-            const dx = Math.abs(pos.x - playerGroup.position.x);
-            const dz = Math.abs(pos.z - playerGroup.position.z);
-            const dy = pos.y - playerGroup.position.y;
-            if (dx < 0.7 && dz < 0.7 && dy > -0.5 && dy < 1.8) return;
-
-            const exists = woodBlocks.some(b =>
-                Math.abs(b.position.x - pos.x) < 0.1 &&
-                Math.abs(b.position.y - pos.y) < 0.1 &&
-                Math.abs(b.position.z - pos.z) < 0.1
+            const exists = placedItems.some(p =>
+                Math.abs(p.mesh.position.x - pos.x) < 0.1 &&
+                Math.abs(p.mesh.position.y - pos.y) < 0.1 &&
+                Math.abs(p.mesh.position.z - pos.z) < 0.1
             );
             if (exists) return;
 
-            const blockGeo = new THREE.BoxGeometry(1, 1, 1);
-            const blockMat = new THREE.MeshStandardMaterial({ color: 0x9c6b3f });
-            const block = new THREE.Mesh(blockGeo, blockMat);
-            block.position.copy(pos);
-            scene.add(block);
-            woodBlocks.push(block);
+            const mesh = createItemMesh(item);
+            mesh.position.copy(pos);
+            if (item.kind === "door") {
+                const snappedYaw = Math.round(yaw / (Math.PI / 2)) * (Math.PI / 2);
+                mesh.rotation.y = snappedYaw;
+            }
+            scene.add(mesh);
 
-            woodCount--;
+            placedItems.push({
+                mesh,
+                typeId: item.id,
+                kind: item.kind,
+                isOpen: false,
+                closedRotY: mesh.rotation.y
+            });
+
+            inventory[item.id]--;
             updateUI();
         }
 
-        function tryBreakWoodBlock() {
+        function toggleNearestDoor() {
+            if (isPaused || isShopOpen) return;
+            const origin = new THREE.Vector3(
+                playerGroup.position.x,
+                playerGroup.position.y + 1.2,
+                playerGroup.position.z
+            );
+            let nearestDoor = null;
+            let bestDist = 4.0;
+
+            for (const p of placedItems) {
+                if (p.kind === "door") {
+                    const d = p.mesh.position.distanceTo(origin);
+                    if (d < bestDist) {
+                        bestDist = d;
+                        nearestDoor = p;
+                    }
+                }
+            }
+
+            if (nearestDoor) {
+                nearestDoor.isOpen = !nearestDoor.isOpen;
+                nearestDoor.mesh.rotation.y = nearestDoor.closedRotY + (nearestDoor.isOpen ? Math.PI / 2 : 0);
+                playDoorSound(nearestDoor.isOpen);
+            }
+        }
+
+        function tryBreakOrInteract() {
             if (isPaused || isShopOpen) return;
             const target = getTargetBlockSpot();
             let bestIdx = -1;
             let bestDist = 3.2;
 
-            woodBlocks.forEach((b, idx) => {
-                const d = b.position.distanceTo(target);
+            placedItems.forEach((p, idx) => {
+                const d = p.mesh.position.distanceTo(target);
                 if (d < bestDist) {
                     bestDist = d;
                     bestIdx = idx;
@@ -939,9 +1119,10 @@
             });
 
             if (bestIdx !== -1) {
-                scene.remove(woodBlocks[bestIdx]);
-                woodBlocks.splice(bestIdx, 1);
-                woodCount++;
+                const removed = placedItems[bestIdx];
+                scene.remove(removed.mesh);
+                placedItems.splice(bestIdx, 1);
+                inventory[removed.typeId] = (inventory[removed.typeId] || 0) + 1;
                 playBreakBlockSound();
                 updateUI();
             } else {
@@ -1057,14 +1238,6 @@
             }
         });
 
-        buyWoodBtn.addEventListener("click", () => {
-            if (coins >= 5) {
-                coins -= 5;
-                woodCount++;
-                updateUI();
-            }
-        });
-
         buyTntBtn.addEventListener("click", () => {
             if (coins >= 50) {
                 closeTabletShop();
@@ -1119,7 +1292,7 @@
             isOwnerOpen = true;
             ownerPinInput.value = "";
             pinError.style.display = "none";
-            ownerLogsInput.value = woodCount;
+            ownerLogsInput.value = inventory.wood || 0;
             ownerCoinsInput.value = coins;
             ownerSwordSelect.value = swordLevel;
             ownerModal.style.display = "block";
@@ -1142,7 +1315,7 @@
         setOwnerLogsBtn.addEventListener("click", () => {
             const val = parseInt(ownerLogsInput.value, 10);
             if (!isNaN(val) && val >= 0) {
-                woodCount = val;
+                inventory.wood = val;
                 updateUI();
             }
         });
@@ -1222,7 +1395,7 @@
 
         const joystickZone = document.getElementById("joystickZone");
         const joystickKnob = document.getElementById("joystickKnob");
-        const maxJoyRadius = 38;
+        const maxJoyRadius = 36;
 
         function updateJoystick(clientX, clientY) {
             const rect = joystickZone.getBoundingClientRect();
@@ -1259,7 +1432,7 @@
             for (const t of e.changedTouches) {
                 if (t.identifier === activeJoyTouchId) continue;
                 const target = t.target;
-                if (target.closest("#tabletControls") || target.closest("#shopToggleBtn") || target.closest("#tabletShop") || target.closest("#ownerModal")) {
+                if (target.closest("#tabletControls") || target.closest("#shopToggleBtn") || target.closest("#hotbar") || target.closest("#tabletShop") || target.closest("#ownerModal")) {
                     continue;
                 }
                 if (activeLookTouchId === null) {
@@ -1317,12 +1490,17 @@
 
         document.getElementById("btnPlaceWood").addEventListener("touchstart", (e) => {
             e.preventDefault();
-            placeWoodBlock();
+            placeSelectedItem();
         }, { passive: false });
 
         document.getElementById("btnBreakWood").addEventListener("touchstart", (e) => {
             e.preventDefault();
-            tryBreakWoodBlock();
+            tryBreakOrInteract();
+        }, { passive: false });
+
+        document.getElementById("btnDoor").addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            toggleNearestDoor();
         }, { passive: false });
 
         document.getElementById("btnTnt").addEventListener("touchstart", (e) => {
@@ -1353,10 +1531,10 @@
                     return;
                 }
                 if (!isPaused) {
-                    tryBreakWoodBlock();
+                    tryBreakOrInteract();
                 }
             } else if (e.button === 2 && !isPaused) {
-                placeWoodBlock();
+                placeSelectedItem();
             }
         });
 
@@ -1418,6 +1596,19 @@
                 else openTabletShop();
                 return;
             }
+            if (e.code === "KeyE") {
+                toggleNearestDoor();
+                return;
+            }
+            if (e.code.startsWith("Digit")) {
+                const digit = parseInt(e.code.replace("Digit", ""), 10);
+                const idx = digit === 0 ? 9 : digit - 1;
+                if (idx >= 0 && idx < blockCatalog.length) {
+                    selectedSlotIndex = idx;
+                    updateUI();
+                }
+                return;
+            }
             if (e.code === "Space") {
                 e.preventDefault();
                 triggerJump();
@@ -1453,11 +1644,12 @@
 
         function getSupportHeightAt(x, z, currentY) {
             let supportY = 0;
-            for (const b of woodBlocks) {
-                const topY = b.position.y + 0.5;
+            for (const p of placedItems) {
+                if (p.kind === "door" || p.kind === "grass") continue;
+                const topY = p.mesh.position.y + 0.5;
                 if (
-                    Math.abs(x - b.position.x) < 0.65 &&
-                    Math.abs(z - b.position.z) < 0.65 &&
+                    Math.abs(x - p.mesh.position.x) < 0.65 &&
+                    Math.abs(z - p.mesh.position.z) < 0.65 &&
                     currentY >= topY - 0.35 &&
                     topY > supportY
                 ) {
@@ -1560,6 +1752,7 @@
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
 
+        buildHotbarAndShop();
         syncSwordUI();
         updateSoundUI();
         updateUI();
