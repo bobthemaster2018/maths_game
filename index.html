@@ -297,6 +297,11 @@
         </div>
 
         <div class="shop-item">
+            <span id="soundStatusText">Sound & Calm Music: ON</span>
+            <button id="toggleSoundBtn">🔊 Turn Sound OFF</button>
+        </div>
+
+        <div class="shop-item">
             <span>Owner Controls (PIN Required)</span>
             <button id="ownerOnlyBtn" style="background: #b86b00;">🔐 For Owner Only</button>
         </div>
@@ -377,6 +382,223 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <script>
+        // --- Web Audio Sound & Calm Music Engine ---
+        let audioCtx = null;
+        let soundEnabled = true;
+        let musicInterval = null;
+        let musicNoteIndex = 0;
+
+        const calmNotes = [
+            261.63, // C4
+            329.63, // E4
+            392.00, // G4
+            493.88, // B4
+            440.00, // A4
+            329.63, // E4
+            392.00, // G4
+            293.66  // D4
+        ];
+
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === "suspended") {
+                audioCtx.resume().catch(() => {});
+            }
+            if (soundEnabled && !musicInterval) {
+                startCalmMusic();
+            }
+        }
+
+        function playCalmNote() {
+            if (!soundEnabled || !audioCtx || isPaused) return;
+            const now = audioCtx.currentTime;
+            const freq = calmNotes[musicNoteIndex % calmNotes.length];
+            musicNoteIndex++;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.035, now + 0.25);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 2.2);
+        }
+
+        function startCalmMusic() {
+            if (musicInterval) return;
+            playCalmNote();
+            musicInterval = setInterval(playCalmNote, 1800);
+        }
+
+        function stopCalmMusic() {
+            if (musicInterval) {
+                clearInterval(musicInterval);
+                musicInterval = null;
+            }
+        }
+
+        function playMoveSound() {
+            if (!soundEnabled) return;
+            ensureAudioContext();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(115 + Math.random() * 20, now);
+            osc.frequency.exponentialRampToValueAtTime(55, now + 0.08);
+
+            gain.gain.setValueAtTime(0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.09);
+        }
+
+        function playBreakBlockSound() {
+            if (!soundEnabled) return;
+            ensureAudioContext();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "square";
+            osc.frequency.setValueAtTime(170, now);
+            osc.frequency.exponentialRampToValueAtTime(65, now + 0.14);
+
+            gain.gain.setValueAtTime(0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.15);
+
+            const bufferSize = Math.floor(audioCtx.sampleRate * 0.07);
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+            }
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+
+            const noiseGain = audioCtx.createGain();
+            noiseGain.gain.setValueAtTime(0.09, now);
+            noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+
+            noise.connect(noiseGain);
+            noiseGain.connect(audioCtx.destination);
+            noise.start(now);
+        }
+
+        function playZombieKillSound() {
+            if (!soundEnabled) return;
+            ensureAudioContext();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(240, now);
+            osc.frequency.exponentialRampToValueAtTime(75, now + 0.22);
+
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.23);
+        }
+
+        function playTntFuseSound() {
+            if (!soundEnabled) return;
+            ensureAudioContext();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(950, now);
+            osc.frequency.linearRampToValueAtTime(1350, now + 0.35);
+
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.36);
+        }
+
+        function playTntExplosionSound() {
+            if (!soundEnabled) return;
+            ensureAudioContext();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+
+            // Deep boom
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(130, now);
+            osc.frequency.exponentialRampToValueAtTime(28, now + 0.55);
+
+            gain.gain.setValueAtTime(0.22, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.56);
+
+            // Blast noise burst
+            const bufferSize = Math.floor(audioCtx.sampleRate * 0.45);
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 1.5);
+            }
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+
+            const noiseGain = audioCtx.createGain();
+            noiseGain.gain.setValueAtTime(0.2, now);
+            noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+            noise.connect(noiseGain);
+            noiseGain.connect(audioCtx.destination);
+            noise.start(now);
+        }
+
+        ["pointerdown", "keydown", "touchstart"].forEach(evt => {
+            window.addEventListener(evt, () => {
+                if (soundEnabled) ensureAudioContext();
+            }, { passive: true });
+        });
+
+        // --- Three.js Scene Setup ---
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0x7ec0ee);
 
@@ -392,14 +614,12 @@
         dirLight.position.set(15, 25, 10);
         scene.add(dirLight);
 
-        // Grass Arena Platform
         const arenaGeo = new THREE.BoxGeometry(80, 1, 80);
         const arenaMat = new THREE.MeshStandardMaterial({ color: 0x557a2b });
         const arena = new THREE.Mesh(arenaGeo, arenaMat);
         arena.position.set(0, -0.5, 0);
         scene.add(arena);
 
-        // Create Blocky Player (Steve Style)
         const playerGroup = new THREE.Group();
 
         const headMat = new THREE.MeshStandardMaterial({ color: 0xd8a078 });
@@ -432,6 +652,7 @@
 
         let life = 10;
         let hurtCooldown = 0;
+        let stepSoundCooldown = 0;
         let stage = 1;
         let coins = 0;
         let swordLevel = 1;
@@ -446,7 +667,6 @@
         let isOwnerOpen = false;
         let isTabletMode = false;
 
-        // Special Power-ups
         let hasSuperJump = false;
         let superJumpLevel = 0;
         let verticalVelocity = 0;
@@ -510,6 +730,8 @@
         const viewToggleBtn = document.getElementById("viewToggleBtn");
         const tabletModeText = document.getElementById("tabletModeText");
         const toggleTabletModeBtn = document.getElementById("toggleTabletModeBtn");
+        const soundStatusText = document.getElementById("soundStatusText");
+        const toggleSoundBtn = document.getElementById("toggleSoundBtn");
         const tabletControls = document.getElementById("tabletControls");
         const shopToggleBtn = document.getElementById("shopToggleBtn");
         const tabletShop = document.getElementById("tabletShop");
@@ -518,7 +740,6 @@
         const crosshair = document.getElementById("crosshair");
         const pauseScreen = document.getElementById("pauseScreen");
 
-        // Owner Menu Elements
         const ownerOnlyBtn = document.getElementById("ownerOnlyBtn");
         const ownerModal = document.getElementById("ownerModal");
         const ownerPinBox = document.getElementById("ownerPinBox");
@@ -539,6 +760,22 @@
             opt.value = idx + 1;
             opt.textContent = `${s.name} (Dmg: ${s.dmg})`;
             ownerSwordSelect.appendChild(opt);
+        });
+
+        function updateSoundUI() {
+            soundStatusText.textContent = `Sound & Calm Music: ${soundEnabled ? "ON" : "OFF"}`;
+            toggleSoundBtn.textContent = soundEnabled ? "🔊 Turn Sound OFF" : "🔇 Turn Sound ON";
+        }
+
+        toggleSoundBtn.addEventListener("click", () => {
+            soundEnabled = !soundEnabled;
+            if (soundEnabled) {
+                ensureAudioContext();
+                startCalmMusic();
+            } else {
+                stopCalmMusic();
+            }
+            updateSoundUI();
         });
 
         function getTntRadius() {
@@ -639,7 +876,6 @@
             spawnStage();
         }
 
-        // Mid-air block placement along look direction or directly below/in front of player
         function getTargetBlockSpot() {
             const forward = new THREE.Vector3(0, 0, -1);
             if (!isThirdPerson) {
@@ -654,7 +890,6 @@
                 playerGroup.position.z
             );
 
-            // Step forward up to 3.5 blocks and snap to a 1x1x1 grid so blocks float/stack in mid-air
             const spot = origin.clone().addScaledVector(forward, 2.5);
             const gx = Math.round(spot.x);
             const gy = Math.max(0.5, Math.round(spot.y - 0.5) + 0.5);
@@ -666,13 +901,11 @@
             if (woodCount <= 0 || isPaused || isShopOpen) return;
             const pos = getTargetBlockSpot();
 
-            // Prevent placing right on top of player's feet/head
             const dx = Math.abs(pos.x - playerGroup.position.x);
             const dz = Math.abs(pos.z - playerGroup.position.z);
             const dy = pos.y - playerGroup.position.y;
             if (dx < 0.7 && dz < 0.7 && dy > -0.5 && dy < 1.8) return;
 
-            // Avoid duplicate block in exact same cell
             const exists = woodBlocks.some(b =>
                 Math.abs(b.position.x - pos.x) < 0.1 &&
                 Math.abs(b.position.y - pos.y) < 0.1 &&
@@ -709,6 +942,7 @@
                 scene.remove(woodBlocks[bestIdx]);
                 woodBlocks.splice(bestIdx, 1);
                 woodCount++;
+                playBreakBlockSound();
                 updateUI();
             } else {
                 attackZombies();
@@ -719,6 +953,7 @@
             if (coins < 50 || isPaused || isShopOpen) return;
             coins -= 50;
             updateUI();
+            playTntFuseSound();
 
             const pos = getTargetBlockSpot();
             const tntGeo = new THREE.BoxGeometry(1, 1, 1);
@@ -731,15 +966,19 @@
             setTimeout(() => {
                 scene.remove(tntMesh);
                 tntBlocks = tntBlocks.filter(t => t !== tntMesh);
+                playTntExplosionSound();
                 const radius = getTntRadius();
+                let killedAny = false;
 
                 for (let i = zombies.length - 1; i >= 0; i--) {
                     if (zombies[i].mesh.position.distanceTo(pos) <= radius) {
                         scene.remove(zombies[i].mesh);
                         zombies.splice(i, 1);
                         coins += 5;
+                        killedAny = true;
                     }
                 }
+                if (killedAny) playZombieKillSound();
                 updateUI();
                 checkStageClear();
             }, 900);
@@ -751,11 +990,11 @@
             sword.rotation.x = 1.1;
             setTimeout(() => { sword.rotation.x = 0.3; }, 140);
 
+            let killedAny = false;
             for (let i = zombies.length - 1; i >= 0; i--) {
                 const dist = zombies[i].mesh.position.distanceTo(playerGroup.position);
                 if (dist <= 3.6) {
                     zombies[i].hp -= dmg;
-                    // Knockback
                     const pushDir = zombies[i].mesh.position.clone().sub(playerGroup.position).setY(0).normalize();
                     zombies[i].mesh.position.addScaledVector(pushDir, 0.8);
 
@@ -763,9 +1002,11 @@
                         scene.remove(zombies[i].mesh);
                         zombies.splice(i, 1);
                         coins += 5;
+                        killedAny = true;
                     }
                 }
             }
+            if (killedAny) playZombieKillSound();
             updateUI();
             checkStageClear();
         }
@@ -778,7 +1019,6 @@
             }
         }
 
-        // Shop & Owner Handlers
         function openTabletShop() {
             if (isShopOpen) return;
             isShopOpen = true;
@@ -787,6 +1027,7 @@
             openShopPrompt.style.display = "none";
             if (document.pointerLockElement) document.exitPointerLock();
             updateUI();
+            updateSoundUI();
         }
 
         function closeTabletShop() {
@@ -827,7 +1068,7 @@
         buyTntBtn.addEventListener("click", () => {
             if (coins >= 50) {
                 closeTabletShop();
-                coins += 50; // refunded inside placeTnt
+                coins += 50;
                 placeTnt();
             }
         });
@@ -966,7 +1207,6 @@
             else openTabletShop();
         });
 
-        // Movement & Camera State
         const keys = { w: false, a: false, s: false, d: false };
         const speed = 0.2;
         let joyX = 0;
@@ -980,7 +1220,6 @@
         let pitch = 0;
         let isPointerLocked = false;
 
-        // Minecraft-style Virtual Joystick on Left
         const joystickZone = document.getElementById("joystickZone");
         const joystickKnob = document.getElementById("joystickKnob");
         const maxJoyRadius = 38;
@@ -1015,7 +1254,6 @@
             updateJoystick(t.clientX, t.clientY);
         }, { passive: false });
 
-        // Drag anywhere else on screen in Tablet Mode to look around like Minecraft
         window.addEventListener("touchstart", (e) => {
             if (!isTabletMode || isShopOpen || isOwnerOpen) return;
             for (const t of e.changedTouches) {
@@ -1067,7 +1305,6 @@
         window.addEventListener("touchend", handleTouchEnd);
         window.addEventListener("touchcancel", handleTouchEnd);
 
-        // Tablet Action Buttons
         document.getElementById("btnAttack").addEventListener("touchstart", (e) => {
             e.preventDefault();
             attackZombies();
@@ -1245,14 +1482,19 @@
                 const forwardVec = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
                 const rightVec = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
 
-                const nextX = playerGroup.position.x + (forwardVec.x * moveForward + rightVec.x * moveRight) * speed;
-                const nextZ = playerGroup.position.z + (forwardVec.z * moveForward + rightVec.z * moveRight) * speed;
+                const dxMove = (forwardVec.x * moveForward + rightVec.x * moveRight) * speed;
+                const dzMove = (forwardVec.z * moveForward + rightVec.z * moveRight) * speed;
 
-                playerGroup.position.x = Math.max(-39, Math.min(39, nextX));
-                playerGroup.position.z = Math.max(-39, Math.min(39, nextZ));
+                playerGroup.position.x = Math.max(-39, Math.min(39, playerGroup.position.x + dxMove));
+                playerGroup.position.z = Math.max(-39, Math.min(39, playerGroup.position.z + dzMove));
                 playerGroup.rotation.y = yaw;
 
-                // Gravity & Wood Block Standing
+                if (stepSoundCooldown > 0) stepSoundCooldown--;
+                if (!isJumping && Math.hypot(dxMove, dzMove) > 0.02 && stepSoundCooldown === 0) {
+                    playMoveSound();
+                    stepSoundCooldown = 18;
+                }
+
                 const supportY = getSupportHeightAt(playerGroup.position.x, playerGroup.position.z, playerGroup.position.y);
                 verticalVelocity -= 0.015;
                 playerGroup.position.y += verticalVelocity;
@@ -1263,7 +1505,6 @@
                     isJumping = false;
                 }
 
-                // Zombie AI
                 if (hurtCooldown > 0) hurtCooldown--;
                 zombies.forEach(z => {
                     if (!isInvisible) {
@@ -1320,6 +1561,7 @@
         });
 
         syncSwordUI();
+        updateSoundUI();
         updateUI();
         spawnStage();
         animate();
