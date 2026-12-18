@@ -333,7 +333,7 @@
         </div>
 
         <div class="shop-item">
-            <strong>Blocks, Grass & Doors (Place Anywhere Including Air)</strong>
+            <strong>Blocks & Doors (Place Anywhere Including Air)</strong>
             <div id="blockShopList"></div>
         </div>
 
@@ -636,7 +636,7 @@
         scene.add(dirLight);
 
         const arenaGeo = new THREE.BoxGeometry(80, 1, 80);
-        const arenaMat = new THREE.MeshStandardMaterial({ color: 0x557a2b });
+        const arenaMat = new THREE.MeshStandardMaterial({ color: 0x6b6b6b });
         const arena = new THREE.Mesh(arenaGeo, arenaMat);
         arena.position.set(0, -0.5, 0);
         scene.add(arena);
@@ -671,15 +671,14 @@
         playerGroup.position.set(0, 0, 0);
         scene.add(playerGroup);
 
-        // --- 13 Placeable Types: Wood + Grass + Door + 10 More Blocks ---
+        // --- 12 Placeable Types: Wood + Transparent Glass + Door + 9 More Blocks ---
         const blockCatalog = [
             { id: "wood", name: "Wood", color: "#9c6b3f", hex: 0x9c6b3f, cost: 5, kind: "block" },
-            { id: "grass", name: "Grass", color: "#4ea832", hex: 0x4ea832, cost: 4, kind: "grass" },
+            { id: "glass", name: "Glass", color: "#9be7ff", hex: 0x9be7ff, cost: 8, kind: "glass" },
             { id: "door", name: "Door", color: "#b5763a", hex: 0xb5763a, cost: 12, kind: "door" },
             { id: "stone", name: "Stone", color: "#858585", hex: 0x858585, cost: 6, kind: "block" },
             { id: "cobble", name: "Cobble", color: "#696969", hex: 0x696969, cost: 6, kind: "block" },
             { id: "brick", name: "Brick", color: "#b84a39", hex: 0xb84a39, cost: 8, kind: "block" },
-            { id: "glass", name: "Glass", color: "#a8e6ff", hex: 0xa8e6ff, cost: 8, kind: "glass" },
             { id: "glowstone", name: "Glow", color: "#ffd859", hex: 0xffd859, cost: 12, kind: "glow" },
             { id: "sand", name: "Sand", color: "#e6cf8a", hex: 0xe6cf8a, cost: 5, kind: "block" },
             { id: "snow", name: "Snow", color: "#f2f8ff", hex: 0xf2f8ff, cost: 5, kind: "block" },
@@ -690,7 +689,7 @@
 
         const inventory = {};
         blockCatalog.forEach(item => { inventory[item.id] = 0; });
-        inventory.grass = 3;
+        inventory.glass = 4;
         inventory.door = 1;
         let selectedSlotIndex = 0;
 
@@ -701,7 +700,7 @@
         let coins = 0;
         let swordLevel = 1;
         let tntLevel = 1;
-        let placedItems = []; // { mesh, typeId, kind, isOpen, closedRotY }
+        let placedItems = [];
         let tntBlocks = [];
         let zombies = [];
         let isThirdPerson = false;
@@ -987,6 +986,28 @@
             return new THREE.Vector3(gx, gy, gz);
         }
 
+        function createTransparentGlassMesh(hexColor) {
+            const geo = new THREE.BoxGeometry(1, 1, 1);
+            const mat = new THREE.MeshStandardMaterial({
+                color: hexColor,
+                transparent: true,
+                opacity: 0.35,
+                roughness: 0.1,
+                metalness: 0.1,
+                depthWrite: false
+            });
+            const mesh = new THREE.Mesh(geo, mat);
+
+            const edgesGeo = new THREE.EdgesGeometry(geo);
+            const edgesMat = new THREE.LineBasicMaterial({
+                color: 0xdff6ff,
+                transparent: true,
+                opacity: 0.85
+            });
+            mesh.add(new THREE.LineSegments(edgesGeo, edgesMat));
+            return mesh;
+        }
+
         function createItemMesh(item) {
             if (item.kind === "door") {
                 const doorGroup = new THREE.Group();
@@ -1004,30 +1025,13 @@
                 return doorGroup;
             }
 
-            if (item.kind === "grass") {
-                const grassGroup = new THREE.Group();
-                const baseTurf = new THREE.Mesh(
-                    new THREE.BoxGeometry(1, 0.35, 1),
-                    new THREE.MeshStandardMaterial({ color: item.hex })
-                );
-                baseTurf.position.y = -0.32;
-                const blade1 = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.14, 0.55, 0.14),
-                    new THREE.MeshStandardMaterial({ color: 0x67c942 })
-                );
-                blade1.position.set(-0.2, 0.12, 0.1);
-                const blade2 = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.14, 0.65, 0.14),
-                    new THREE.MeshStandardMaterial({ color: 0x3f8f24 })
-                );
-                blade2.position.set(0.18, 0.17, -0.15);
-                grassGroup.add(baseTurf, blade1, blade2);
-                return grassGroup;
+            if (item.kind === "glass") {
+                return createTransparentGlassMesh(item.hex);
             }
 
             const geo = new THREE.BoxGeometry(1, 1, 1);
             const matParams = { color: item.hex };
-            if (item.kind === "glass" || item.kind === "ice") {
+            if (item.kind === "ice") {
                 matParams.transparent = true;
                 matParams.opacity = 0.68;
             }
@@ -1043,7 +1047,7 @@
             if ((inventory[item.id] || 0) <= 0 || isPaused || isShopOpen) return;
 
             const pos = getTargetBlockSpot();
-            if (item.kind !== "door" && item.kind !== "grass") {
+            if (item.kind !== "door") {
                 const dx = Math.abs(pos.x - playerGroup.position.x);
                 const dz = Math.abs(pos.z - playerGroup.position.z);
                 const dy = pos.y - playerGroup.position.y;
@@ -1645,7 +1649,7 @@
         function getSupportHeightAt(x, z, currentY) {
             let supportY = 0;
             for (const p of placedItems) {
-                if (p.kind === "door" || p.kind === "grass") continue;
+                if (p.kind === "door") continue;
                 const topY = p.mesh.position.y + 0.5;
                 if (
                     Math.abs(x - p.mesh.position.x) < 0.65 &&
