@@ -27,16 +27,15 @@
         }
         #shopToggleBtn {
             position: absolute;
-            bottom: 132px;
-            left: 50%;
-            transform: translateX(-50%);
+            top: 42px;
+            right: 14px;
             width: auto;
-            padding: 8px 18px;
+            padding: 8px 14px;
             background: rgba(40, 40, 40, 0.9);
             border: 2px solid #ffd700;
             color: #ffd700;
             font-weight: bold;
-            font-size: 14px;
+            font-size: 13px;
             border-radius: 6px;
             cursor: pointer;
             z-index: 22;
@@ -46,7 +45,7 @@
         }
         #hotbar {
             position: absolute;
-            bottom: 65px;
+            bottom: 18px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
@@ -56,8 +55,8 @@
         }
         .hotbar-slot {
             position: relative;
-            width: 58px;
-            height: 58px;
+            width: 56px;
+            height: 56px;
             background: rgba(30, 30, 30, 0.85);
             border: 3px solid #ddd;
             border-radius: 6px;
@@ -86,17 +85,18 @@
         }
         #openShopPrompt {
             position: absolute;
-            bottom: 20px;
+            bottom: 84px;
             left: 50%;
             transform: translateX(-50%);
             background: rgba(0, 0, 0, 0.7);
             border: 2px solid white;
-            padding: 8px 16px;
+            padding: 6px 14px;
             border-radius: 6px;
-            font-size: 14px;
+            font-size: 12px;
             pointer-events: none;
             display: none;
             z-index: 12;
+            white-space: nowrap;
         }
         #tabletShop, #ownerModal {
             position: absolute;
@@ -188,7 +188,7 @@
             background: rgba(0,0,0,0.6);
         }
 
-        /* On-Screen Tablet Touch Controls */
+        /* Minecraft-Style Tablet Touch Controls */
         #tabletControls {
             display: none;
             position: absolute;
@@ -196,46 +196,55 @@
             pointer-events: none;
             z-index: 18;
         }
-        .dpad {
+        #joystickZone {
             position: absolute;
-            bottom: 25px;
-            left: 20px;
+            bottom: 34px;
+            left: 28px;
+            width: 126px;
+            height: 126px;
+            border-radius: 50%;
+            background: rgba(30, 30, 30, 0.45);
+            border: 2px solid rgba(255, 255, 255, 0.55);
+            pointer-events: auto;
+            touch-action: none;
+        }
+        #joystickKnob {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 52px;
+            height: 52px;
+            margin-left: -26px;
+            margin-top: -26px;
+            border-radius: 50%;
+            background: rgba(220, 220, 220, 0.78);
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            pointer-events: none;
+        }
+        .mc-right-pad {
+            position: absolute;
+            bottom: 30px;
+            right: 20px;
             display: grid;
-            grid-template-columns: 54px 54px 54px;
-            grid-template-rows: 54px 54px 54px;
-            gap: 4px;
+            grid-template-columns: repeat(2, 62px);
+            gap: 8px;
             pointer-events: auto;
         }
-        .touch-btn {
-            background: rgba(50, 50, 50, 0.78);
+        .mc-btn {
+            height: 50px;
+            margin: 0;
+            padding: 0;
+            width: auto;
+            background: rgba(45, 45, 45, 0.78);
             border: 2px solid rgba(255, 255, 255, 0.8);
             border-radius: 10px;
             color: white;
             font-weight: bold;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0;
-            padding: 0;
-            width: auto;
+            font-size: 12px;
             touch-action: none;
         }
-        .touch-btn:active {
+        .mc-btn:active {
             background: rgba(130, 130, 130, 0.9);
-        }
-        .action-pad {
-            position: absolute;
-            bottom: 25px;
-            right: 20px;
-            display: grid;
-            grid-template-columns: repeat(2, 68px);
-            gap: 8px;
-            pointer-events: auto;
-        }
-        .action-btn {
-            height: 52px;
-            font-size: 12px;
         }
         #btnHide {
             display: none;
@@ -267,25 +276,17 @@
     </div>
 
     <div id="tabletControls">
-        <div class="dpad">
-            <div></div>
-            <button class="touch-btn" id="btnW">W</button>
-            <div></div>
-            <button class="touch-btn" id="btnA">A</button>
-            <div></div>
-            <button class="touch-btn" id="btnD">D</button>
-            <div></div>
-            <button class="touch-btn" id="btnS">S</button>
-            <div></div>
+        <div id="joystickZone">
+            <div id="joystickKnob"></div>
         </div>
 
-        <div class="action-pad">
-            <button class="touch-btn action-btn" id="btnAttack">⚔️ Hit</button>
-            <button class="touch-btn action-btn" id="btnJump">⬆️ Jump</button>
-            <button class="touch-btn action-btn" id="btnPlaceWood">🪵 Place</button>
-            <button class="touch-btn action-btn" id="btnBreakWood">🪓 Break</button>
-            <button class="touch-btn action-btn" id="btnTnt" style="grid-column: span 2;">💣 TNT</button>
-            <button class="touch-btn action-btn" id="btnHide">👻 Hide: OFF</button>
+        <div class="mc-right-pad">
+            <button class="mc-btn" id="btnAttack">⚔️ Hit</button>
+            <button class="mc-btn" id="btnJump">⬆️ Jump</button>
+            <button class="mc-btn" id="btnPlaceWood">🪵 Place</button>
+            <button class="mc-btn" id="btnBreakWood">🪓 Break</button>
+            <button class="mc-btn" id="btnTnt" style="grid-column: span 2;">💣 TNT</button>
+            <button class="mc-btn" id="btnHide">👻 Hide: OFF</button>
         </div>
     </div>
 
@@ -316,7 +317,7 @@
         </div>
 
         <div class="shop-item">
-            <span>Wood Block (+1 in Hotbar, Right-Click to Place & Stack)</span>
+            <span>Wood Block (+1 in Hotbar, Place Anywhere Including Air)</span>
             <button id="buyWoodBtn">Buy 1 Wood (5 Coins)</button>
         </div>
 
@@ -327,7 +328,7 @@
         </div>
 
         <div class="shop-item">
-            <span id="superJumpText">Super Jump (Press Q to Jump High)</span>
+            <span id="superJumpText">Super Jump (Press Q or Tap Jump)</span>
             <button id="buySuperJumpBtn">Buy Super Jump (10 Coins)</button>
             <button id="upgradeSuperJumpBtn" style="display: none;">Upgrade Super Jump (15 Coins)</button>
         </div>
@@ -384,8 +385,12 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
         document.body.appendChild(renderer.domElement);
 
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
         scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.5);
+        dirLight.position.set(15, 25, 10);
+        scene.add(dirLight);
 
         // Grass Arena Platform
         const arenaGeo = new THREE.BoxGeometry(80, 1, 80);
@@ -433,8 +438,8 @@
         let tntLevel = 1;
         let woodCount = 0;
         let woodBlocks = [];
+        let tntBlocks = [];
         let zombies = [];
-        let zombiesRemaining = 5;
         let isThirdPerson = false;
         let isPaused = false;
         let isShopOpen = false;
@@ -450,7 +455,6 @@
         let hasInvisibility = false;
         let isInvisible = false;
 
-        // 31 Swords Definition
         const swords = [
             { name: "Wooden Sword", dmg: 1, color: 0x8b5a2b, cost: 0 },
             { name: "Stone Sword", dmg: 2, color: 0x808080, cost: 10 },
@@ -537,6 +541,10 @@
             ownerSwordSelect.appendChild(opt);
         });
 
+        function getTntRadius() {
+            return 6.5 + (tntLevel - 1) * 2.5;
+        }
+
         function syncSwordUI() {
             const current = swords[swordLevel - 1];
             swordNameEl.textContent = current.name;
@@ -556,11 +564,315 @@
 
         function updateUI() {
             lifeNumEl.textContent = life;
+            stageNumEl.textContent = stage;
+            zombieCountEl.textContent = zombies.length;
             coinsEl.textContent = coins;
             tabletCoins.textContent = coins;
             woodCountEl.textContent = woodCount;
+            tntText.textContent = `TNT Level ${tntLevel} (Radius: ${getTntRadius().toFixed(1)})`;
             btnHide.textContent = `👻 Hide: ${isInvisible ? "ON" : "OFF"}`;
         }
+
+        function spawnZombie() {
+            const zGroup = new THREE.Group();
+            const zMat = new THREE.MeshStandardMaterial({ color: 0x4c9a2a });
+            const zShirtMat = new THREE.MeshStandardMaterial({ color: 0x2b6cb0 });
+            const zPantsMat = new THREE.MeshStandardMaterial({ color: 0x2d3748 });
+
+            const zHead = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.6), zMat);
+            zHead.position.y = 1.7;
+            zGroup.add(zHead);
+
+            const zBody = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.8, 0.3), zShirtMat);
+            zBody.position.y = 1.1;
+            zGroup.add(zBody);
+
+            const zArmL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.7, 0.22), zMat);
+            zArmL.position.set(-0.42, 1.25, 0.25);
+            zArmL.rotation.x = Math.PI / 2.2;
+            const zArmR = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.7, 0.22), zMat);
+            zArmR.position.set(0.42, 1.25, 0.25);
+            zArmR.rotation.x = Math.PI / 2.2;
+            zGroup.add(zArmL, zArmR);
+
+            const zLegL = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), zPantsMat);
+            zLegL.position.set(-0.15, 0.4, 0);
+            const zLegR = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), zPantsMat);
+            zLegR.position.set(0.15, 0.4, 0);
+            zGroup.add(zLegL, zLegR);
+
+            const angle = Math.random() * Math.PI * 2;
+            const dist = 16 + Math.random() * 18;
+            zGroup.position.set(Math.cos(angle) * dist, 0, Math.sin(angle) * dist);
+            scene.add(zGroup);
+
+            zombies.push({
+                mesh: zGroup,
+                hp: 2 + (stage - 1) * 2
+            });
+        }
+
+        function spawnStage() {
+            zombies.forEach(z => scene.remove(z.mesh));
+            zombies = [];
+            const count = 4 + stage * 2;
+            for (let i = 0; i < count; i++) {
+                spawnZombie();
+            }
+            updateUI();
+        }
+
+        function resetToStageOne() {
+            life = 10;
+            hurtCooldown = 0;
+            stage = 1;
+            playerGroup.position.set(0, 0, 0);
+            verticalVelocity = 0;
+            isJumping = false;
+
+            woodBlocks.forEach(b => scene.remove(b));
+            woodBlocks = [];
+            tntBlocks.forEach(t => scene.remove(t));
+            tntBlocks = [];
+
+            updateUI();
+            spawnStage();
+        }
+
+        // Mid-air block placement along look direction or directly below/in front of player
+        function getTargetBlockSpot() {
+            const forward = new THREE.Vector3(0, 0, -1);
+            if (!isThirdPerson) {
+                forward.applyEuler(new THREE.Euler(pitch, yaw, 0, "YXZ"));
+            } else {
+                forward.applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+            }
+
+            const origin = new THREE.Vector3(
+                playerGroup.position.x,
+                playerGroup.position.y + 1.4,
+                playerGroup.position.z
+            );
+
+            // Step forward up to 3.5 blocks and snap to a 1x1x1 grid so blocks float/stack in mid-air
+            const spot = origin.clone().addScaledVector(forward, 2.5);
+            const gx = Math.round(spot.x);
+            const gy = Math.max(0.5, Math.round(spot.y - 0.5) + 0.5);
+            const gz = Math.round(spot.z);
+            return new THREE.Vector3(gx, gy, gz);
+        }
+
+        function placeWoodBlock() {
+            if (woodCount <= 0 || isPaused || isShopOpen) return;
+            const pos = getTargetBlockSpot();
+
+            // Prevent placing right on top of player's feet/head
+            const dx = Math.abs(pos.x - playerGroup.position.x);
+            const dz = Math.abs(pos.z - playerGroup.position.z);
+            const dy = pos.y - playerGroup.position.y;
+            if (dx < 0.7 && dz < 0.7 && dy > -0.5 && dy < 1.8) return;
+
+            // Avoid duplicate block in exact same cell
+            const exists = woodBlocks.some(b =>
+                Math.abs(b.position.x - pos.x) < 0.1 &&
+                Math.abs(b.position.y - pos.y) < 0.1 &&
+                Math.abs(b.position.z - pos.z) < 0.1
+            );
+            if (exists) return;
+
+            const blockGeo = new THREE.BoxGeometry(1, 1, 1);
+            const blockMat = new THREE.MeshStandardMaterial({ color: 0x9c6b3f });
+            const block = new THREE.Mesh(blockGeo, blockMat);
+            block.position.copy(pos);
+            scene.add(block);
+            woodBlocks.push(block);
+
+            woodCount--;
+            updateUI();
+        }
+
+        function tryBreakWoodBlock() {
+            if (isPaused || isShopOpen) return;
+            const target = getTargetBlockSpot();
+            let bestIdx = -1;
+            let bestDist = 3.2;
+
+            woodBlocks.forEach((b, idx) => {
+                const d = b.position.distanceTo(target);
+                if (d < bestDist) {
+                    bestDist = d;
+                    bestIdx = idx;
+                }
+            });
+
+            if (bestIdx !== -1) {
+                scene.remove(woodBlocks[bestIdx]);
+                woodBlocks.splice(bestIdx, 1);
+                woodCount++;
+                updateUI();
+            } else {
+                attackZombies();
+            }
+        }
+
+        function placeTnt() {
+            if (coins < 50 || isPaused || isShopOpen) return;
+            coins -= 50;
+            updateUI();
+
+            const pos = getTargetBlockSpot();
+            const tntGeo = new THREE.BoxGeometry(1, 1, 1);
+            const tntMat = new THREE.MeshStandardMaterial({ color: 0xd92626 });
+            const tntMesh = new THREE.Mesh(tntGeo, tntMat);
+            tntMesh.position.copy(pos);
+            scene.add(tntMesh);
+            tntBlocks.push(tntMesh);
+
+            setTimeout(() => {
+                scene.remove(tntMesh);
+                tntBlocks = tntBlocks.filter(t => t !== tntMesh);
+                const radius = getTntRadius();
+
+                for (let i = zombies.length - 1; i >= 0; i--) {
+                    if (zombies[i].mesh.position.distanceTo(pos) <= radius) {
+                        scene.remove(zombies[i].mesh);
+                        zombies.splice(i, 1);
+                        coins += 5;
+                    }
+                }
+                updateUI();
+                checkStageClear();
+            }, 900);
+        }
+
+        function attackZombies() {
+            if (isPaused || isShopOpen) return;
+            const dmg = swords[swordLevel - 1].dmg;
+            sword.rotation.x = 1.1;
+            setTimeout(() => { sword.rotation.x = 0.3; }, 140);
+
+            for (let i = zombies.length - 1; i >= 0; i--) {
+                const dist = zombies[i].mesh.position.distanceTo(playerGroup.position);
+                if (dist <= 3.6) {
+                    zombies[i].hp -= dmg;
+                    // Knockback
+                    const pushDir = zombies[i].mesh.position.clone().sub(playerGroup.position).setY(0).normalize();
+                    zombies[i].mesh.position.addScaledVector(pushDir, 0.8);
+
+                    if (zombies[i].hp <= 0) {
+                        scene.remove(zombies[i].mesh);
+                        zombies.splice(i, 1);
+                        coins += 5;
+                    }
+                }
+            }
+            updateUI();
+            checkStageClear();
+        }
+
+        function checkStageClear() {
+            if (zombies.length === 0) {
+                stage++;
+                life = Math.min(10, life + 2);
+                spawnStage();
+            }
+        }
+
+        // Shop & Owner Handlers
+        function openTabletShop() {
+            if (isShopOpen) return;
+            isShopOpen = true;
+            tabletShop.style.display = "block";
+            tabletControls.style.display = "none";
+            openShopPrompt.style.display = "none";
+            if (document.pointerLockElement) document.exitPointerLock();
+            updateUI();
+        }
+
+        function closeTabletShop() {
+            isShopOpen = false;
+            isOwnerOpen = false;
+            ownerModal.style.display = "none";
+            tabletShop.style.display = "none";
+            if (isTabletMode) {
+                tabletControls.style.display = "block";
+            } else if (!isThirdPerson) {
+                renderer.domElement.requestPointerLock();
+            } else {
+                openShopPrompt.style.display = "block";
+            }
+        }
+
+        closeShopBtn.addEventListener("click", closeTabletShop);
+
+        buySwordBtn.addEventListener("click", () => {
+            if (swordLevel >= swords.length) return;
+            const nextSword = swords[swordLevel];
+            if (coins >= nextSword.cost) {
+                coins -= nextSword.cost;
+                swordLevel++;
+                syncSwordUI();
+                updateUI();
+            }
+        });
+
+        buyWoodBtn.addEventListener("click", () => {
+            if (coins >= 5) {
+                coins -= 5;
+                woodCount++;
+                updateUI();
+            }
+        });
+
+        buyTntBtn.addEventListener("click", () => {
+            if (coins >= 50) {
+                closeTabletShop();
+                coins += 50; // refunded inside placeTnt
+                placeTnt();
+            }
+        });
+
+        upgradeTntBtn.addEventListener("click", () => {
+            if (coins >= 40) {
+                coins -= 40;
+                tntLevel++;
+                updateUI();
+            }
+        });
+
+        buySuperJumpBtn.addEventListener("click", () => {
+            if (!hasSuperJump && coins >= 10) {
+                coins -= 10;
+                hasSuperJump = true;
+                superJumpLevel = 1;
+                buySuperJumpBtn.style.display = "none";
+                upgradeSuperJumpBtn.style.display = "block";
+                superJumpText.textContent = `Super Jump Lv.${superJumpLevel} (Press Q or Tap Jump)`;
+                updateUI();
+            }
+        });
+
+        upgradeSuperJumpBtn.addEventListener("click", () => {
+            if (hasSuperJump && coins >= 15) {
+                coins -= 15;
+                superJumpLevel++;
+                superJumpText.textContent = `Super Jump Lv.${superJumpLevel} (Press Q or Tap Jump)`;
+                updateUI();
+            }
+        });
+
+        buyInvisibilityBtn.addEventListener("click", () => {
+            if (!hasInvisibility && coins >= 20) {
+                coins -= 20;
+                hasInvisibility = true;
+                btnHide.style.display = "block";
+                buyInvisibilityBtn.textContent = "Invisibility Unlocked! (Press T)";
+                buyInvisibilityBtn.disabled = true;
+                updateUI();
+            }
+        });
+
+        viewToggleBtn.addEventListener("click", toggleCamera);
 
         ownerOnlyBtn.addEventListener("click", () => {
             isOwnerOpen = true;
@@ -628,7 +940,7 @@
             toggleTabletModeBtn.textContent = isTabletMode ? "Turn Tablet Mode OFF" : "Turn Tablet Mode ON";
 
             if (isTabletMode) {
-                document.exitPointerLock();
+                if (document.pointerLockElement) document.exitPointerLock();
                 isPaused = false;
                 pauseScreen.style.display = "none";
                 openShopPrompt.style.display = "none";
@@ -654,91 +966,108 @@
             else openTabletShop();
         });
 
-        function resetToStageOne() {
-            life = 10;
-            hurtCooldown = 0;
-            stage = 1;
-            playerGroup.position.set(0, 0, 0);
-            verticalVelocity = 0;
-            isJumping = false;
-
-            woodBlocks.forEach(b => scene.remove(b));
-            woodBlocks = [];
-
-            updateUI();
-            spawnStage();
-        }
-
+        // Movement & Camera State
         const keys = { w: false, a: false, s: false, d: false };
         const speed = 0.2;
+        let joyX = 0;
+        let joyY = 0;
+        let activeJoyTouchId = null;
+        let activeLookTouchId = null;
+        let lastLookX = null;
+        let lastLookY = null;
 
         let yaw = 0;
         let pitch = 0;
         let isPointerLocked = false;
-        let lastTouchX = null;
-        let lastTouchY = null;
 
-        renderer.domElement.addEventListener("mousedown", (e) => {
-            if (isShopOpen || isOwnerOpen || isTabletMode) return;
+        // Minecraft-style Virtual Joystick on Left
+        const joystickZone = document.getElementById("joystickZone");
+        const joystickKnob = document.getElementById("joystickKnob");
+        const maxJoyRadius = 38;
 
-            if (e.button === 0) {
-                if (!isThirdPerson && !isPointerLocked) {
-                    renderer.domElement.requestPointerLock();
-                    return;
-                }
-                if (!isPaused) {
-                    tryBreakWoodBlock();
-                }
-            } else if (e.button === 2 && !isPaused) {
-                placeWoodBlock();
+        function updateJoystick(clientX, clientY) {
+            const rect = joystickZone.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            let dx = clientX - cx;
+            let dy = clientY - cy;
+            const dist = Math.hypot(dx, dy);
+            if (dist > maxJoyRadius) {
+                dx = (dx / dist) * maxJoyRadius;
+                dy = (dy / dist) * maxJoyRadius;
             }
-        });
-
-        renderer.domElement.addEventListener("touchstart", (e) => {
-            if (!isTabletMode || isShopOpen || isOwnerOpen) return;
-            if (e.touches.length > 0) {
-                lastTouchX = e.touches[0].clientX;
-                lastTouchY = e.touches[0].clientY;
-            }
-        }, { passive: true });
-
-        renderer.domElement.addEventListener("touchmove", (e) => {
-            if (!isTabletMode || isShopOpen || isOwnerOpen || lastTouchX === null) return;
-            const touch = e.touches[0];
-            const dx = touch.clientX - lastTouchX;
-            const dy = touch.clientY - lastTouchY;
-            lastTouchX = touch.clientX;
-            lastTouchY = touch.clientY;
-
-            yaw -= dx * 0.005;
-            if (!isThirdPerson) {
-                pitch -= dy * 0.004;
-                pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, pitch));
-            }
-        }, { passive: true });
-
-        renderer.domElement.addEventListener("touchend", () => {
-            lastTouchX = null;
-            lastTouchY = null;
-        });
-
-        function bindHoldButton(id, keyName) {
-            const el = document.getElementById(id);
-            const press = (e) => { e.preventDefault(); keys[keyName] = true; };
-            const release = (e) => { e.preventDefault(); keys[keyName] = false; };
-            el.addEventListener("touchstart", press, { passive: false });
-            el.addEventListener("touchend", release, { passive: false });
-            el.addEventListener("touchcancel", release, { passive: false });
-            el.addEventListener("mousedown", press);
-            el.addEventListener("mouseup", release);
-            el.addEventListener("mouseleave", release);
+            joystickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+            joyX = dx / maxJoyRadius;
+            joyY = dy / maxJoyRadius;
         }
 
-        bindHoldButton("btnW", "w");
-        bindHoldButton("btnA", "a");
-        bindHoldButton("btnS", "s");
-        bindHoldButton("btnD", "d");
+        function resetJoystick() {
+            activeJoyTouchId = null;
+            joyX = 0;
+            joyY = 0;
+            joystickKnob.style.transform = "translate(0px, 0px)";
+        }
 
+        joystickZone.addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            const t = e.changedTouches[0];
+            activeJoyTouchId = t.identifier;
+            updateJoystick(t.clientX, t.clientY);
+        }, { passive: false });
+
+        // Drag anywhere else on screen in Tablet Mode to look around like Minecraft
+        window.addEventListener("touchstart", (e) => {
+            if (!isTabletMode || isShopOpen || isOwnerOpen) return;
+            for (const t of e.changedTouches) {
+                if (t.identifier === activeJoyTouchId) continue;
+                const target = t.target;
+                if (target.closest("#tabletControls") || target.closest("#shopToggleBtn") || target.closest("#tabletShop") || target.closest("#ownerModal")) {
+                    continue;
+                }
+                if (activeLookTouchId === null) {
+                    activeLookTouchId = t.identifier;
+                    lastLookX = t.clientX;
+                    lastLookY = t.clientY;
+                }
+            }
+        }, { passive: true });
+
+        window.addEventListener("touchmove", (e) => {
+            if (!isTabletMode || isShopOpen || isOwnerOpen) return;
+            for (const t of e.changedTouches) {
+                if (t.identifier === activeJoyTouchId) {
+                    e.preventDefault();
+                    updateJoystick(t.clientX, t.clientY);
+                } else if (t.identifier === activeLookTouchId && lastLookX !== null) {
+                    const dx = t.clientX - lastLookX;
+                    const dy = t.clientY - lastLookY;
+                    lastLookX = t.clientX;
+                    lastLookY = t.clientY;
+                    yaw -= dx * 0.0055;
+                    if (!isThirdPerson) {
+                        pitch -= dy * 0.0045;
+                        pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, pitch));
+                    }
+                }
+            }
+        }, { passive: false });
+
+        function handleTouchEnd(e) {
+            for (const t of e.changedTouches) {
+                if (t.identifier === activeJoyTouchId) {
+                    resetJoystick();
+                }
+                if (t.identifier === activeLookTouchId) {
+                    activeLookTouchId = null;
+                    lastLookX = null;
+                    lastLookY = null;
+                }
+            }
+        }
+        window.addEventListener("touchend", handleTouchEnd);
+        window.addEventListener("touchcancel", handleTouchEnd);
+
+        // Tablet Action Buttons
         document.getElementById("btnAttack").addEventListener("touchstart", (e) => {
             e.preventDefault();
             attackZombies();
@@ -779,6 +1108,21 @@
             isJumping = true;
         }
 
+        renderer.domElement.addEventListener("mousedown", (e) => {
+            if (isShopOpen || isOwnerOpen || isTabletMode) return;
+            if (e.button === 0) {
+                if (!isThirdPerson && !isPointerLocked) {
+                    renderer.domElement.requestPointerLock();
+                    return;
+                }
+                if (!isPaused) {
+                    tryBreakWoodBlock();
+                }
+            } else if (e.button === 2 && !isPaused) {
+                placeWoodBlock();
+            }
+        });
+
         window.addEventListener("contextmenu", (e) => {
             e.preventDefault();
         });
@@ -808,7 +1152,7 @@
         function toggleCamera() {
             isThirdPerson = !isThirdPerson;
             if (isThirdPerson) {
-                document.exitPointerLock();
+                if (document.pointerLockElement) document.exitPointerLock();
                 viewToggleBtn.textContent = "Switch to 1st Person";
                 playerGroup.visible = !isInvisible;
                 crosshair.style.display = "none";
@@ -827,508 +1171,158 @@
                 if (e.code === "Escape") closeOwnerBtn.click();
                 return;
             }
-
             if (e.code === "F5") {
                 e.preventDefault();
                 toggleCamera();
                 return;
             }
-
-            if (e.code === "Escape") {
-                if (isShopOpen) {
-                    closeTabletShop();
-                    return;
-                }
-                keys.w = false;
-                keys.a = false;
-                keys.s = false;
-                keys.d = false;
-                if (!isThirdPerson && !isTabletMode) {
-                    isPaused = true;
-                    pauseScreen.style.display = "flex";
-                    openShopPrompt.style.display = "none";
-                }
-            }
-
             if (e.code === "KeyB") {
-                if (isShopOpen) {
-                    closeTabletShop();
-                } else {
-                    openTabletShop();
-                }
+                if (isShopOpen) closeTabletShop();
+                else openTabletShop();
+                return;
             }
-
-            if (isPaused || isShopOpen) return;
-
-            if (e.key === 'w' || e.key === 'W') keys.w = true;
-            if (e.key === 'a' || e.key === 'A') keys.a = true;
-            if (e.key === 's' || e.key === 'S') keys.s = true;
-            if (e.key === 'd' || e.key === 'D') keys.d = true;
-
             if (e.code === "Space") {
-                attackZombies();
-            }
-            if (e.code === "KeyE") {
-                placeTnt();
+                e.preventDefault();
+                triggerJump();
+                return;
             }
             if (e.code === "KeyQ") {
-                triggerJump();
+                if (hasSuperJump && !isJumping && !isPaused && !isShopOpen) {
+                    verticalVelocity = 0.42 + superJumpLevel * 0.12;
+                    isJumping = true;
+                }
+                return;
             }
-            if ((e.code === "KeyT") && hasInvisibility) {
+            if (e.code === "KeyT") {
                 toggleInvisibility();
+                return;
             }
+            if (e.code === "KeyF") {
+                attackZombies();
+                return;
+            }
+            if (e.code === "KeyW") keys.w = true;
+            if (e.code === "KeyA") keys.a = true;
+            if (e.code === "KeyS") keys.s = true;
+            if (e.code === "KeyD") keys.d = true;
         });
 
         document.addEventListener("keyup", (e) => {
-            if (e.key === 'w' || e.key === 'W') keys.w = false;
-            if (e.key === 'a' || e.key === 'A') keys.a = false;
-            if (e.key === 's' || e.key === 'S') keys.s = false;
-            if (e.key === 'd' || e.key === 'D') keys.d = false;
+            if (e.code === "KeyW") keys.w = false;
+            if (e.code === "KeyA") keys.a = false;
+            if (e.code === "KeyS") keys.s = false;
+            if (e.code === "KeyD") keys.d = false;
         });
 
-        function openTabletShop() {
-            isShopOpen = true;
-            isPaused = true;
-            tabletShop.style.display = "block";
-            openShopPrompt.style.display = "none";
-            tabletControls.style.display = "none";
-            document.exitPointerLock();
-            keys.w = keys.a = keys.s = keys.d = false;
-        }
-
-        function closeTabletShop() {
-            isShopOpen = false;
-            isOwnerOpen = false;
-            ownerModal.style.display = "none";
-            tabletShop.style.display = "none";
-            if (isTabletMode) {
-                isPaused = false;
-                tabletControls.style.display = "block";
-            } else if (!isThirdPerson) {
-                renderer.domElement.requestPointerLock();
-            } else {
-                isPaused = false;
-                openShopPrompt.style.display = "block";
-            }
-        }
-
-        closeShopBtn.addEventListener("click", closeTabletShop);
-        viewToggleBtn.addEventListener("click", toggleCamera);
-
-        function placeWoodBlock() {
-            if (woodCount <= 0) return;
-
-            const lookDir = new THREE.Vector3();
-            camera.getWorldDirection(lookDir);
-
-            const horizDir = new THREE.Vector3(lookDir.x, 0, lookDir.z);
-            if (horizDir.lengthSq() < 0.0001) {
-                horizDir.set(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
-            } else {
-                horizDir.normalize();
-            }
-
-            const blockSize = 2;
-            const targetX = playerGroup.position.x + horizDir.x * 3;
-            const targetZ = playerGroup.position.z + horizDir.z * 3;
-
-            const bx = Math.max(-38, Math.min(38, Math.round(targetX / blockSize) * blockSize));
-            const bz = Math.max(-38, Math.min(38, Math.round(targetZ / blockSize) * blockSize));
-
-            let topY = 0;
+        function getSupportHeightAt(x, z, currentY) {
+            let supportY = 0;
             for (const b of woodBlocks) {
-                if (Math.abs(b.position.x - bx) < 0.1 && Math.abs(b.position.z - bz) < 0.1) {
-                    topY = Math.max(topY, b.position.y + 1);
+                const topY = b.position.y + 0.5;
+                if (
+                    Math.abs(x - b.position.x) < 0.65 &&
+                    Math.abs(z - b.position.z) < 0.65 &&
+                    currentY >= topY - 0.35 &&
+                    topY > supportY
+                ) {
+                    supportY = topY;
                 }
             }
-            const by = topY + 1;
-
-            const playerDistXZ = Math.hypot(bx - playerGroup.position.x, bz - playerGroup.position.z);
-            if (playerDistXZ < 1.2 && playerGroup.position.y < by + 1 && playerGroup.position.y + 1.8 > by - 1) {
-                return;
-            }
-
-            const woodGeo = new THREE.BoxGeometry(blockSize, blockSize, blockSize);
-            const woodMat = new THREE.MeshStandardMaterial({ color: 0x9c6b3f });
-            const woodMesh = new THREE.Mesh(woodGeo, woodMat);
-            woodMesh.position.set(bx, by, bz);
-
-            const edges = new THREE.EdgesGeometry(woodGeo);
-            const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x4a2e14 }));
-            woodMesh.add(line);
-
-            scene.add(woodMesh);
-            woodBlocks.push(woodMesh);
-
-            woodCount--;
-            updateUI();
-        }
-
-        function tryBreakWoodBlock() {
-            if (woodBlocks.length === 0) return;
-
-            const raycaster = new THREE.Raycaster();
-            raycaster.far = 8;
-            raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
-
-            const hits = raycaster.intersectObjects(woodBlocks, false);
-            if (hits.length > 0) {
-                const hitBlock = hits[0].object;
-                const idx = woodBlocks.indexOf(hitBlock);
-                if (idx !== -1) {
-                    scene.remove(hitBlock);
-                    woodBlocks.splice(idx, 1);
-                    woodCount++;
-                    updateUI();
-                }
-            }
-        }
-
-        function createMinecraftZombie() {
-            const zGroup = new THREE.Group();
-
-            const headMat = new THREE.MeshStandardMaterial({ color: 0x3b7a57 });
-            const head = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.6), headMat);
-            head.position.y = 1.7;
-            zGroup.add(head);
-
-            const bodyMat = new THREE.MeshStandardMaterial({ color: 0x224c5e });
-            const body = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.8, 0.3), bodyMat);
-            body.position.y = 1.1;
-            zGroup.add(body);
-
-            const armMat = new THREE.MeshStandardMaterial({ color: 0x3b7a57 });
-            const leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), armMat);
-            leftArm.position.set(-0.45, 1.2, -0.3);
-            leftArm.rotation.x = -Math.PI / 2;
-
-            const rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), armMat);
-            rightArm.position.set(0.45, 1.2, -0.3);
-            rightArm.rotation.x = -Math.PI / 2;
-
-            zGroup.add(leftArm);
-            zGroup.add(rightArm);
-
-            const legMat = new THREE.MeshStandardMaterial({ color: 0x323285 });
-            const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), legMat);
-            leftLeg.position.set(-0.15, 0.4, 0);
-            const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), legMat);
-            rightLeg.position.set(0.15, 0.4, 0);
-            zGroup.add(leftLeg);
-            zGroup.add(rightLeg);
-
-            return zGroup;
-        }
-
-        function spawnStage() {
-            zombies.forEach(z => scene.remove(z.mesh));
-            zombies = [];
-
-            zombiesRemaining = 4 + stage * 2;
-            zombieCountEl.textContent = zombiesRemaining;
-            stageNumEl.textContent = stage;
-
-            for (let i = 0; i < zombiesRemaining; i++) {
-                const zMesh = createMinecraftZombie();
-                zMesh.position.set((Math.random() - 0.5) * 70, 0, (Math.random() - 0.5) * 70);
-                scene.add(zMesh);
-
-                zombies.push({
-                    mesh: zMesh,
-                    hp: stage * 2,
-                    maxHp: stage * 2
-                });
-            }
-        }
-
-        function attackZombies() {
-            if (isPaused || isShopOpen) return;
-            let currentSword = swords[swordLevel - 1];
-
-            for (let index = zombies.length - 1; index >= 0; index--) {
-                const z = zombies[index];
-                const dist = playerGroup.position.distanceTo(z.mesh.position);
-                if (dist < 3.0) {
-                    z.hp -= currentSword.dmg;
-                    if (z.hp <= 0) {
-                        scene.remove(z.mesh);
-                        zombies.splice(index, 1);
-                        coins += 5 + stage;
-                        updateUI();
-                        zombiesRemaining--;
-                        zombieCountEl.textContent = zombiesRemaining;
-
-                        if (zombiesRemaining === 0) {
-                            stage++;
-                            setTimeout(spawnStage, 1000);
-                            return;
-                        }
-                    }
-                }
-            }
-        }
-
-        function placeTnt() {
-            if (isPaused || isShopOpen) return;
-            if (coins >= 50) {
-                coins -= 50;
-                updateUI();
-
-                const tntGroup = new THREE.Group();
-                const tntBodyMat = new THREE.MeshStandardMaterial({ color: 0xcc2222 });
-                const whiteStripeMat = new THREE.MeshStandardMaterial({ color: 0xdddddd });
-
-                const mainBlock = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.8, 0.8), tntBodyMat);
-                tntGroup.add(mainBlock);
-
-                const whiteBand = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.25, 0.82), whiteStripeMat);
-                tntGroup.add(whiteBand);
-
-                const fuseMat = new THREE.MeshStandardMaterial({ color: 0x332211 });
-                const fuse = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.3), fuseMat);
-                fuse.position.y = 0.55;
-                tntGroup.add(fuse);
-
-                const forward = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
-                tntGroup.position.copy(playerGroup.position).addScaledVector(forward, 2);
-                tntGroup.position.y = Math.max(0.4, playerGroup.position.y + 0.4);
-                scene.add(tntGroup);
-
-                setTimeout(() => {
-                    scene.remove(tntGroup);
-                    triggerExplosion(tntGroup.position);
-                }, 2000);
-            }
-        }
-
-        function triggerExplosion(pos) {
-            let blastRadius = 4 + (tntLevel * 2.5);
-            let defeatedCount = 0;
-
-            for (let i = zombies.length - 1; i >= 0; i--) {
-                let z = zombies[i];
-                let dist = pos.distanceTo(z.mesh.position);
-                if (dist < blastRadius) {
-                    scene.remove(z.mesh);
-                    zombies.splice(i, 1);
-                    defeatedCount++;
-                    coins += 4;
-                }
-            }
-
-            zombiesRemaining -= defeatedCount;
-            zombieCountEl.textContent = Math.max(0, zombiesRemaining);
-            updateUI();
-
-            if (zombiesRemaining === 0) {
-                stage++;
-                setTimeout(spawnStage, 1000);
-            }
-        }
-
-        buySwordBtn.addEventListener("click", () => {
-            if (swordLevel < swords.length) {
-                let nextSword = swords[swordLevel];
-                if (coins >= nextSword.cost) {
-                    coins -= nextSword.cost;
-                    swordLevel++;
-                    syncSwordUI();
-                }
-            }
-            updateUI();
-        });
-
-        buyWoodBtn.addEventListener("click", () => {
-            if (coins >= 5) {
-                coins -= 5;
-                woodCount += 1;
-                updateUI();
-            }
-        });
-
-        buyTntBtn.addEventListener("click", () => { placeTnt(); });
-
-        upgradeTntBtn.addEventListener("click", () => {
-            if (coins >= 40) {
-                coins -= 40;
-                tntLevel++;
-                tntText.textContent = `TNT Level ${tntLevel} (Radius: ${4 + (tntLevel * 2.5)})`;
-                updateUI();
-            }
-        });
-
-        buySuperJumpBtn.addEventListener("click", () => {
-            if (!hasSuperJump && coins >= 10) {
-                coins -= 10;
-                hasSuperJump = true;
-                superJumpLevel = 1;
-                superJumpText.textContent = `Super Jump Level ${superJumpLevel}`;
-                buySuperJumpBtn.textContent = "Super Jump Unlocked!";
-                buySuperJumpBtn.disabled = true;
-                upgradeSuperJumpBtn.style.display = "block";
-                updateUI();
-            }
-        });
-
-        upgradeSuperJumpBtn.addEventListener("click", () => {
-            const upgradeCost = 15 * superJumpLevel;
-            if (hasSuperJump && coins >= upgradeCost) {
-                coins -= upgradeCost;
-                superJumpLevel++;
-                superJumpText.textContent = `Super Jump Level ${superJumpLevel}`;
-                upgradeSuperJumpBtn.textContent = `Upgrade Super Jump (${15 * superJumpLevel} Coins)`;
-                updateUI();
-            }
-        });
-
-        buyInvisibilityBtn.addEventListener("click", () => {
-            if (!hasInvisibility && coins >= 20) {
-                coins -= 20;
-                hasInvisibility = true;
-                buyInvisibilityBtn.textContent = "Invisibility Unlocked (Press T or Tap Hide)";
-                buyInvisibilityBtn.disabled = true;
-                btnHide.style.display = "flex";
-                updateUI();
-            }
-        });
-
-        function getGroundHeight(x, z, currentY) {
-            let groundY = 0;
-            const halfBlock = 1.0;
-            const radius = 0.45;
-
-            for (const block of woodBlocks) {
-                const dx = Math.abs(x - block.position.x);
-                const dz = Math.abs(z - block.position.z);
-                if (dx < halfBlock + radius && dz < halfBlock + radius) {
-                    const blockTop = block.position.y + 1;
-                    if (currentY >= blockTop - 0.35 && blockTop > groundY) {
-                        groundY = blockTop;
-                    }
-                }
-            }
-            return groundY;
-        }
-
-        function collidesWithWood(x, z, radius) {
-            const halfBlock = 1.0;
-            for (const block of woodBlocks) {
-                const blockBottom = block.position.y - 1;
-                const blockTop = block.position.y + 1;
-                const playerTop = playerGroup.position.y + 1.8;
-
-                if (playerGroup.position.y < blockTop - 0.1 && playerTop > blockBottom + 0.1) {
-                    const dx = Math.abs(x - block.position.x);
-                    const dz = Math.abs(z - block.position.z);
-                    if (dx < halfBlock + radius && dz < halfBlock + radius) {
-                        return true;
-                    }
-                }
-            }
-            return false;
+            return supportY;
         }
 
         function animate() {
             requestAnimationFrame(animate);
 
-            if (!isPaused && !isShopOpen) {
-                if (hurtCooldown > 0) hurtCooldown--;
+            if (!isPaused && !isShopOpen && !isOwnerOpen) {
+                let moveForward = (keys.w ? 1 : 0) - (keys.s ? 1 : 0);
+                let moveRight = (keys.d ? 1 : 0) - (keys.a ? 1 : 0);
 
-                if (isThirdPerson || isPointerLocked || isTabletMode) {
-                    const forward = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
-                    const right = new THREE.Vector3(1, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
-
-                    const moveVec = new THREE.Vector3();
-                    if (keys.w) moveVec.addScaledVector(forward, speed);
-                    if (keys.s) moveVec.addScaledVector(forward, -speed);
-                    if (keys.a) moveVec.addScaledVector(right, -speed);
-                    if (keys.d) moveVec.addScaledVector(right, speed);
-
-                    const nextX = Math.max(-38, Math.min(38, playerGroup.position.x + moveVec.x));
-                    const nextZ = Math.max(-38, Math.min(38, playerGroup.position.z + moveVec.z));
-
-                    if (!collidesWithWood(nextX, playerGroup.position.z, 0.45)) {
-                        playerGroup.position.x = nextX;
-                    }
-                    if (!collidesWithWood(playerGroup.position.x, nextZ, 0.45)) {
-                        playerGroup.position.z = nextZ;
-                    }
+                if (isTabletMode && (Math.abs(joyX) > 0.08 || Math.abs(joyY) > 0.08)) {
+                    moveForward = -joyY;
+                    moveRight = joyX;
                 }
 
-                const floorY = getGroundHeight(playerGroup.position.x, playerGroup.position.z, playerGroup.position.y);
+                const forwardVec = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
+                const rightVec = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
 
-                if (isJumping || playerGroup.position.y > floorY) {
-                    isJumping = true;
-                    playerGroup.position.y += verticalVelocity;
-                    verticalVelocity -= 0.02;
+                const nextX = playerGroup.position.x + (forwardVec.x * moveForward + rightVec.x * moveRight) * speed;
+                const nextZ = playerGroup.position.z + (forwardVec.z * moveForward + rightVec.z * moveRight) * speed;
 
-                    const landingFloorY = getGroundHeight(playerGroup.position.x, playerGroup.position.z, playerGroup.position.y);
-                    if (playerGroup.position.y <= landingFloorY) {
-                        playerGroup.position.y = landingFloorY;
-                        isJumping = false;
-                        verticalVelocity = 0;
-                    }
-                }
-
+                playerGroup.position.x = Math.max(-39, Math.min(39, nextX));
+                playerGroup.position.z = Math.max(-39, Math.min(39, nextZ));
                 playerGroup.rotation.y = yaw;
 
-                for (let i = 0; i < zombies.length; i++) {
-                    const z = zombies[i];
+                // Gravity & Wood Block Standing
+                const supportY = getSupportHeightAt(playerGroup.position.x, playerGroup.position.z, playerGroup.position.y);
+                verticalVelocity -= 0.015;
+                playerGroup.position.y += verticalVelocity;
+
+                if (playerGroup.position.y <= supportY && verticalVelocity <= 0) {
+                    playerGroup.position.y = supportY;
+                    verticalVelocity = 0;
+                    isJumping = false;
+                }
+
+                // Zombie AI
+                if (hurtCooldown > 0) hurtCooldown--;
+                zombies.forEach(z => {
                     if (!isInvisible) {
-                        const prevPos = z.mesh.position.clone();
-                        z.mesh.lookAt(playerGroup.position);
-                        const zSpeed = 0.03 + (stage * 0.003);
-                        z.mesh.translateOnAxis(new THREE.Vector3(0, 0, 1), zSpeed);
-
-                        if (collidesWithWood(z.mesh.position.x, z.mesh.position.z, 0.45)) {
-                            z.mesh.position.copy(prevPos);
-                        }
-
-                        const distToPlayer = Math.hypot(
-                            z.mesh.position.x - playerGroup.position.x,
-                            z.mesh.position.z - playerGroup.position.z
+                        const dir = new THREE.Vector3(
+                            playerGroup.position.x - z.mesh.position.x,
+                            0,
+                            playerGroup.position.z - z.mesh.position.z
                         );
-                        if (distToPlayer < 1.1 && Math.abs(playerGroup.position.y - z.mesh.position.y) < 1.2 && hurtCooldown === 0) {
-                            life = Math.max(0, life - 1);
+                        const dist = dir.length();
+                        if (dist > 0.1) {
+                            dir.normalize();
+                            const zSpeed = 0.045 + stage * 0.004;
+                            z.mesh.position.addScaledVector(dir, zSpeed);
+                            z.mesh.lookAt(playerGroup.position.x, z.mesh.position.y, playerGroup.position.z);
+                        }
+                        if (dist < 1.3 && Math.abs(playerGroup.position.y - z.mesh.position.y) < 1.2 && hurtCooldown === 0) {
+                            life--;
                             hurtCooldown = 45;
                             updateUI();
-
                             if (life <= 0) {
                                 resetToStageOne();
-                                break;
                             }
                         }
                     }
-                }
+                });
             }
 
             if (isThirdPerson) {
-                const offset = new THREE.Vector3(0, 4, 7).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
-                camera.position.copy(playerGroup.position).add(offset);
-                camera.lookAt(playerGroup.position.clone().add(new THREE.Vector3(0, 1, 0)));
+                const dist = 5.5;
+                camera.position.set(
+                    playerGroup.position.x + Math.sin(yaw) * dist,
+                    playerGroup.position.y + 3.0,
+                    playerGroup.position.z + Math.cos(yaw) * dist
+                );
+                camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1.5, playerGroup.position.z);
             } else {
-                camera.position.copy(playerGroup.position).add(new THREE.Vector3(0, 1.6, 0));
-
-                const quaternion = new THREE.Quaternion();
-                const euler = new THREE.Euler(pitch, yaw, 0, 'YXZ');
-                quaternion.setFromEuler(euler);
-                camera.quaternion.copy(quaternion);
+                camera.position.set(
+                    playerGroup.position.x,
+                    playerGroup.position.y + 1.7,
+                    playerGroup.position.z
+                );
+                camera.rotation.order = "YXZ";
+                camera.rotation.y = yaw;
+                camera.rotation.x = pitch;
             }
 
             renderer.render(scene, camera);
         }
-
-        syncSwordUI();
-        updateUI();
-        spawnStage();
-        animate();
 
         window.addEventListener("resize", () => {
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
-    </script>
 
+        syncSwordUI();
+        updateUI();
+        spawnStage();
+        animate();
+    </script>
 </body>
 </html>
