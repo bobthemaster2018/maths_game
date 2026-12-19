@@ -19,17 +19,23 @@
             position: absolute;
             top: 10px;
             width: 100%;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: bold;
             text-shadow: 1px 1px black;
             pointer-events: none;
             z-index: 12;
         }
-        #shopToggleBtn {
+        #topRightBtns {
             position: absolute;
             top: 42px;
             right: 14px;
+            display: flex;
+            gap: 8px;
+            z-index: 22;
+        }
+        #shopToggleBtn, #gamemodeToggleBtn {
             width: auto;
+            margin-top: 0;
             padding: 8px 14px;
             background: rgba(40, 40, 40, 0.9);
             border: 2px solid #ffd700;
@@ -38,9 +44,12 @@
             font-size: 13px;
             border-radius: 6px;
             cursor: pointer;
-            z-index: 22;
         }
-        #shopToggleBtn:hover {
+        #gamemodeToggleBtn {
+            border-color: #4dd0e1;
+            color: #4dd0e1;
+        }
+        #shopToggleBtn:hover, #gamemodeToggleBtn:hover {
             background: rgba(70, 70, 70, 0.95);
         }
         #hotbar {
@@ -113,7 +122,7 @@
             z-index: 12;
             white-space: nowrap;
         }
-        #tabletShop, #ownerModal {
+        #tabletShop, #ownerModal, #gamemodeMenu {
             position: absolute;
             top: 50%;
             left: 50%;
@@ -131,15 +140,22 @@
             box-shadow: 0 0 30px rgba(0,0,0,0.8);
             z-index: 30;
         }
+        #gamemodeMenu {
+            border-color: #4dd0e1;
+            text-align: center;
+        }
         #ownerModal {
             border-color: #ff9800;
             z-index: 40;
         }
-        #tabletShop h2, #ownerModal h2 {
+        #tabletShop h2, #ownerModal h2, #gamemodeMenu h2 {
             margin-top: 0;
             text-align: center;
             color: #ffd700;
             font-size: 20px;
+        }
+        #gamemodeMenu h2 {
+            color: #4dd0e1;
         }
         .shop-item {
             background: #3c3c3c;
@@ -148,6 +164,17 @@
             margin-bottom: 8px;
             border-radius: 6px;
             font-size: 13px;
+        }
+        .mode-btn {
+            font-size: 15px;
+            font-weight: bold;
+            padding: 10px;
+            margin-bottom: 8px;
+            background: #3a4f59;
+            border: 2px solid #4dd0e1;
+        }
+        .mode-btn:hover {
+            background: #4e6b78;
         }
         input, select {
             width: 100%;
@@ -172,8 +199,12 @@
             margin-top: 5px;
             width: 100%;
         }
-        button:hover {
+        button:hover:not(:disabled) {
             background: #7a7a7a;
+        }
+        button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
         }
         #crosshair {
             position: absolute;
@@ -270,20 +301,34 @@
 <body>
 
     <div id="crosshair">+</div>
-    <button id="shopToggleBtn">🛒 Shop</button>
-    <div id="openShopPrompt">Shop: <b>B</b> | Place: <b>Right-Click</b> | Break: <b>Left-Click</b> | Door: <b>E</b> | Slot: <b>1-9, 0</b></div>
+    <div id="topRightBtns">
+        <button id="gamemodeToggleBtn">🎮 Gamemode</button>
+        <button id="shopToggleBtn">🛒 Shop</button>
+    </div>
+    <div id="openShopPrompt">Shop: <b>B</b> | Mode: <b>M</b> | Place: <b>Right-Click</b> | Break/Hit/Shoot: <b>Left-Click</b> | Door: <b>E</b> | Shield: <b>Shift</b></div>
     <div id="pauseScreen">PAUSED - Click screen to resume</div>
 
     <div id="hud">
         Life: <span id="lifeNum">10</span> |
+        Mode: <span id="modeNum">Zombie</span> |
         Stage: <span id="stageNum">1</span> |
-        Zombies: <span id="zombieCount">5</span> |
+        Mobs: <span id="zombieCount">5</span> |
         Coins: <span id="coins">0</span> |
-        Held: <span id="heldBlockName">Wood</span> |
-        Sword: <span id="swordName">Wooden Sword</span>
+        Arrows: <span id="arrowCount">0</span> |
+        Shield: <span id="shieldStatus">No</span> |
+        Held: <span id="heldBlockName">Wood</span>
     </div>
 
     <div id="hotbar"></div>
+
+    <div id="gamemodeMenu">
+        <h2>🎮 Choose Gamemode</h2>
+        <button class="mode-btn" id="modeZombieBtn">🧟 Zombie</button>
+        <button class="mode-btn" id="modeCreeperBtn">💥 Creeper</button>
+        <button class="mode-btn" id="modeSkeletonBtn">🏹 Skeleton</button>
+        <button class="mode-btn" id="modeAllBtn">⚔️ All Mobs</button>
+        <button id="closeGamemodeBtn" style="background: #a93226; margin-top: 8px;">Close</button>
+    </div>
 
     <div id="tabletControls">
         <div id="joystickZone">
@@ -291,12 +336,13 @@
         </div>
 
         <div class="mc-right-pad">
-            <button class="mc-btn" id="btnAttack">⚔️ Hit</button>
+            <button class="mc-btn" id="btnAttack">⚔️ Hit/Shoot</button>
             <button class="mc-btn" id="btnJump">⬆️ Jump</button>
             <button class="mc-btn" id="btnPlaceWood">🧱 Place</button>
             <button class="mc-btn" id="btnBreakWood">🪓 Break</button>
             <button class="mc-btn" id="btnDoor">🚪 Door</button>
             <button class="mc-btn" id="btnTnt">💣 TNT</button>
+            <button class="mc-btn" id="btnShield">🛡️ Shield</button>
             <button class="mc-btn" id="btnHide" style="grid-column: span 2;">👻 Hide: OFF</button>
         </div>
     </div>
@@ -305,6 +351,17 @@
         <h2>📱 Survival Tablet</h2>
         <div style="text-align: center; margin-bottom: 10px; font-weight: bold; color: #00ffcc;">
             Coins: <span id="tabletCoins">0</span>
+        </div>
+
+        <div class="shop-item">
+            <span id="shieldShopText">Shield (Hold Shift to block & survive Creeper blasts)</span>
+            <button id="buyShieldBtn">Buy Shield (100 Coins)</button>
+        </div>
+
+        <div class="shop-item">
+            <span id="bowShopText">Bow & Arrows (Put in slot & shoot mobs)</span>
+            <button id="buyBowBtn">Buy Bow (20 Coins)</button>
+            <button id="buyArrowsBtn">Buy 5 Arrows (5 Coins)</button>
         </div>
 
         <div class="shop-item">
@@ -493,23 +550,6 @@
             gain.connect(audioCtx.destination);
             osc.start(now);
             osc.stop(now + 0.15);
-
-            const bufferSize = Math.floor(audioCtx.sampleRate * 0.07);
-            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-            const data = buffer.getChannelData(0);
-            for (let i = 0; i < bufferSize; i++) {
-                data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
-            }
-            const noise = audioCtx.createBufferSource();
-            noise.buffer = buffer;
-
-            const noiseGain = audioCtx.createGain();
-            noiseGain.gain.setValueAtTime(0.09, now);
-            noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-
-            noise.connect(noiseGain);
-            noiseGain.connect(audioCtx.destination);
-            noise.start(now);
         }
 
         function playZombieKillSound() {
@@ -573,23 +613,6 @@
             gain.connect(audioCtx.destination);
             osc.start(now);
             osc.stop(now + 0.56);
-
-            const bufferSize = Math.floor(audioCtx.sampleRate * 0.45);
-            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-            const data = buffer.getChannelData(0);
-            for (let i = 0; i < bufferSize; i++) {
-                data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 1.5);
-            }
-            const noise = audioCtx.createBufferSource();
-            noise.buffer = buffer;
-
-            const noiseGain = audioCtx.createGain();
-            noiseGain.gain.setValueAtTime(0.2, now);
-            noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-
-            noise.connect(noiseGain);
-            noiseGain.connect(audioCtx.destination);
-            noise.start(now);
         }
 
         function playDoorSound(isOpen) {
@@ -603,6 +626,27 @@
             osc.type = "triangle";
             osc.frequency.setValueAtTime(isOpen ? 190 : 250, now);
             osc.frequency.exponentialRampToValueAtTime(isOpen ? 290 : 140, now + 0.12);
+
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.13);
+        }
+
+        function playBowSound() {
+            if (!soundEnabled) return;
+            ensureAudioContext();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(220, now + 0.12);
 
             gain.gain.setValueAtTime(0.1, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
@@ -668,14 +712,25 @@
         sword.rotation.x = 0.3;
         playerGroup.add(sword);
 
+        // Shield visual mesh on player
+        const shieldMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(0.65, 0.9, 0.12),
+            new THREE.MeshStandardMaterial({ color: 0x3b82f6 })
+        );
+        shieldMesh.position.set(-0.38, 1.1, 0.35);
+        shieldMesh.visible = false;
+        playerGroup.add(shieldMesh);
+
         playerGroup.position.set(0, 0, 0);
         scene.add(playerGroup);
 
-        // --- 12 Placeable Types: Wood + Transparent Glass + Door + 9 More Blocks ---
+        // --- Placeable Types + Bow & Arrows Slots ---
         const blockCatalog = [
             { id: "wood", name: "Wood", color: "#9c6b3f", hex: 0x9c6b3f, cost: 5, kind: "block" },
             { id: "glass", name: "Glass", color: "#9be7ff", hex: 0x9be7ff, cost: 8, kind: "glass" },
             { id: "door", name: "Door", color: "#b5763a", hex: 0xb5763a, cost: 12, kind: "door" },
+            { id: "bow", name: "Bow", color: "#c27d38", hex: 0xc27d38, cost: 20, kind: "bow" },
+            { id: "arrows", name: "Arrows", color: "#e5e7eb", hex: 0xe5e7eb, cost: 5, kind: "arrows" },
             { id: "stone", name: "Stone", color: "#858585", hex: 0x858585, cost: 6, kind: "block" },
             { id: "cobble", name: "Cobble", color: "#696969", hex: 0x696969, cost: 6, kind: "block" },
             { id: "brick", name: "Brick", color: "#b84a39", hex: 0xb84a39, cost: 8, kind: "block" },
@@ -698,15 +753,21 @@
         let stepSoundCooldown = 0;
         let stage = 1;
         let coins = 0;
+        let gamemode = "zombie"; // "zombie" | "creeper" | "skeleton" | "all"
+        let hasShield = false;
+        let holdingShift = false;
+        let touchShieldActive = false;
         let swordLevel = 1;
         let tntLevel = 1;
         let placedItems = [];
         let tntBlocks = [];
         let zombies = [];
+        let projectiles = [];
         let isThirdPerson = false;
         let isPaused = false;
         let isShopOpen = false;
         let isOwnerOpen = false;
+        let isGamemodeOpen = false;
         let isTabletMode = false;
 
         let hasSuperJump = false;
@@ -728,38 +789,24 @@
             { name: "Ruby Sword", dmg: 60, color: 0xe0115f, cost: 400 },
             { name: "Sapphire Sword", dmg: 100, color: 0x0f52ba, cost: 650 },
             { name: "Amethyst Sword", dmg: 160, color: 0x9966cc, cost: 1000 },
-            { name: "God Sword", dmg: 250, color: 0xff4500, cost: 1500 },
-            { name: "Copper Sword", dmg: 320, color: 0xb87333, cost: 2100 },
-            { name: "Obsidian Sword", dmg: 410, color: 0x1e142d, cost: 2800 },
-            { name: "Frost Sword", dmg: 520, color: 0x7df9ff, cost: 3600 },
-            { name: "Flame Sword", dmg: 650, color: 0xff5500, cost: 4500 },
-            { name: "Lightning Sword", dmg: 800, color: 0xfff700, cost: 5600 },
-            { name: "Shadow Sword", dmg: 980, color: 0x2b2d42, cost: 6800 },
-            { name: "Jade Sword", dmg: 1200, color: 0x00a36c, cost: 8200 },
-            { name: "Topaz Sword", dmg: 1450, color: 0xffc87c, cost: 9800 },
-            { name: "Cobalt Sword", dmg: 1750, color: 0x0047ab, cost: 11600 },
-            { name: "Titanium Sword", dmg: 2100, color: 0x878681, cost: 13600 },
-            { name: "Crystal Sword", dmg: 2500, color: 0xe0ffff, cost: 15800 },
-            { name: "Lava Sword", dmg: 2950, color: 0xcf1020, cost: 18200 },
-            { name: "Starlight Sword", dmg: 3450, color: 0xfffacd, cost: 21000 },
-            { name: "Void Sword", dmg: 4000, color: 0x120024, cost: 24000 },
-            { name: "Solar Sword", dmg: 4650, color: 0xffae00, cost: 27500 },
-            { name: "Lunar Sword", dmg: 5350, color: 0xc0c0ff, cost: 31500 },
-            { name: "Dragon Sword", dmg: 6150, color: 0x8b0000, cost: 36000 },
-            { name: "Phoenix Sword", dmg: 7050, color: 0xff6f00, cost: 41000 },
-            { name: "Titan Sword", dmg: 8100, color: 0x4682b4, cost: 47000 },
-            { name: "Omega Sword", dmg: 10000, color: 0xff00ff, cost: 55000 }
+            { name: "God Sword", dmg: 250, color: 0xff4500, cost: 1500 }
         ];
 
         const lifeNumEl = document.getElementById("lifeNum");
+        const modeNumEl = document.getElementById("modeNum");
         const stageNumEl = document.getElementById("stageNum");
         const zombieCountEl = document.getElementById("zombieCount");
         const coinsEl = document.getElementById("coins");
+        const arrowCountEl = document.getElementById("arrowCount");
+        const shieldStatusEl = document.getElementById("shieldStatus");
         const tabletCoins = document.getElementById("tabletCoins");
         const heldBlockNameEl = document.getElementById("heldBlockName");
         const hotbarEl = document.getElementById("hotbar");
         const blockShopListEl = document.getElementById("blockShopList");
-        const swordNameEl = document.getElementById("swordName");
+        const buyShieldBtn = document.getElementById("buyShieldBtn");
+        const shieldShopText = document.getElementById("shieldShopText");
+        const buyBowBtn = document.getElementById("buyBowBtn");
+        const buyArrowsBtn = document.getElementById("buyArrowsBtn");
         const currentSwordText = document.getElementById("currentSwordText");
         const buySwordBtn = document.getElementById("buySwordBtn");
         const tntText = document.getElementById("tntText");
@@ -770,6 +817,7 @@
         const upgradeSuperJumpBtn = document.getElementById("upgradeSuperJumpBtn");
         const buyInvisibilityBtn = document.getElementById("buyInvisibilityBtn");
         const btnHide = document.getElementById("btnHide");
+        const btnShield = document.getElementById("btnShield");
         const viewToggleBtn = document.getElementById("viewToggleBtn");
         const tabletModeText = document.getElementById("tabletModeText");
         const toggleTabletModeBtn = document.getElementById("toggleTabletModeBtn");
@@ -777,6 +825,9 @@
         const toggleSoundBtn = document.getElementById("toggleSoundBtn");
         const tabletControls = document.getElementById("tabletControls");
         const shopToggleBtn = document.getElementById("shopToggleBtn");
+        const gamemodeToggleBtn = document.getElementById("gamemodeToggleBtn");
+        const gamemodeMenu = document.getElementById("gamemodeMenu");
+        const closeGamemodeBtn = document.getElementById("closeGamemodeBtn");
         const tabletShop = document.getElementById("tabletShop");
         const openShopPrompt = document.getElementById("openShopPrompt");
         const closeShopBtn = document.getElementById("closeShopBtn");
@@ -805,6 +856,10 @@
             ownerSwordSelect.appendChild(opt);
         });
 
+        function isShieldBlocking() {
+            return hasShield && (holdingShift || touchShieldActive);
+        }
+
         function buildHotbarAndShop() {
             hotbarEl.innerHTML = "";
             blockShopListEl.innerHTML = "";
@@ -825,19 +880,21 @@
                 });
                 hotbarEl.appendChild(slot);
 
-                const row = document.createElement("div");
-                row.style.marginTop = "6px";
-                const btn = document.createElement("button");
-                btn.textContent = `Buy ${item.name} (${item.cost} Coins)`;
-                btn.addEventListener("click", () => {
-                    if (coins >= item.cost) {
-                        coins -= item.cost;
-                        inventory[item.id]++;
-                        updateUI();
-                    }
-                });
-                row.appendChild(btn);
-                blockShopListEl.appendChild(row);
+                if (item.kind !== "bow" && item.kind !== "arrows") {
+                    const row = document.createElement("div");
+                    row.style.marginTop = "6px";
+                    const btn = document.createElement("button");
+                    btn.textContent = `Buy ${item.name} (${item.cost} Coins)`;
+                    btn.addEventListener("click", () => {
+                        if (coins >= item.cost) {
+                            coins -= item.cost;
+                            inventory[item.id]++;
+                            updateUI();
+                        }
+                    });
+                    row.appendChild(btn);
+                    blockShopListEl.appendChild(row);
+                }
             });
         }
 
@@ -863,7 +920,6 @@
 
         function syncSwordUI() {
             const current = swords[swordLevel - 1];
-            swordNameEl.textContent = current.name;
             currentSwordText.textContent = `Sword: ${current.name} (Dmg: ${current.dmg})`;
             sword.material.color.setHex(current.color);
             ownerSwordSelect.value = swordLevel;
@@ -880,12 +936,26 @@
 
         function updateUI() {
             lifeNumEl.textContent = life;
+            modeNumEl.textContent = gamemode.charAt(0).toUpperCase() + gamemode.slice(1);
             stageNumEl.textContent = stage;
             zombieCountEl.textContent = zombies.length;
             coinsEl.textContent = coins;
+            arrowCountEl.textContent = inventory.arrows || 0;
+            shieldStatusEl.textContent = hasShield ? (isShieldBlocking() ? "BLOCKING" : "Ready") : "No";
             tabletCoins.textContent = coins;
             tntText.textContent = `TNT Level ${tntLevel} (Radius: ${getTntRadius().toFixed(1)})`;
             btnHide.textContent = `👻 Hide: ${isInvisible ? "ON" : "OFF"}`;
+            shieldMesh.visible = isShieldBlocking() && isThirdPerson;
+
+            if (hasShield) {
+                shieldShopText.textContent = "Shield Owned! Hold Shift to block & survive Creeper blasts";
+                buyShieldBtn.textContent = "Shield Owned (100 Coins)";
+                buyShieldBtn.disabled = true;
+            }
+
+            if (inventory.bow > 0) {
+                buyBowBtn.textContent = `Bow Owned (${inventory.bow} in slot)`;
+            }
 
             const activeItem = blockCatalog[selectedSlotIndex] || blockCatalog[0];
             heldBlockNameEl.textContent = activeItem.name;
@@ -899,33 +969,79 @@
             });
         }
 
+        function createMobMesh(type) {
+            const group = new THREE.Group();
+            if (type === "creeper") {
+                const cMat = new THREE.MeshStandardMaterial({ color: 0x2e8b37 });
+                const cHead = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.6), cMat);
+                cHead.position.y = 1.65;
+                const cBody = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.85, 0.35), cMat);
+                cBody.position.y = 0.95;
+                const legF1 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.5, 0.25), cMat);
+                legF1.position.set(-0.16, 0.25, 0.22);
+                const legF2 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.5, 0.25), cMat);
+                legF2.position.set(0.16, 0.25, 0.22);
+                const legB1 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.5, 0.25), cMat);
+                legB1.position.set(-0.16, 0.25, -0.22);
+                const legB2 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.5, 0.25), cMat);
+                legB2.position.set(0.16, 0.25, -0.22);
+                group.add(cHead, cBody, legF1, legF2, legB1, legB2);
+            } else if (type === "skeleton") {
+                const bMat = new THREE.MeshStandardMaterial({ color: 0xe5e7eb });
+                const sHead = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.58, 0.58), bMat);
+                sHead.position.y = 1.7;
+                const sBody = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.78, 0.28), bMat);
+                sBody.position.y = 1.1;
+                const sArm = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.65, 0.18), bMat);
+                sArm.position.set(0.36, 1.25, 0.25);
+                sArm.rotation.x = Math.PI / 2.2;
+                const sBow = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.08, 0.75, 0.25),
+                    new THREE.MeshStandardMaterial({ color: 0x8b5a2b })
+                );
+                sBow.position.set(0.36, 1.25, 0.52);
+                const sLegL = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.78, 0.22), bMat);
+                sLegL.position.set(-0.14, 0.4, 0);
+                const sLegR = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.78, 0.22), bMat);
+                sLegR.position.set(0.14, 0.4, 0);
+                group.add(sHead, sBody, sArm, sBow, sLegL, sLegR);
+            } else {
+                const zMat = new THREE.MeshStandardMaterial({ color: 0x4c9a2a });
+                const zShirtMat = new THREE.MeshStandardMaterial({ color: 0x2b6cb0 });
+                const zPantsMat = new THREE.MeshStandardMaterial({ color: 0x2d3748 });
+
+                const zHead = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.6), zMat);
+                zHead.position.y = 1.7;
+                const zBody = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.8, 0.3), zShirtMat);
+                zBody.position.y = 1.1;
+                const zArmL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.7, 0.22), zMat);
+                zArmL.position.set(-0.42, 1.25, 0.25);
+                zArmL.rotation.x = Math.PI / 2.2;
+                const zArmR = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.7, 0.22), zMat);
+                zArmR.position.set(0.42, 1.25, 0.25);
+                zArmR.rotation.x = Math.PI / 2.2;
+                const zLegL = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), zPantsMat);
+                zLegL.position.set(-0.15, 0.4, 0);
+                const zLegR = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), zPantsMat);
+                zLegR.position.set(0.15, 0.4, 0);
+                group.add(zHead, zBody, zArmL, zArmR, zLegL, zLegR);
+            }
+            return group;
+        }
+
+        function pickMobTypeForMode() {
+            if (gamemode === "creeper") return "creeper";
+            if (gamemode === "skeleton") return "skeleton";
+            if (gamemode === "all") {
+                const list = ["zombie", "creeper", "skeleton"];
+                return list[Math.floor(Math.random() * list.length)];
+            }
+            return "zombie";
+        }
+
         function spawnZombie() {
-            const zGroup = new THREE.Group();
-            const zMat = new THREE.MeshStandardMaterial({ color: 0x4c9a2a });
-            const zShirtMat = new THREE.MeshStandardMaterial({ color: 0x2b6cb0 });
-            const zPantsMat = new THREE.MeshStandardMaterial({ color: 0x2d3748 });
-
-            const zHead = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.6), zMat);
-            zHead.position.y = 1.7;
-            zGroup.add(zHead);
-
-            const zBody = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.8, 0.3), zShirtMat);
-            zBody.position.y = 1.1;
-            zGroup.add(zBody);
-
-            const zArmL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.7, 0.22), zMat);
-            zArmL.position.set(-0.42, 1.25, 0.25);
-            zArmL.rotation.x = Math.PI / 2.2;
-            const zArmR = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.7, 0.22), zMat);
-            zArmR.position.set(0.42, 1.25, 0.25);
-            zArmR.rotation.x = Math.PI / 2.2;
-            zGroup.add(zArmL, zArmR);
-
-            const zLegL = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), zPantsMat);
-            zLegL.position.set(-0.15, 0.4, 0);
-            const zLegR = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), zPantsMat);
-            zLegR.position.set(0.15, 0.4, 0);
-            zGroup.add(zLegL, zLegR);
+            const type = pickMobTypeForMode();
+            const zGroup = createMobMesh(type);
 
             const angle = Math.random() * Math.PI * 2;
             const dist = 16 + Math.random() * 18;
@@ -933,8 +1049,10 @@
             scene.add(zGroup);
 
             zombies.push({
+                type,
                 mesh: zGroup,
-                hp: 2 + (stage - 1) * 2
+                hp: (type === "creeper" ? 2 : 3) + (stage - 1) * 2,
+                shootCooldown: 80 + Math.floor(Math.random() * 70)
             });
         }
 
@@ -960,19 +1078,25 @@
             placedItems = [];
             tntBlocks.forEach(t => scene.remove(t));
             tntBlocks = [];
+            projectiles.forEach(pr => scene.remove(pr.mesh));
+            projectiles = [];
 
             updateUI();
             spawnStage();
         }
 
-        function getTargetBlockSpot() {
+        function getAimDirection() {
             const forward = new THREE.Vector3(0, 0, -1);
             if (!isThirdPerson) {
                 forward.applyEuler(new THREE.Euler(pitch, yaw, 0, "YXZ"));
             } else {
                 forward.applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
             }
+            return forward.normalize();
+        }
 
+        function getTargetBlockSpot() {
+            const forward = getAimDirection();
             const origin = new THREE.Vector3(
                 playerGroup.position.x,
                 playerGroup.position.y + 1.4,
@@ -997,7 +1121,6 @@
                 depthWrite: false
             });
             const mesh = new THREE.Mesh(geo, mat);
-
             const edgesGeo = new THREE.EdgesGeometry(geo);
             const edgesMat = new THREE.LineBasicMaterial({
                 color: 0xdff6ff,
@@ -1044,6 +1167,7 @@
 
         function placeSelectedItem() {
             const item = blockCatalog[selectedSlotIndex] || blockCatalog[0];
+            if (item.kind === "bow" || item.kind === "arrows") return;
             if ((inventory[item.id] || 0) <= 0 || isPaused || isShopOpen) return;
 
             const pos = getTargetBlockSpot();
@@ -1082,7 +1206,7 @@
         }
 
         function toggleNearestDoor() {
-            if (isPaused || isShopOpen) return;
+            if (isPaused || isShopOpen || isGamemodeOpen) return;
             const origin = new THREE.Vector3(
                 playerGroup.position.x,
                 playerGroup.position.y + 1.2,
@@ -1103,13 +1227,48 @@
 
             if (nearestDoor) {
                 nearestDoor.isOpen = !nearestDoor.isOpen;
-                nearestDoor.mesh.rotation.y = nearestDoor.closedRotY + (nearestDoor.isOpen ? Math.PI / 2 : 0);
+                // Swing opposite direction so it opens outward cleanly without blocking doorway
+                nearestDoor.mesh.rotation.y = nearestDoor.closedRotY + (nearestDoor.isOpen ? -Math.PI / 2 : 0);
                 playDoorSound(nearestDoor.isOpen);
             }
         }
 
+        function shootArrowFromPlayer() {
+            if ((inventory.arrows || 0) <= 0) return;
+            inventory.arrows--;
+            playBowSound();
+
+            const dir = getAimDirection();
+            const arrowMesh = new THREE.Mesh(
+                new THREE.BoxGeometry(0.1, 0.1, 0.8),
+                new THREE.MeshStandardMaterial({ color: 0xfacc15 })
+            );
+            arrowMesh.position.set(
+                playerGroup.position.x + dir.x * 0.9,
+                playerGroup.position.y + 1.5 + dir.y * 0.9,
+                playerGroup.position.z + dir.z * 0.9
+            );
+            arrowMesh.lookAt(arrowMesh.position.clone().add(dir));
+            scene.add(arrowMesh);
+
+            projectiles.push({
+                fromPlayer: true,
+                mesh: arrowMesh,
+                vel: dir.clone().multiplyScalar(0.85),
+                dmg: 2 + Math.floor(swordLevel * 0.5),
+                life: 90
+            });
+            updateUI();
+        }
+
         function tryBreakOrInteract() {
-            if (isPaused || isShopOpen) return;
+            if (isPaused || isShopOpen || isGamemodeOpen) return;
+            const activeItem = blockCatalog[selectedSlotIndex] || blockCatalog[0];
+            if (activeItem.kind === "bow") {
+                shootArrowFromPlayer();
+                return;
+            }
+
             const target = getTargetBlockSpot();
             let bestIdx = -1;
             let bestDist = 3.2;
@@ -1132,6 +1291,29 @@
             } else {
                 attackZombies();
             }
+        }
+
+        function triggerCreeperExplosion(mobIndex) {
+            const mob = zombies[mobIndex];
+            if (!mob) return;
+            const blastPos = mob.mesh.position.clone();
+            scene.remove(mob.mesh);
+            zombies.splice(mobIndex, 1);
+            playTntExplosionSound();
+
+            const distToPlayer = playerGroup.position.distanceTo(blastPos);
+            if (distToPlayer <= 4.5 && !isInvisible) {
+                // If player has a Shield and is holding Shift / blocking, they survive!
+                if (!isShieldBlocking()) {
+                    life -= 5;
+                    if (life <= 0) {
+                        resetToStageOne();
+                        return;
+                    }
+                }
+            }
+            updateUI();
+            checkStageClear();
         }
 
         function placeTnt() {
@@ -1204,8 +1386,51 @@
             }
         }
 
+        function openGamemodeMenu() {
+            if (isGamemodeOpen) return;
+            closeTabletShop();
+            isGamemodeOpen = true;
+            gamemodeMenu.style.display = "block";
+            tabletControls.style.display = "none";
+            openShopPrompt.style.display = "none";
+            if (document.pointerLockElement) document.exitPointerLock();
+        }
+
+        function closeGamemodeMenu() {
+            isGamemodeOpen = false;
+            gamemodeMenu.style.display = "none";
+            if (isTabletMode) {
+                tabletControls.style.display = "block";
+            } else if (!isThirdPerson) {
+                renderer.domElement.requestPointerLock();
+            } else {
+                openShopPrompt.style.display = "block";
+            }
+        }
+
+        function selectGamemode(newMode) {
+            gamemode = newMode;
+            stage = 1;
+            life = 10;
+            projectiles.forEach(pr => scene.remove(pr.mesh));
+            projectiles = [];
+            closeGamemodeMenu();
+            spawnStage();
+        }
+
+        gamemodeToggleBtn.addEventListener("click", () => {
+            if (isGamemodeOpen) closeGamemodeMenu();
+            else openGamemodeMenu();
+        });
+        closeGamemodeBtn.addEventListener("click", closeGamemodeMenu);
+        document.getElementById("modeZombieBtn").addEventListener("click", () => selectGamemode("zombie"));
+        document.getElementById("modeCreeperBtn").addEventListener("click", () => selectGamemode("creeper"));
+        document.getElementById("modeSkeletonBtn").addEventListener("click", () => selectGamemode("skeleton"));
+        document.getElementById("modeAllBtn").addEventListener("click", () => selectGamemode("all"));
+
         function openTabletShop() {
             if (isShopOpen) return;
+            closeGamemodeMenu();
             isShopOpen = true;
             tabletShop.style.display = "block";
             tabletControls.style.display = "none";
@@ -1222,14 +1447,38 @@
             tabletShop.style.display = "none";
             if (isTabletMode) {
                 tabletControls.style.display = "block";
-            } else if (!isThirdPerson) {
+            } else if (!isThirdPerson && !isGamemodeOpen) {
                 renderer.domElement.requestPointerLock();
-            } else {
+            } else if (!isGamemodeOpen) {
                 openShopPrompt.style.display = "block";
             }
         }
 
         closeShopBtn.addEventListener("click", closeTabletShop);
+
+        buyShieldBtn.addEventListener("click", () => {
+            if (!hasShield && coins >= 100) {
+                coins -= 100;
+                hasShield = true;
+                updateUI();
+            }
+        });
+
+        buyBowBtn.addEventListener("click", () => {
+            if (coins >= 20) {
+                coins -= 20;
+                inventory.bow = (inventory.bow || 0) + 1;
+                updateUI();
+            }
+        });
+
+        buyArrowsBtn.addEventListener("click", () => {
+            if (coins >= 5) {
+                coins -= 5;
+                inventory.arrows = (inventory.arrows || 0) + 5;
+                updateUI();
+            }
+        });
 
         buySwordBtn.addEventListener("click", () => {
             if (swordLevel >= swords.length) return;
@@ -1362,14 +1611,14 @@
                 isPaused = false;
                 pauseScreen.style.display = "none";
                 openShopPrompt.style.display = "none";
-                if (!isShopOpen) {
+                if (!isShopOpen && !isGamemodeOpen) {
                     tabletControls.style.display = "block";
                 }
             } else {
                 tabletControls.style.display = "none";
-                if (!isShopOpen && !isThirdPerson) {
+                if (!isShopOpen && !isGamemodeOpen && !isThirdPerson) {
                     renderer.domElement.requestPointerLock();
-                } else if (!isShopOpen) {
+                } else if (!isShopOpen && !isGamemodeOpen) {
                     openShopPrompt.style.display = "block";
                 }
             }
@@ -1432,11 +1681,11 @@
         }, { passive: false });
 
         window.addEventListener("touchstart", (e) => {
-            if (!isTabletMode || isShopOpen || isOwnerOpen) return;
+            if (!isTabletMode || isShopOpen || isOwnerOpen || isGamemodeOpen) return;
             for (const t of e.changedTouches) {
                 if (t.identifier === activeJoyTouchId) continue;
                 const target = t.target;
-                if (target.closest("#tabletControls") || target.closest("#shopToggleBtn") || target.closest("#hotbar") || target.closest("#tabletShop") || target.closest("#ownerModal")) {
+                if (target.closest("#tabletControls") || target.closest("#topRightBtns") || target.closest("#hotbar") || target.closest("#tabletShop") || target.closest("#ownerModal") || target.closest("#gamemodeMenu")) {
                     continue;
                 }
                 if (activeLookTouchId === null) {
@@ -1448,7 +1697,7 @@
         }, { passive: true });
 
         window.addEventListener("touchmove", (e) => {
-            if (!isTabletMode || isShopOpen || isOwnerOpen) return;
+            if (!isTabletMode || isShopOpen || isOwnerOpen || isGamemodeOpen) return;
             for (const t of e.changedTouches) {
                 if (t.identifier === activeJoyTouchId) {
                     e.preventDefault();
@@ -1484,7 +1733,7 @@
 
         document.getElementById("btnAttack").addEventListener("touchstart", (e) => {
             e.preventDefault();
-            attackZombies();
+            tryBreakOrInteract();
         }, { passive: false });
 
         document.getElementById("btnJump").addEventListener("touchstart", (e) => {
@@ -1512,6 +1761,12 @@
             placeTnt();
         }, { passive: false });
 
+        btnShield.addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            touchShieldActive = !touchShieldActive;
+            updateUI();
+        }, { passive: false });
+
         btnHide.addEventListener("touchstart", (e) => {
             e.preventDefault();
             toggleInvisibility();
@@ -1528,7 +1783,7 @@
         }
 
         renderer.domElement.addEventListener("mousedown", (e) => {
-            if (isShopOpen || isOwnerOpen || isTabletMode) return;
+            if (isShopOpen || isOwnerOpen || isGamemodeOpen || isTabletMode) return;
             if (e.button === 0) {
                 if (!isThirdPerson && !isPointerLocked) {
                     renderer.domElement.requestPointerLock();
@@ -1548,7 +1803,7 @@
 
         document.addEventListener("pointerlockchange", () => {
             isPointerLocked = (document.pointerLockElement === renderer.domElement);
-            if (isTabletMode || isShopOpen || isOwnerOpen) return;
+            if (isTabletMode || isShopOpen || isOwnerOpen || isGamemodeOpen) return;
             if (!isPointerLocked && !isThirdPerson) {
                 isPaused = true;
                 pauseScreen.style.display = "flex";
@@ -1561,7 +1816,7 @@
         });
 
         document.addEventListener("mousemove", (e) => {
-            if (isPointerLocked && !isThirdPerson && !isPaused && !isShopOpen && !isOwnerOpen && !isTabletMode) {
+            if (isPointerLocked && !isThirdPerson && !isPaused && !isShopOpen && !isOwnerOpen && !isGamemodeOpen && !isTabletMode) {
                 yaw -= e.movementX * 0.003;
                 pitch -= e.movementY * 0.003;
                 pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, pitch));
@@ -1586,8 +1841,17 @@
         }
 
         document.addEventListener("keydown", (e) => {
+            if (e.key === "Shift") {
+                holdingShift = true;
+                updateUI();
+            }
             if (isOwnerOpen) {
                 if (e.code === "Escape") closeOwnerBtn.click();
+                return;
+            }
+            if (e.code === "KeyM") {
+                if (isGamemodeOpen) closeGamemodeMenu();
+                else openGamemodeMenu();
                 return;
             }
             if (e.code === "F5") {
@@ -1630,7 +1894,7 @@
                 return;
             }
             if (e.code === "KeyF") {
-                attackZombies();
+                tryBreakOrInteract();
                 return;
             }
             if (e.code === "KeyW") keys.w = true;
@@ -1640,11 +1904,44 @@
         });
 
         document.addEventListener("keyup", (e) => {
+            if (e.key === "Shift") {
+                holdingShift = false;
+                updateUI();
+            }
             if (e.code === "KeyW") keys.w = false;
             if (e.code === "KeyA") keys.a = false;
             if (e.code === "KeyS") keys.s = false;
             if (e.code === "KeyD") keys.d = false;
         });
+
+        function isSolidAtXZ(x, z, footY) {
+            const radius = 0.42;
+            for (const p of placedItems) {
+                const bx = p.mesh.position.x;
+                const by = p.mesh.position.y;
+                const bz = p.mesh.position.z;
+
+                if (p.kind === "door") {
+                    if (p.isOpen) continue; // Open doors can be walked through!
+                    const blockBottom = by - 0.5;
+                    const blockTop = by + 1.4;
+                    if (footY < blockTop - 0.15 && footY + 1.6 > blockBottom + 0.1) {
+                        if (Math.abs(x - bx) < radius + 0.25 && Math.abs(z - bz) < radius + 0.25) {
+                            return true;
+                        }
+                    }
+                } else {
+                    const blockBottom = by - 0.5;
+                    const blockTop = by + 0.5;
+                    if (footY < blockTop - 0.15 && footY + 1.6 > blockBottom + 0.1) {
+                        if (Math.abs(x - bx) < radius + 0.5 && Math.abs(z - bz) < radius + 0.5) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
 
         function getSupportHeightAt(x, z, currentY) {
             let supportY = 0;
@@ -1666,7 +1963,7 @@
         function animate() {
             requestAnimationFrame(animate);
 
-            if (!isPaused && !isShopOpen && !isOwnerOpen) {
+            if (!isPaused && !isShopOpen && !isOwnerOpen && !isGamemodeOpen) {
                 let moveForward = (keys.w ? 1 : 0) - (keys.s ? 1 : 0);
                 let moveRight = (keys.d ? 1 : 0) - (keys.a ? 1 : 0);
 
@@ -1681,8 +1978,16 @@
                 const dxMove = (forwardVec.x * moveForward + rightVec.x * moveRight) * speed;
                 const dzMove = (forwardVec.z * moveForward + rightVec.z * moveRight) * speed;
 
-                playerGroup.position.x = Math.max(-39, Math.min(39, playerGroup.position.x + dxMove));
-                playerGroup.position.z = Math.max(-39, Math.min(39, playerGroup.position.z + dzMove));
+                const nextX = Math.max(-39, Math.min(39, playerGroup.position.x + dxMove));
+                if (!isSolidAtXZ(nextX, playerGroup.position.z, playerGroup.position.y)) {
+                    playerGroup.position.x = nextX;
+                }
+
+                const nextZ = Math.max(-39, Math.min(39, playerGroup.position.z + dzMove));
+                if (!isSolidAtXZ(playerGroup.position.x, nextZ, playerGroup.position.y)) {
+                    playerGroup.position.z = nextZ;
+                }
+
                 playerGroup.rotation.y = yaw;
 
                 if (stepSoundCooldown > 0) stepSoundCooldown--;
@@ -1702,7 +2007,8 @@
                 }
 
                 if (hurtCooldown > 0) hurtCooldown--;
-                zombies.forEach(z => {
+                for (let i = zombies.length - 1; i >= 0; i--) {
+                    const z = zombies[i];
                     if (!isInvisible) {
                         const dir = new THREE.Vector3(
                             playerGroup.position.x - z.mesh.position.x,
@@ -1712,20 +2018,103 @@
                         const dist = dir.length();
                         if (dist > 0.1) {
                             dir.normalize();
-                            const zSpeed = 0.045 + stage * 0.004;
+                            const zSpeed = (z.type === "creeper" ? 0.052 : 0.045) + stage * 0.004;
                             z.mesh.position.addScaledVector(dir, zSpeed);
                             z.mesh.lookAt(playerGroup.position.x, z.mesh.position.y, playerGroup.position.z);
                         }
-                        if (dist < 1.3 && Math.abs(playerGroup.position.y - z.mesh.position.y) < 1.2 && hurtCooldown === 0) {
-                            life--;
-                            hurtCooldown = 45;
-                            updateUI();
-                            if (life <= 0) {
-                                resetToStageOne();
+
+                        if (z.type === "creeper") {
+                            if (dist < 2.1 && Math.abs(playerGroup.position.y - z.mesh.position.y) < 1.5) {
+                                triggerCreeperExplosion(i);
+                                continue;
+                            }
+                        } else if (z.type === "skeleton") {
+                            z.shootCooldown--;
+                            if (z.shootCooldown <= 0 && dist < 24) {
+                                z.shootCooldown = 95;
+                                const shotDir = new THREE.Vector3(
+                                    playerGroup.position.x - z.mesh.position.x,
+                                    (playerGroup.position.y + 1.2) - (z.mesh.position.y + 1.3),
+                                    playerGroup.position.z - z.mesh.position.z
+                                ).normalize();
+                                const skArrow = new THREE.Mesh(
+                                    new THREE.BoxGeometry(0.1, 0.1, 0.7),
+                                    new THREE.MeshStandardMaterial({ color: 0xef4444 })
+                                );
+                                skArrow.position.set(z.mesh.position.x, z.mesh.position.y + 1.3, z.mesh.position.z);
+                                skArrow.lookAt(skArrow.position.clone().add(shotDir));
+                                scene.add(skArrow);
+                                projectiles.push({
+                                    fromPlayer: false,
+                                    mesh: skArrow,
+                                    vel: shotDir.multiplyScalar(0.32),
+                                    dmg: 2,
+                                    life: 120
+                                });
+                            }
+                        } else {
+                            if (dist < 1.3 && Math.abs(playerGroup.position.y - z.mesh.position.y) < 1.2 && hurtCooldown === 0) {
+                                if (!isShieldBlocking()) {
+                                    life--;
+                                    hurtCooldown = 45;
+                                    updateUI();
+                                    if (life <= 0) {
+                                        resetToStageOne();
+                                        break;
+                                    }
+                                }
                             }
                         }
                     }
-                });
+                }
+
+                // Update arrows
+                for (let pIdx = projectiles.length - 1; pIdx >= 0; pIdx--) {
+                    const pr = projectiles[pIdx];
+                    pr.mesh.position.add(pr.vel);
+                    pr.life--;
+
+                    let removeProj = pr.life <= 0 || pr.mesh.position.y <= 0;
+
+                    if (!removeProj && pr.fromPlayer) {
+                        for (let mIdx = zombies.length - 1; mIdx >= 0; mIdx--) {
+                            const m = zombies[mIdx];
+                            const mCenter = new THREE.Vector3(m.mesh.position.x, m.mesh.position.y + 1.1, m.mesh.position.z);
+                            if (pr.mesh.position.distanceTo(mCenter) < 1.1) {
+                                m.hp -= pr.dmg;
+                                removeProj = true;
+                                if (m.hp <= 0) {
+                                    scene.remove(m.mesh);
+                                    zombies.splice(mIdx, 1);
+                                    coins += 5;
+                                    playZombieKillSound();
+                                    updateUI();
+                                    checkStageClear();
+                                }
+                                break;
+                            }
+                        }
+                    } else if (!removeProj && !pr.fromPlayer && !isInvisible) {
+                        const playerCenter = new THREE.Vector3(playerGroup.position.x, playerGroup.position.y + 1.1, playerGroup.position.z);
+                        if (pr.mesh.position.distanceTo(playerCenter) < 0.9) {
+                            removeProj = true;
+                            if (!isShieldBlocking() && hurtCooldown === 0) {
+                                life -= pr.dmg;
+                                hurtCooldown = 35;
+                                updateUI();
+                                if (life <= 0) {
+                                    resetToStageOne();
+                                    break;
+                                }
+                            }
+                        }
+                    }
+
+                    if (removeProj) {
+                        scene.remove(pr.mesh);
+                        projectiles.splice(pIdx, 1);
+                    }
+                }
             }
 
             if (isThirdPerson) {
