@@ -17,2011 +17,11 @@
         }
         #hud {
             position: absolute;
-            top: 10px;
-            width: 100%;
-            font-size: 14px;
-            font-weight: bold;
-            text-shadow: 1px 1px black;
-            pointer-events: none;
-            z-index: 12;
-        }
-        #topRightBtns {
-            position: absolute;
-            top: 42px;
-            right: 14px;
-            display: flex;
-            gap: 8px;
-            z-index: 22;
-        }
-        #shopToggleBtn, #gamemodeToggleBtn {
-            width: auto;
-            margin-top: 0;
-            padding: 8px 14px;
-            background: rgba(40, 40, 40, 0.9);
-            border: 2px solid #ffd700;
-            color: #ffd700;
-            font-weight: bold;
-            font-size: 13px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-        #gamemodeToggleBtn {
-            border-color: #4dd0e1;
-            color: #4dd0e1;
-        }
-        #shopToggleBtn:hover, #gamemodeToggleBtn:hover {
-            background: rgba(70, 70, 70, 0.95);
-        }
-        #hotbar {
-            position: absolute;
-            bottom: 14px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 5px;
-            max-width: 96vw;
-            overflow-x: auto;
-            padding: 4px;
-            z-index: 16;
-            pointer-events: auto;
-        }
-        .hotbar-slot {
-            position: relative;
-            min-width: 52px;
-            height: 54px;
-            background: rgba(30, 30, 30, 0.85);
-            border: 2px solid #777;
-            border-radius: 6px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-size: 10px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 0 8px rgba(0,0,0,0.7);
-            padding: 2px;
-        }
-        .hotbar-slot.active {
-            border-color: #ffd700;
-            background: rgba(65, 60, 30, 0.92);
-        }
-        .slot-swatch {
-            width: 18px;
-            height: 18px;
-            border: 1px solid rgba(255,255,255,0.6);
-            margin-bottom: 2px;
-        }
-        .slot-num {
-            position: absolute;
-            top: 2px;
-            left: 4px;
-            font-size: 9px;
-            color: #ccc;
-        }
-        .slot-count {
-            position: absolute;
-            bottom: 2px;
-            right: 4px;
-            font-size: 11px;
-            color: #ffd700;
-            text-shadow: 1px 1px black;
-        }
-        #openShopPrompt {
-            position: absolute;
-            bottom: 78px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0, 0, 0, 0.72);
-            border: 2px solid white;
-            padding: 5px 12px;
-            border-radius: 6px;
-            font-size: 11px;
-            pointer-events: none;
-            display: none;
-            z-index: 12;
-            white-space: nowrap;
-        }
-        #tabletShop, #ownerModal, #gamemodeMenu {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: #2b2b2b;
-            border: 6px solid #4a4a4a;
-            border-radius: 12px;
-            padding: 20px;
-            width: 350px;
-            max-width: 92vw;
-            max-height: 80vh;
-            overflow-y: auto;
-            text-align: left;
-            display: none;
-            box-shadow: 0 0 30px rgba(0,0,0,0.8);
-            z-index: 30;
-        }
-        #gamemodeMenu {
-            border-color: #4dd0e1;
-            text-align: center;
-        }
-        #ownerModal {
-            border-color: #ff9800;
-            z-index: 40;
-        }
-        #tabletShop h2, #ownerModal h2, #gamemodeMenu h2 {
-            margin-top: 0;
-            text-align: center;
-            color: #ffd700;
-            font-size: 20px;
-        }
-        #gamemodeMenu h2 {
-            color: #4dd0e1;
-        }
-        .shop-item {
-            background: #3c3c3c;
-            border: 2px solid #555;
-            padding: 8px;
-            margin-bottom: 8px;
-            border-radius: 6px;
-            font-size: 13px;
-        }
-        .mode-btn {
-            font-size: 15px;
-            font-weight: bold;
-            padding: 10px;
-            margin-bottom: 8px;
-            background: #3a4f59;
-            border: 2px solid #4dd0e1;
-        }
-        .mode-btn:hover {
-            background: #4e6b78;
-        }
-        input, select {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 6px 8px;
-            margin-top: 6px;
-            border-radius: 4px;
-            border: 1px solid #888;
-            background: #1e1e1e;
-            color: white;
-            font-size: 13px;
-            user-select: text;
-        }
-        button {
-            font-size: 13px;
-            padding: 6px 10px;
-            cursor: pointer;
-            background: #5a5a5a;
-            color: white;
-            border: 1px solid white;
-            border-radius: 4px;
-            margin-top: 5px;
-            width: 100%;
-        }
-        button:hover:not(:disabled) {
-            background: #7a7a7a;
-        }
-        button:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-        }
-        #crosshair {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 10px;
-            height: 10px;
-            transform: translate(-50%, -50%);
-            color: white;
-            font-size: 20px;
-            pointer-events: none;
-            z-index: 10;
-        }
-        #pauseScreen {
-            position: absolute;
-            top: 0;
-            left: 0;
-            font-size: 32px;
-            font-weight: bold;
-            z-index: 20;
-            pointer-events: none;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.6);
-        }
-
-        /* Minecraft-Style Tablet Touch Controls */
-        #tabletControls {
-            display: none;
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            z-index: 18;
-        }
-        #joystickZone {
-            position: absolute;
-            bottom: 84px;
-            left: 24px;
-            width: 118px;
-            height: 118px;
-            border-radius: 50%;
-            background: rgba(30, 30, 30, 0.45);
-            border: 2px solid rgba(255, 255, 255, 0.55);
-            pointer-events: auto;
-            touch-action: none;
-        }
-        #joystickKnob {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 48px;
-            height: 48px;
-            margin-left: -24px;
-            margin-top: -24px;
-            border-radius: 50%;
-            background: rgba(220, 220, 220, 0.78);
-            border: 2px solid rgba(255, 255, 255, 0.95);
-            pointer-events: none;
-        }
-        .mc-right-pad {
-            position: absolute;
-            bottom: 80px;
-            right: 18px;
-            display: grid;
-            grid-template-columns: repeat(2, 60px);
-            gap: 6px;
-            pointer-events: auto;
-        }
-        .mc-btn {
-            height: 46px;
-            margin: 0;
-            padding: 0;
-            width: auto;
-            background: rgba(45, 45, 45, 0.78);
-            border: 2px solid rgba(255, 255, 255, 0.8);
-            border-radius: 10px;
-            color: white;
-            font-weight: bold;
-            font-size: 11px;
-            touch-action: none;
-        }
-        .mc-btn:active {
-            background: rgba(130, 130, 130, 0.9);
-        }
-        #btnHide {
-            display: none;
-            grid-column: span 2;
-        }
-    </style>
-</head>
-<body>
-
-    <div id="crosshair">+</div>
-    <div id="topRightBtns">
-        <button id="gamemodeToggleBtn">🎮 Gamemode</button>
-        <button id="shopToggleBtn">🛒 Shop</button>
-    </div>
-    <div id="openShopPrompt">Shop: <b>B</b> | Mode: <b>M</b> | Place: <b>Right-Click</b> | Break/Hit/Shoot: <b>Left-Click</b> | Door: <b>E</b> | Shield: <b>Shift</b></div>
-    <div id="pauseScreen">PAUSED - Click screen to resume</div>
-
-    <div id="hud">
-        Life: <span id="lifeNum">10</span> |
-        Mode: <span id="modeNum">Zombie</span> |
-        Stage: <span id="stageNum">1</span> |
-        Mobs: <span id="zombieCount">5</span> |
-        Coins: <span id="coins">0</span> |
-        Arrows: <span id="arrowCount">0</span> |
-        Shield: <span id="shieldStatus">No</span> |
-        Held: <span id="heldBlockName">Wood</span>
-    </div>
-
-    <div id="hotbar"></div>
-
-    <div id="gamemodeMenu">
-        <h2>🎮 Choose Gamemode</h2>
-        <button class="mode-btn" id="modeZombieBtn">🧟 Zombie</button>
-        <button class="mode-btn" id="modeCreeperBtn">💥 Creeper</button>
-        <button class="mode-btn" id="modeSkeletonBtn">🏹 Skeleton</button>
-        <button class="mode-btn" id="modeAllBtn">⚔️ All Mobs</button>
-        <button id="closeGamemodeBtn" style="background: #a93226; margin-top: 8px;">Close</button>
-    </div>
-
-    <div id="tabletControls">
-        <div id="joystickZone">
-            <div id="joystickKnob"></div>
-        </div>
-
-        <div class="mc-right-pad">
-            <button class="mc-btn" id="btnAttack">⚔️ Hit/Shoot</button>
-            <button class="mc-btn" id="btnJump">⬆️ Jump</button>
-            <button class="mc-btn" id="btnPlaceWood">🧱 Place</button>
-            <button class="mc-btn" id="btnBreakWood">🪓 Break</button>
-            <button class="mc-btn" id="btnDoor">🚪 Door</button>
-            <button class="mc-btn" id="btnTnt">💣 TNT</button>
-            <button class="mc-btn" id="btnShield">🛡️ Shield</button>
-            <button class="mc-btn" id="btnHide" style="grid-column: span 2;">👻 Hide: OFF</button>
-        </div>
-    </div>
-
-    <div id="tabletShop">
-        <h2>📱 Survival Tablet</h2>
-        <div style="text-align: center; margin-bottom: 10px; font-weight: bold; color: #00ffcc;">
-            Coins: <span id="tabletCoins">0</span>
-        </div>
-
-        <div class="shop-item">
-            <span id="shieldShopText">Shield (Hold Shift to block & survive Creeper blasts)</span>
-            <button id="buyShieldBtn">Buy Shield (100 Coins)</button>
-        </div>
-
-        <div class="shop-item">
-            <span id="bowShopText">Bow & Arrows (Put in slot & shoot mobs)</span>
-            <button id="buyBowBtn">Buy Bow (20 Coins)</button>
-            <button id="buyArrowsBtn">Buy 5 Arrows (5 Coins)</button>
-        </div>
-
-        <div class="shop-item">
-            <span id="soundStatusText">Sound & Calm Music: ON</span>
-            <button id="toggleSoundBtn">🔊 Turn Sound OFF</button>
-        </div>
-
-        <div class="shop-item">
-            <span>Owner Controls (PIN Required)</span>
-            <button id="ownerOnlyBtn" style="background: #b86b00;">🔐 For Owner Only</button>
-        </div>
-
-        <div class="shop-item">
-            <span id="tabletModeText">Tablet Touch Controls: OFF</span>
-            <button id="toggleTabletModeBtn">Turn Tablet Mode ON</button>
-        </div>
-
-        <div class="shop-item">
-            <span>Camera Perspective</span>
-            <button id="viewToggleBtn">Switch to 3rd Person</button>
-        </div>
-
-        <div class="shop-item">
-            <span id="currentSwordText">Sword: Wooden Sword (Dmg: 1)</span>
-            <button id="buySwordBtn">Buy Stone Sword (10 Coins)</button>
-        </div>
-
-        <div class="shop-item">
-            <strong>Blocks & Doors (Place Anywhere Including Air)</strong>
-            <div id="blockShopList"></div>
-        </div>
-
-        <div class="shop-item">
-            <span id="tntText">TNT Level 1 (Radius: 6.5)</span>
-            <button id="buyTntBtn">Place TNT (50 Coins)</button>
-            <button id="upgradeTntBtn">Upgrade TNT Radius (40 Coins)</button>
-        </div>
-
-        <div class="shop-item">
-            <span id="superJumpText">Super Jump (Press Q or Tap Jump)</span>
-            <button id="buySuperJumpBtn">Buy Super Jump (10 Coins)</button>
-            <button id="upgradeSuperJumpBtn" style="display: none;">Upgrade Super Jump (15 Coins)</button>
-        </div>
-
-        <div class="shop-item">
-            <span>Invisibility (Press T or Tap Hide)</span>
-            <button id="buyInvisibilityBtn">Buy Invisibility (20 Coins)</button>
-        </div>
-
-        <button id="closeShopBtn" style="background: #a93226; margin-top: 10px;">Close Tablet</button>
-    </div>
-
-    <div id="ownerModal">
-        <h2>🔐 Owner Only</h2>
-
-        <div id="ownerPinBox" class="shop-item">
-            <span>Enter Owner PIN:</span>
-            <input type="password" id="ownerPinInput" maxlength="10" placeholder="Type PIN">
-            <button id="submitPinBtn">Unlock Owner Menu</button>
-            <div id="pinError" style="color: #ff6b6b; font-size: 12px; margin-top: 5px; display: none;">Wrong PIN!</div>
-        </div>
-
-        <div id="ownerPanelBox" style="display: none;">
-            <div class="shop-item">
-                <span>Set How Many Logs (Wood) You Have:</span>
-                <input type="number" id="ownerLogsInput" min="0" value="0">
-                <button id="setOwnerLogsBtn">Set Wood</button>
-            </div>
-
-            <div class="shop-item">
-                <span>Give Yourself Any Sword:</span>
-                <select id="ownerSwordSelect"></select>
-                <button id="setOwnerSwordBtn">Equip Sword</button>
-            </div>
-
-            <div class="shop-item">
-                <span>Set Your Money (Coins):</span>
-                <input type="number" id="ownerCoinsInput" min="0" value="0">
-                <button id="setOwnerCoinsBtn">Set Coins</button>
-            </div>
-        </div>
-
-        <button id="closeOwnerBtn" style="background: #a93226; margin-top: 10px;">Close</button>
-    </div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-    <script>
-        // --- Web Audio Sound & Calm Music Engine ---
-        let audioCtx = null;
-        let soundEnabled = true;
-        let musicInterval = null;
-        let musicNoteIndex = 0;
-
-        const calmNotes = [
-            261.63, 329.63, 392.00, 493.88,
-            440.00, 329.63, 392.00, 293.66
-        ];
-
-        function ensureAudioContext() {
-            if (!audioCtx) {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (AudioContextClass) {
-                    audioCtx = new AudioContextClass();
-                }
-            }
-            if (audioCtx && audioCtx.state === "suspended") {
-                audioCtx.resume().catch(() => {});
-            }
-            if (soundEnabled && !musicInterval) {
-                startCalmMusic();
-            }
-        }
-
-        function playCalmNote() {
-            if (!soundEnabled || !audioCtx || isPaused) return;
-            const now = audioCtx.currentTime;
-            const freq = calmNotes[musicNoteIndex % calmNotes.length];
-            musicNoteIndex++;
-
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, now);
-
-            gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(0.035, now + 0.25);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 2.2);
-        }
-
-        function startCalmMusic() {
-            if (musicInterval) return;
-            playCalmNote();
-            musicInterval = setInterval(playCalmNote, 1800);
-        }
-
-        function stopCalmMusic() {
-            if (musicInterval) {
-                clearInterval(musicInterval);
-                musicInterval = null;
-            }
-        }
-
-        function playMoveSound() {
-            if (!soundEnabled) return;
-            ensureAudioContext();
-            if (!audioCtx) return;
-
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(115 + Math.random() * 20, now);
-            osc.frequency.exponentialRampToValueAtTime(55, now + 0.08);
-
-            gain.gain.setValueAtTime(0.07, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 0.09);
-        }
-
-        function playBreakBlockSound() {
-            if (!soundEnabled) return;
-            ensureAudioContext();
-            if (!audioCtx) return;
-
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = "square";
-            osc.frequency.setValueAtTime(170, now);
-            osc.frequency.exponentialRampToValueAtTime(65, now + 0.14);
-
-            gain.gain.setValueAtTime(0.11, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 0.15);
-        }
-
-        function playZombieKillSound() {
-            if (!soundEnabled) return;
-            ensureAudioContext();
-            if (!audioCtx) return;
-
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = "sawtooth";
-            osc.frequency.setValueAtTime(240, now);
-            osc.frequency.exponentialRampToValueAtTime(75, now + 0.22);
-
-            gain.gain.setValueAtTime(0.12, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 0.23);
-        }
-
-        function playTntFuseSound() {
-            if (!soundEnabled) return;
-            ensureAudioContext();
-            if (!audioCtx) return;
-
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(950, now);
-            osc.frequency.linearRampToValueAtTime(1350, now + 0.35);
-
-            gain.gain.setValueAtTime(0.05, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 0.36);
-        }
-
-        function playTntExplosionSound() {
-            if (!soundEnabled) return;
-            ensureAudioContext();
-            if (!audioCtx) return;
-
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = "sawtooth";
-            osc.frequency.setValueAtTime(130, now);
-            osc.frequency.exponentialRampToValueAtTime(28, now + 0.55);
-
-            gain.gain.setValueAtTime(0.22, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 0.56);
-        }
-
-        function playDoorSound(isOpen) {
-            if (!soundEnabled) return;
-            ensureAudioContext();
-            if (!audioCtx) return;
-
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(isOpen ? 190 : 250, now);
-            osc.frequency.exponentialRampToValueAtTime(isOpen ? 290 : 140, now + 0.12);
-
-            gain.gain.setValueAtTime(0.1, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 0.13);
-        }
-
-        function playBowSound() {
-            if (!soundEnabled) return;
-            ensureAudioContext();
-            if (!audioCtx) return;
-
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(520, now);
-            osc.frequency.exponentialRampToValueAtTime(220, now + 0.12);
-
-            gain.gain.setValueAtTime(0.1, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 0.13);
-        }
-
-        ["pointerdown", "keydown", "touchstart"].forEach(evt => {
-            window.addEventListener(evt, () => {
-                if (soundEnabled) ensureAudioContext();
-            }, { passive: true });
-        });
-
-        // --- Three.js Scene Setup ---
-        const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x7ec0ee);
-
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        const renderer = new THREE.WebGLRenderer();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        document.body.appendChild(renderer.domElement);
-
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
-        scene.add(ambientLight);
-
-        const dirLight = new THREE.DirectionalLight(0xffffff, 0.5);
-        dirLight.position.set(15, 25, 10);
-        scene.add(dirLight);
-
-        const arenaGeo = new THREE.BoxGeometry(80, 1, 80);
-        const arenaMat = new THREE.MeshStandardMaterial({ color: 0x6b6b6b });
-        const arena = new THREE.Mesh(arenaGeo, arenaMat);
-        arena.position.set(0, -0.5, 0);
-        scene.add(arena);
-
-        const playerGroup = new THREE.Group();
-
-        const headMat = new THREE.MeshStandardMaterial({ color: 0xd8a078 });
-        const head = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.6), headMat);
-        head.position.y = 1.7;
-        playerGroup.add(head);
-
-        const bodyMat = new THREE.MeshStandardMaterial({ color: 0x008b8b });
-        const body = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.8, 0.3), bodyMat);
-        body.position.y = 1.1;
-        playerGroup.add(body);
-
-        const legMat = new THREE.MeshStandardMaterial({ color: 0x1c39bb });
-        const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), legMat);
-        leftLeg.position.set(-0.15, 0.4, 0);
-        const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), legMat);
-        rightLeg.position.set(0.15, 0.4, 0);
-        playerGroup.add(leftLeg);
-        playerGroup.add(rightLeg);
-
-        const swordGeo = new THREE.BoxGeometry(0.1, 1.0, 0.1);
-        const swordMat = new THREE.MeshStandardMaterial({ color: 0x8b5a2b });
-        const sword = new THREE.Mesh(swordGeo, swordMat);
-        sword.position.set(0.4, 1.1, 0.4);
-        sword.rotation.x = 0.3;
-        playerGroup.add(sword);
-
-        // Shield visual mesh on player
-        const shieldMesh = new THREE.Mesh(
-            new THREE.BoxGeometry(0.65, 0.9, 0.12),
-            new THREE.MeshStandardMaterial({ color: 0x3b82f6 })
-        );
-        shieldMesh.position.set(-0.38, 1.1, 0.35);
-        shieldMesh.visible = false;
-        playerGroup.add(shieldMesh);
-
-        playerGroup.position.set(0, 0, 0);
-        scene.add(playerGroup);
-
-        // --- Placeable Types + Bow & Arrows Slots ---
-        const blockCatalog = [
-            { id: "wood", name: "Wood", color: "#9c6b3f", hex: 0x9c6b3f, cost: 5, kind: "block" },
-            { id: "glass", name: "Glass", color: "#9be7ff", hex: 0x9be7ff, cost: 8, kind: "glass" },
-            { id: "door", name: "Door", color: "#b5763a", hex: 0xb5763a, cost: 12, kind: "door" },
-            { id: "bow", name: "Bow", color: "#c27d38", hex: 0xc27d38, cost: 20, kind: "bow" },
-            { id: "arrows", name: "Arrows", color: "#e5e7eb", hex: 0xe5e7eb, cost: 5, kind: "arrows" },
-            { id: "stone", name: "Stone", color: "#858585", hex: 0x858585, cost: 6, kind: "block" },
-            { id: "cobble", name: "Cobble", color: "#696969", hex: 0x696969, cost: 6, kind: "block" },
-            { id: "brick", name: "Brick", color: "#b84a39", hex: 0xb84a39, cost: 8, kind: "block" },
-            { id: "glowstone", name: "Glow", color: "#ffd859", hex: 0xffd859, cost: 12, kind: "glow" },
-            { id: "sand", name: "Sand", color: "#e6cf8a", hex: 0xe6cf8a, cost: 5, kind: "block" },
-            { id: "snow", name: "Snow", color: "#f2f8ff", hex: 0xf2f8ff, cost: 5, kind: "block" },
-            { id: "ice", name: "Ice", color: "#7fd8ff", hex: 0x7fd8ff, cost: 7, kind: "ice" },
-            { id: "gold", name: "Gold", color: "#ffd700", hex: 0xffd700, cost: 20, kind: "block" },
-            { id: "diamond", name: "Diamond", color: "#00ffff", hex: 0x00ffff, cost: 30, kind: "block" }
-        ];
-
-        const inventory = {};
-        blockCatalog.forEach(item => { inventory[item.id] = 0; });
-        inventory.glass = 4;
-        inventory.door = 1;
-        let selectedSlotIndex = 0;
-
-        let life = 10;
-        let hurtCooldown = 0;
-        let stepSoundCooldown = 0;
-        let stage = 1;
-        let coins = 0;
-        let gamemode = "zombie"; // "zombie" | "creeper" | "skeleton" | "all"
-        let hasShield = false;
-        let holdingShift = false;
-        let touchShieldActive = false;
-        let swordLevel = 1;
-        let tntLevel = 1;
-        let placedItems = [];
-        let tntBlocks = [];
-        let zombies = [];
-        let projectiles = [];
-        let isThirdPerson = false;
-        let isPaused = false;
-        let isShopOpen = false;
-        let isOwnerOpen = false;
-        let isGamemodeOpen = false;
-        let isTabletMode = false;
-
-        let hasSuperJump = false;
-        let superJumpLevel = 0;
-        let verticalVelocity = 0;
-        let isJumping = false;
-
-        let hasInvisibility = false;
-        let isInvisible = false;
-
-        const swords = [
-            { name: "Wooden Sword", dmg: 1, color: 0x8b5a2b, cost: 0 },
-            { name: "Stone Sword", dmg: 2, color: 0x808080, cost: 10 },
-            { name: "Iron Sword", dmg: 4, color: 0xd8d8d8, cost: 25 },
-            { name: "Gold Sword", dmg: 7, color: 0xffd700, cost: 50 },
-            { name: "Diamond Sword", dmg: 12, color: 0x00ffff, cost: 90 },
-            { name: "Netherite Sword", dmg: 20, color: 0x333333, cost: 150 },
-            { name: "Emerald Sword", dmg: 35, color: 0x00a86b, cost: 250 },
-            { name: "Ruby Sword", dmg: 60, color: 0xe0115f, cost: 400 },
-            { name: "Sapphire Sword", dmg: 100, color: 0x0f52ba, cost: 650 },
-            { name: "Amethyst Sword", dmg: 160, color: 0x9966cc, cost: 1000 },
-            { name: "God Sword", dmg: 250, color: 0xff4500, cost: 1500 }
-        ];
-
-        const lifeNumEl = document.getElementById("lifeNum");
-        const modeNumEl = document.getElementById("modeNum");
-        const stageNumEl = document.getElementById("stageNum");
-        const zombieCountEl = document.getElementById("zombieCount");
-        const coinsEl = document.getElementById("coins");
-        const arrowCountEl = document.getElementById("arrowCount");
-        const shieldStatusEl = document.getElementById("shieldStatus");
-        const tabletCoins = document.getElementById("tabletCoins");
-        const heldBlockNameEl = document.getElementById("heldBlockName");
-        const hotbarEl = document.getElementById("hotbar");
-        const blockShopListEl = document.getElementById("blockShopList");
-        const buyShieldBtn = document.getElementById("buyShieldBtn");
-        const shieldShopText = document.getElementById("shieldShopText");
-        const buyBowBtn = document.getElementById("buyBowBtn");
-        const buyArrowsBtn = document.getElementById("buyArrowsBtn");
-        const currentSwordText = document.getElementById("currentSwordText");
-        const buySwordBtn = document.getElementById("buySwordBtn");
-        const tntText = document.getElementById("tntText");
-        const buyTntBtn = document.getElementById("buyTntBtn");
-        const upgradeTntBtn = document.getElementById("upgradeTntBtn");
-        const superJumpText = document.getElementById("superJumpText");
-        const buySuperJumpBtn = document.getElementById("buySuperJumpBtn");
-        const upgradeSuperJumpBtn = document.getElementById("upgradeSuperJumpBtn");
-        const buyInvisibilityBtn = document.getElementById("buyInvisibilityBtn");
-        const btnHide = document.getElementById("btnHide");
-        const btnShield = document.getElementById("btnShield");
-        const viewToggleBtn = document.getElementById("viewToggleBtn");
-        const tabletModeText = document.getElementById("tabletModeText");
-        const toggleTabletModeBtn = document.getElementById("toggleTabletModeBtn");
-        const soundStatusText = document.getElementById("soundStatusText");
-        const toggleSoundBtn = document.getElementById("toggleSoundBtn");
-        const tabletControls = document.getElementById("tabletControls");
-        const shopToggleBtn = document.getElementById("shopToggleBtn");
-        const gamemodeToggleBtn = document.getElementById("gamemodeToggleBtn");
-        const gamemodeMenu = document.getElementById("gamemodeMenu");
-        const closeGamemodeBtn = document.getElementById("closeGamemodeBtn");
-        const tabletShop = document.getElementById("tabletShop");
-        const openShopPrompt = document.getElementById("openShopPrompt");
-        const closeShopBtn = document.getElementById("closeShopBtn");
-        const crosshair = document.getElementById("crosshair");
-        const pauseScreen = document.getElementById("pauseScreen");
-
-        const ownerOnlyBtn = document.getElementById("ownerOnlyBtn");
-        const ownerModal = document.getElementById("ownerModal");
-        const ownerPinBox = document.getElementById("ownerPinBox");
-        const ownerPinInput = document.getElementById("ownerPinInput");
-        const submitPinBtn = document.getElementById("submitPinBtn");
-        const pinError = document.getElementById("pinError");
-        const ownerPanelBox = document.getElementById("ownerPanelBox");
-        const ownerLogsInput = document.getElementById("ownerLogsInput");
-        const setOwnerLogsBtn = document.getElementById("setOwnerLogsBtn");
-        const ownerSwordSelect = document.getElementById("ownerSwordSelect");
-        const setOwnerSwordBtn = document.getElementById("setOwnerSwordBtn");
-        const ownerCoinsInput = document.getElementById("ownerCoinsInput");
-        const setOwnerCoinsBtn = document.getElementById("setOwnerCoinsBtn");
-        const closeOwnerBtn = document.getElementById("closeOwnerBtn");
-
-        swords.forEach((s, idx) => {
-            const opt = document.createElement("option");
-            opt.value = idx + 1;
-            opt.textContent = `${s.name} (Dmg: ${s.dmg})`;
-            ownerSwordSelect.appendChild(opt);
-        });
-
-        function isShieldBlocking() {
-            return hasShield && (holdingShift || touchShieldActive);
-        }
-
-        function buildHotbarAndShop() {
-            hotbarEl.innerHTML = "";
-            blockShopListEl.innerHTML = "";
-
-            blockCatalog.forEach((item, idx) => {
-                const keyLabel = idx < 9 ? String(idx + 1) : (idx === 9 ? "0" : "");
-                const slot = document.createElement("div");
-                slot.className = "hotbar-slot" + (idx === selectedSlotIndex ? " active" : "");
-                slot.innerHTML = `
-                    <span class="slot-num">${keyLabel}</span>
-                    <div class="slot-swatch" style="background:${item.color};"></div>
-                    <span>${item.name}</span>
-                    <span class="slot-count" id="count_${item.id}">${inventory[item.id]}</span>
-                `;
-                slot.addEventListener("click", () => {
-                    selectedSlotIndex = idx;
-                    updateUI();
-                });
-                hotbarEl.appendChild(slot);
-
-                if (item.kind !== "bow" && item.kind !== "arrows") {
-                    const row = document.createElement("div");
-                    row.style.marginTop = "6px";
-                    const btn = document.createElement("button");
-                    btn.textContent = `Buy ${item.name} (${item.cost} Coins)`;
-                    btn.addEventListener("click", () => {
-                        if (coins >= item.cost) {
-                            coins -= item.cost;
-                            inventory[item.id]++;
-                            updateUI();
-                        }
-                    });
-                    row.appendChild(btn);
-                    blockShopListEl.appendChild(row);
-                }
-            });
-        }
-
-        function updateSoundUI() {
-            soundStatusText.textContent = `Sound & Calm Music: ${soundEnabled ? "ON" : "OFF"}`;
-            toggleSoundBtn.textContent = soundEnabled ? "🔊 Turn Sound OFF" : "🔇 Turn Sound ON";
-        }
-
-        toggleSoundBtn.addEventListener("click", () => {
-            soundEnabled = !soundEnabled;
-            if (soundEnabled) {
-                ensureAudioContext();
-                startCalmMusic();
-            } else {
-                stopCalmMusic();
-            }
-            updateSoundUI();
-        });
-
-        function getTntRadius() {
-            return 6.5 + (tntLevel - 1) * 2.5;
-        }
-
-        function syncSwordUI() {
-            const current = swords[swordLevel - 1];
-            currentSwordText.textContent = `Sword: ${current.name} (Dmg: ${current.dmg})`;
-            sword.material.color.setHex(current.color);
-            ownerSwordSelect.value = swordLevel;
-
-            if (swordLevel < swords.length) {
-                const nextSword = swords[swordLevel];
-                buySwordBtn.textContent = `Buy ${nextSword.name} (${nextSword.cost} Coins)`;
-                buySwordBtn.disabled = false;
-            } else {
-                buySwordBtn.textContent = "Max Swords Reached!";
-                buySwordBtn.disabled = true;
-            }
-        }
-
-        function updateUI() {
-            lifeNumEl.textContent = life;
-            modeNumEl.textContent = gamemode.charAt(0).toUpperCase() + gamemode.slice(1);
-            stageNumEl.textContent = stage;
-            zombieCountEl.textContent = zombies.length;
-            coinsEl.textContent = coins;
-            arrowCountEl.textContent = inventory.arrows || 0;
-            shieldStatusEl.textContent = hasShield ? (isShieldBlocking() ? "BLOCKING" : "Ready") : "No";
-            tabletCoins.textContent = coins;
-            tntText.textContent = `TNT Level ${tntLevel} (Radius: ${getTntRadius().toFixed(1)})`;
-            btnHide.textContent = `👻 Hide: ${isInvisible ? "ON" : "OFF"}`;
-            shieldMesh.visible = isShieldBlocking() && isThirdPerson;
-
-            if (hasShield) {
-                shieldShopText.textContent = "Shield Owned! Hold Shift to block & survive Creeper blasts";
-                buyShieldBtn.textContent = "Shield Owned (100 Coins)";
-                buyShieldBtn.disabled = true;
-            }
-
-            if (inventory.bow > 0) {
-                buyBowBtn.textContent = `Bow Owned (${inventory.bow} in slot)`;
-            }
-
-            const activeItem = blockCatalog[selectedSlotIndex] || blockCatalog[0];
-            heldBlockNameEl.textContent = activeItem.name;
-
-            const slots = hotbarEl.querySelectorAll(".hotbar-slot");
-            slots.forEach((slotEl, idx) => {
-                slotEl.classList.toggle("active", idx === selectedSlotIndex);
-                const item = blockCatalog[idx];
-                const cntEl = document.getElementById(`count_${item.id}`);
-                if (cntEl) cntEl.textContent = inventory[item.id];
-            });
-        }
-
-        function createMobMesh(type) {
-            const group = new THREE.Group();
-            if (type === "creeper") {
-                const cMat = new THREE.MeshStandardMaterial({ color: 0x2e8b37 });
-                const cHead = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.6), cMat);
-                cHead.position.y = 1.65;
-                const cBody = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.85, 0.35), cMat);
-                cBody.position.y = 0.95;
-                const legF1 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.5, 0.25), cMat);
-                legF1.position.set(-0.16, 0.25, 0.22);
-                const legF2 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.5, 0.25), cMat);
-                legF2.position.set(0.16, 0.25, 0.22);
-                const legB1 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.5, 0.25), cMat);
-                legB1.position.set(-0.16, 0.25, -0.22);
-                const legB2 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.5, 0.25), cMat);
-                legB2.position.set(0.16, 0.25, -0.22);
-                group.add(cHead, cBody, legF1, legF2, legB1, legB2);
-            } else if (type === "skeleton") {
-                const bMat = new THREE.MeshStandardMaterial({ color: 0xe5e7eb });
-                const sHead = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.58, 0.58), bMat);
-                sHead.position.y = 1.7;
-                const sBody = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.78, 0.28), bMat);
-                sBody.position.y = 1.1;
-                const sArm = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.65, 0.18), bMat);
-                sArm.position.set(0.36, 1.25, 0.25);
-                sArm.rotation.x = Math.PI / 2.2;
-                const sBow = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.08, 0.75, 0.25),
-                    new THREE.MeshStandardMaterial({ color: 0x8b5a2b })
-                );
-                sBow.position.set(0.36, 1.25, 0.52);
-                const sLegL = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.78, 0.22), bMat);
-                sLegL.position.set(-0.14, 0.4, 0);
-                const sLegR = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.78, 0.22), bMat);
-                sLegR.position.set(0.14, 0.4, 0);
-                group.add(sHead, sBody, sArm, sBow, sLegL, sLegR);
-            } else {
-                const zMat = new THREE.MeshStandardMaterial({ color: 0x4c9a2a });
-                const zShirtMat = new THREE.MeshStandardMaterial({ color: 0x2b6cb0 });
-                const zPantsMat = new THREE.MeshStandardMaterial({ color: 0x2d3748 });
-
-                const zHead = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.6), zMat);
-                zHead.position.y = 1.7;
-                const zBody = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.8, 0.3), zShirtMat);
-                zBody.position.y = 1.1;
-                const zArmL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.7, 0.22), zMat);
-                zArmL.position.set(-0.42, 1.25, 0.25);
-                zArmL.rotation.x = Math.PI / 2.2;
-                const zArmR = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.7, 0.22), zMat);
-                zArmR.position.set(0.42, 1.25, 0.25);
-                zArmR.rotation.x = Math.PI / 2.2;
-                const zLegL = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), zPantsMat);
-                zLegL.position.set(-0.15, 0.4, 0);
-                const zLegR = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), zPantsMat);
-                zLegR.position.set(0.15, 0.4, 0);
-                group.add(zHead, zBody, zArmL, zArmR, zLegL, zLegR);
-            }
-            return group;
-        }
-
-        function pickMobTypeForMode() {
-            if (gamemode === "creeper") return "creeper";
-            if (gamemode === "skeleton") return "skeleton";
-            if (gamemode === "all") {
-                const list = ["zombie", "creeper", "skeleton"];
-                return list[Math.floor(Math.random() * list.length)];
-            }
-            return "zombie";
-        }
-
-        function spawnZombie() {
-            const type = pickMobTypeForMode();
-            const zGroup = createMobMesh(type);
-
-            const angle = Math.random() * Math.PI * 2;
-            const dist = 16 + Math.random() * 18;
-            zGroup.position.set(Math.cos(angle) * dist, 0, Math.sin(angle) * dist);
-            scene.add(zGroup);
-
-            zombies.push({
-                type,
-                mesh: zGroup,
-                hp: (type === "creeper" ? 2 : 3) + (stage - 1) * 2,
-                shootCooldown: 80 + Math.floor(Math.random() * 70)
-            });
-        }
-
-        function spawnStage() {
-            zombies.forEach(z => scene.remove(z.mesh));
-            zombies = [];
-            const count = 4 + stage * 2;
-            for (let i = 0; i < count; i++) {
-                spawnZombie();
-            }
-            updateUI();
-        }
-
-        function resetToStageOne() {
-            life = 10;
-            hurtCooldown = 0;
-            stage = 1;
-            playerGroup.position.set(0, 0, 0);
-            verticalVelocity = 0;
-            isJumping = false;
-
-            placedItems.forEach(p => scene.remove(p.mesh));
-            placedItems = [];
-            tntBlocks.forEach(t => scene.remove(t));
-            tntBlocks = [];
-            projectiles.forEach(pr => scene.remove(pr.mesh));
-            projectiles = [];
-
-            updateUI();
-            spawnStage();
-        }
-
-        function getAimDirection() {
-            const forward = new THREE.Vector3(0, 0, -1);
-            if (!isThirdPerson) {
-                forward.applyEuler(new THREE.Euler(pitch, yaw, 0, "YXZ"));
-            } else {
-                forward.applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
-            }
-            return forward.normalize();
-        }
-
-        function getTargetBlockSpot() {
-            const forward = getAimDirection();
-            const origin = new THREE.Vector3(
-                playerGroup.position.x,
-                playerGroup.position.y + 1.4,
-                playerGroup.position.z
-            );
-
-            const spot = origin.clone().addScaledVector(forward, 2.5);
-            const gx = Math.round(spot.x);
-            const gy = Math.max(0.5, Math.round(spot.y - 0.5) + 0.5);
-            const gz = Math.round(spot.z);
-            return new THREE.Vector3(gx, gy, gz);
-        }
-
-        function createTransparentGlassMesh(hexColor) {
-            const geo = new THREE.BoxGeometry(1, 1, 1);
-            const mat = new THREE.MeshStandardMaterial({
-                color: hexColor,
-                transparent: true,
-                opacity: 0.35,
-                roughness: 0.1,
-                metalness: 0.1,
-                depthWrite: false
-            });
-            const mesh = new THREE.Mesh(geo, mat);
-            const edgesGeo = new THREE.EdgesGeometry(geo);
-            const edgesMat = new THREE.LineBasicMaterial({
-                color: 0xdff6ff,
-                transparent: true,
-                opacity: 0.85
-            });
-            mesh.add(new THREE.LineSegments(edgesGeo, edgesMat));
-            return mesh;
-        }
-
-        function createItemMesh(item) {
-            if (item.kind === "door") {
-                const doorGroup = new THREE.Group();
-                const panel = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.9, 1.9, 0.16),
-                    new THREE.MeshStandardMaterial({ color: item.hex })
-                );
-                panel.position.y = 0.45;
-                const knob = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.12, 0.12, 0.24),
-                    new THREE.MeshStandardMaterial({ color: 0xffd700 })
-                );
-                knob.position.set(0.32, 0.45, 0);
-                doorGroup.add(panel, knob);
-                return doorGroup;
-            }
-
-            if (item.kind === "glass") {
-                return createTransparentGlassMesh(item.hex);
-            }
-
-            const geo = new THREE.BoxGeometry(1, 1, 1);
-            const matParams = { color: item.hex };
-            if (item.kind === "ice") {
-                matParams.transparent = true;
-                matParams.opacity = 0.68;
-            }
-            if (item.kind === "glow") {
-                matParams.emissive = new THREE.Color(item.hex);
-                matParams.emissiveIntensity = 0.35;
-            }
-            return new THREE.Mesh(geo, new THREE.MeshStandardMaterial(matParams));
-        }
-
-        function placeSelectedItem() {
-            const item = blockCatalog[selectedSlotIndex] || blockCatalog[0];
-            if (item.kind === "bow" || item.kind === "arrows") return;
-            if ((inventory[item.id] || 0) <= 0 || isPaused || isShopOpen) return;
-
-            const pos = getTargetBlockSpot();
-            if (item.kind !== "door") {
-                const dx = Math.abs(pos.x - playerGroup.position.x);
-                const dz = Math.abs(pos.z - playerGroup.position.z);
-                const dy = pos.y - playerGroup.position.y;
-                if (dx < 0.7 && dz < 0.7 && dy > -0.5 && dy < 1.8) return;
-            }
-
-            const exists = placedItems.some(p =>
-                Math.abs(p.mesh.position.x - pos.x) < 0.1 &&
-                Math.abs(p.mesh.position.y - pos.y) < 0.1 &&
-                Math.abs(p.mesh.position.z - pos.z) < 0.1
-            );
-            if (exists) return;
-
-            const mesh = createItemMesh(item);
-            mesh.position.copy(pos);
-            if (item.kind === "door") {
-                const snappedYaw = Math.round(yaw / (Math.PI / 2)) * (Math.PI / 2);
-                mesh.rotation.y = snappedYaw;
-            }
-            scene.add(mesh);
-
-            placedItems.push({
-                mesh,
-                typeId: item.id,
-                kind: item.kind,
-                isOpen: false,
-                closedRotY: mesh.rotation.y
-            });
-
-            inventory[item.id]--;
-            updateUI();
-        }
-
-        function toggleNearestDoor() {
-            if (isPaused || isShopOpen || isGamemodeOpen) return;
-            const origin = new THREE.Vector3(
-                playerGroup.position.x,
-                playerGroup.position.y + 1.2,
-                playerGroup.position.z
-            );
-            let nearestDoor = null;
-            let bestDist = 4.0;
-
-            for (const p of placedItems) {
-                if (p.kind === "door") {
-                    const d = p.mesh.position.distanceTo(origin);
-                    if (d < bestDist) {
-                        bestDist = d;
-                        nearestDoor = p;
-                    }
-                }
-            }
-
-            if (nearestDoor) {
-                nearestDoor.isOpen = !nearestDoor.isOpen;
-                // Swing opposite direction so it opens outward cleanly without blocking doorway
-                nearestDoor.mesh.rotation.y = nearestDoor.closedRotY + (nearestDoor.isOpen ? -Math.PI / 2 : 0);
-                playDoorSound(nearestDoor.isOpen);
-            }
-        }
-
-        function shootArrowFromPlayer() {
-            if ((inventory.arrows || 0) <= 0) return;
-            inventory.arrows--;
-            playBowSound();
-
-            const dir = getAimDirection();
-            const arrowMesh = new THREE.Mesh(
-                new THREE.BoxGeometry(0.1, 0.1, 0.8),
-                new THREE.MeshStandardMaterial({ color: 0xfacc15 })
-            );
-            arrowMesh.position.set(
-                playerGroup.position.x + dir.x * 0.9,
-                playerGroup.position.y + 1.5 + dir.y * 0.9,
-                playerGroup.position.z + dir.z * 0.9
-            );
-            arrowMesh.lookAt(arrowMesh.position.clone().add(dir));
-            scene.add(arrowMesh);
-
-            projectiles.push({
-                fromPlayer: true,
-                mesh: arrowMesh,
-                vel: dir.clone().multiplyScalar(0.85),
-                dmg: 2 + Math.floor(swordLevel * 0.5),
-                life: 90
-            });
-            updateUI();
-        }
-
-        function tryBreakOrInteract() {
-            if (isPaused || isShopOpen || isGamemodeOpen) return;
-            const activeItem = blockCatalog[selectedSlotIndex] || blockCatalog[0];
-            if (activeItem.kind === "bow") {
-                shootArrowFromPlayer();
-                return;
-            }
-
-            const target = getTargetBlockSpot();
-            let bestIdx = -1;
-            let bestDist = 3.2;
-
-            placedItems.forEach((p, idx) => {
-                const d = p.mesh.position.distanceTo(target);
-                if (d < bestDist) {
-                    bestDist = d;
-                    bestIdx = idx;
-                }
-            });
-
-            if (bestIdx !== -1) {
-                const removed = placedItems[bestIdx];
-                scene.remove(removed.mesh);
-                placedItems.splice(bestIdx, 1);
-                inventory[removed.typeId] = (inventory[removed.typeId] || 0) + 1;
-                playBreakBlockSound();
-                updateUI();
-            } else {
-                attackZombies();
-            }
-        }
-
-        function triggerCreeperExplosion(mobIndex) {
-            const mob = zombies[mobIndex];
-            if (!mob) return;
-            const blastPos = mob.mesh.position.clone();
-            scene.remove(mob.mesh);
-            zombies.splice(mobIndex, 1);
-            playTntExplosionSound();
-
-            const distToPlayer = playerGroup.position.distanceTo(blastPos);
-            if (distToPlayer <= 4.5 && !isInvisible) {
-                // If player has a Shield and is holding Shift / blocking, they survive!
-                if (!isShieldBlocking()) {
-                    life -= 5;
-                    if (life <= 0) {
-                        resetToStageOne();
-                        return;
-                    }
-                }
-            }
-            updateUI();
-            checkStageClear();
-        }
-
-        function placeTnt() {
-            if (coins < 50 || isPaused || isShopOpen) return;
-            coins -= 50;
-            updateUI();
-            playTntFuseSound();
-
-            const pos = getTargetBlockSpot();
-            const tntGeo = new THREE.BoxGeometry(1, 1, 1);
-            const tntMat = new THREE.MeshStandardMaterial({ color: 0xd92626 });
-            const tntMesh = new THREE.Mesh(tntGeo, tntMat);
-            tntMesh.position.copy(pos);
-            scene.add(tntMesh);
-            tntBlocks.push(tntMesh);
-
-            setTimeout(() => {
-                scene.remove(tntMesh);
-                tntBlocks = tntBlocks.filter(t => t !== tntMesh);
-                playTntExplosionSound();
-                const radius = getTntRadius();
-                let killedAny = false;
-
-                for (let i = zombies.length - 1; i >= 0; i--) {
-                    if (zombies[i].mesh.position.distanceTo(pos) <= radius) {
-                        scene.remove(zombies[i].mesh);
-                        zombies.splice(i, 1);
-                        coins += 5;
-                        killedAny = true;
-                    }
-                }
-                if (killedAny) playZombieKillSound();
-                updateUI();
-                checkStageClear();
-            }, 900);
-        }
-
-        function attackZombies() {
-            if (isPaused || isShopOpen) return;
-            const dmg = swords[swordLevel - 1].dmg;
-            sword.rotation.x = 1.1;
-            setTimeout(() => { sword.rotation.x = 0.3; }, 140);
-
-            let killedAny = false;
-            for (let i = zombies.length - 1; i >= 0; i--) {
-                const dist = zombies[i].mesh.position.distanceTo(playerGroup.position);
-                if (dist <= 3.6) {
-                    zombies[i].hp -= dmg;
-                    const pushDir = zombies[i].mesh.position.clone().sub(playerGroup.position).setY(0).normalize();
-                    zombies[i].mesh.position.addScaledVector(pushDir, 0.8);
-
-                    if (zombies[i].hp <= 0) {
-                        scene.remove(zombies[i].mesh);
-                        zombies.splice(i, 1);
-                        coins += 5;
-                        killedAny = true;
-                    }
-                }
-            }
-            if (killedAny) playZombieKillSound();
-            updateUI();
-            checkStageClear();
-        }
-
-        function checkStageClear() {
-            if (zombies.length === 0) {
-                stage++;
-                life = Math.min(10, life + 2);
-                spawnStage();
-            }
-        }
-
-        function openGamemodeMenu() {
-            if (isGamemodeOpen) return;
-            closeTabletShop();
-            isGamemodeOpen = true;
-            gamemodeMenu.style.display = "block";
-            tabletControls.style.display = "none";
-            openShopPrompt.style.display = "none";
-            if (document.pointerLockElement) document.exitPointerLock();
-        }
-
-        function closeGamemodeMenu() {
-            isGamemodeOpen = false;
-            gamemodeMenu.style.display = "none";
-            if (isTabletMode) {
-                tabletControls.style.display = "block";
-            } else if (!isThirdPerson) {
-                renderer.domElement.requestPointerLock();
-            } else {
-                openShopPrompt.style.display = "block";
-            }
-        }
-
-        function selectGamemode(newMode) {
-            gamemode = newMode;
-            stage = 1;
-            life = 10;
-            projectiles.forEach(pr => scene.remove(pr.mesh));
-            projectiles = [];
-            closeGamemodeMenu();
-            spawnStage();
-        }
-
-        gamemodeToggleBtn.addEventListener("click", () => {
-            if (isGamemodeOpen) closeGamemodeMenu();
-            else openGamemodeMenu();
-        });
-        closeGamemodeBtn.addEventListener("click", closeGamemodeMenu);
-        document.getElementById("modeZombieBtn").addEventListener("click", () => selectGamemode("zombie"));
-        document.getElementById("modeCreeperBtn").addEventListener("click", () => selectGamemode("creeper"));
-        document.getElementById("modeSkeletonBtn").addEventListener("click", () => selectGamemode("skeleton"));
-        document.getElementById("modeAllBtn").addEventListener("click", () => selectGamemode("all"));
-
-        function openTabletShop() {
-            if (isShopOpen) return;
-            closeGamemodeMenu();
-            isShopOpen = true;
-            tabletShop.style.display = "block";
-            tabletControls.style.display = "none";
-            openShopPrompt.style.display = "none";
-            if (document.pointerLockElement) document.exitPointerLock();
-            updateUI();
-            updateSoundUI();
-        }
-
-        function closeTabletShop() {
-            isShopOpen = false;
-            isOwnerOpen = false;
-            ownerModal.style.display = "none";
-            tabletShop.style.display = "none";
-            if (isTabletMode) {
-                tabletControls.style.display = "block";
-            } else if (!isThirdPerson && !isGamemodeOpen) {
-                renderer.domElement.requestPointerLock();
-            } else if (!isGamemodeOpen) {
-                openShopPrompt.style.display = "block";
-            }
-        }
-
-        closeShopBtn.addEventListener("click", closeTabletShop);
-
-        buyShieldBtn.addEventListener("click", () => {
-            if (!hasShield && coins >= 100) {
-                coins -= 100;
-                hasShield = true;
-                updateUI();
-            }
-        });
-
-        buyBowBtn.addEventListener("click", () => {
-            if (coins >= 20) {
-                coins -= 20;
-                inventory.bow = (inventory.bow || 0) + 1;
-                updateUI();
-            }
-        });
-
-        buyArrowsBtn.addEventListener("click", () => {
-            if (coins >= 5) {
-                coins -= 5;
-                inventory.arrows = (inventory.arrows || 0) + 5;
-                updateUI();
-            }
-        });
-
-        buySwordBtn.addEventListener("click", () => {
-            if (swordLevel >= swords.length) return;
-            const nextSword = swords[swordLevel];
-            if (coins >= nextSword.cost) {
-                coins -= nextSword.cost;
-                swordLevel++;
-                syncSwordUI();
-                updateUI();
-            }
-        });
-
-        buyTntBtn.addEventListener("click", () => {
-            if (coins >= 50) {
-                closeTabletShop();
-                coins += 50;
-                placeTnt();
-            }
-        });
-
-        upgradeTntBtn.addEventListener("click", () => {
-            if (coins >= 40) {
-                coins -= 40;
-                tntLevel++;
-                updateUI();
-            }
-        });
-
-        buySuperJumpBtn.addEventListener("click", () => {
-            if (!hasSuperJump && coins >= 10) {
-                coins -= 10;
-                hasSuperJump = true;
-                superJumpLevel = 1;
-                buySuperJumpBtn.style.display = "none";
-                upgradeSuperJumpBtn.style.display = "block";
-                superJumpText.textContent = `Super Jump Lv.${superJumpLevel} (Press Q or Tap Jump)`;
-                updateUI();
-            }
-        });
-
-        upgradeSuperJumpBtn.addEventListener("click", () => {
-            if (hasSuperJump && coins >= 15) {
-                coins -= 15;
-                superJumpLevel++;
-                superJumpText.textContent = `Super Jump Lv.${superJumpLevel} (Press Q or Tap Jump)`;
-                updateUI();
-            }
-        });
-
-        buyInvisibilityBtn.addEventListener("click", () => {
-            if (!hasInvisibility && coins >= 20) {
-                coins -= 20;
-                hasInvisibility = true;
-                btnHide.style.display = "block";
-                buyInvisibilityBtn.textContent = "Invisibility Unlocked! (Press T)";
-                buyInvisibilityBtn.disabled = true;
-                updateUI();
-            }
-        });
-
-        viewToggleBtn.addEventListener("click", toggleCamera);
-
-        ownerOnlyBtn.addEventListener("click", () => {
-            isOwnerOpen = true;
-            ownerPinInput.value = "";
-            pinError.style.display = "none";
-            ownerLogsInput.value = inventory.wood || 0;
-            ownerCoinsInput.value = coins;
-            ownerSwordSelect.value = swordLevel;
-            ownerModal.style.display = "block";
-        });
-
-        submitPinBtn.addEventListener("click", () => {
-            if (ownerPinInput.value === "2018") {
-                pinError.style.display = "none";
-                ownerPinBox.style.display = "none";
-                ownerPanelBox.style.display = "block";
-            } else {
-                pinError.style.display = "block";
-            }
-        });
-
-        ownerPinInput.addEventListener("keydown", (e) => {
-            if (e.key === "Enter") submitPinBtn.click();
-        });
-
-        setOwnerLogsBtn.addEventListener("click", () => {
-            const val = parseInt(ownerLogsInput.value, 10);
-            if (!isNaN(val) && val >= 0) {
-                inventory.wood = val;
-                updateUI();
-            }
-        });
-
-        setOwnerSwordBtn.addEventListener("click", () => {
-            const chosenLevel = parseInt(ownerSwordSelect.value, 10);
-            if (!isNaN(chosenLevel) && chosenLevel >= 1 && chosenLevel <= swords.length) {
-                swordLevel = chosenLevel;
-                syncSwordUI();
-            }
-        });
-
-        setOwnerCoinsBtn.addEventListener("click", () => {
-            const val = parseInt(ownerCoinsInput.value, 10);
-            if (!isNaN(val) && val >= 0) {
-                coins = val;
-                updateUI();
-            }
-        });
-
-        closeOwnerBtn.addEventListener("click", () => {
-            isOwnerOpen = false;
-            ownerModal.style.display = "none";
-        });
-
-        function toggleInvisibility() {
-            if (!hasInvisibility || isPaused || isShopOpen) return;
-            isInvisible = !isInvisible;
-            playerGroup.visible = !isInvisible && isThirdPerson;
-            updateUI();
-        }
-
-        function setTabletMode(enabled) {
-            isTabletMode = enabled;
-            tabletModeText.textContent = `Tablet Touch Controls: ${isTabletMode ? "ON" : "OFF"}`;
-            toggleTabletModeBtn.textContent = isTabletMode ? "Turn Tablet Mode OFF" : "Turn Tablet Mode ON";
-
-            if (isTabletMode) {
-                if (document.pointerLockElement) document.exitPointerLock();
-                isPaused = false;
-                pauseScreen.style.display = "none";
-                openShopPrompt.style.display = "none";
-                if (!isShopOpen && !isGamemodeOpen) {
-                    tabletControls.style.display = "block";
-                }
-            } else {
-                tabletControls.style.display = "none";
-                if (!isShopOpen && !isGamemodeOpen && !isThirdPerson) {
-                    renderer.domElement.requestPointerLock();
-                } else if (!isShopOpen && !isGamemodeOpen) {
-                    openShopPrompt.style.display = "block";
-                }
-            }
-        }
-
-        toggleTabletModeBtn.addEventListener("click", () => {
-            setTabletMode(!isTabletMode);
-        });
-
-        shopToggleBtn.addEventListener("click", () => {
-            if (isShopOpen) closeTabletShop();
-            else openTabletShop();
-        });
-
-        const keys = { w: false, a: false, s: false, d: false };
-        const speed = 0.2;
-        let joyX = 0;
-        let joyY = 0;
-        let activeJoyTouchId = null;
-        let activeLookTouchId = null;
-        let lastLookX = null;
-        let lastLookY = null;
-
-        let yaw = 0;
-        let pitch = 0;
-        let isPointerLocked = false;
-
-        const joystickZone = document.getElementById("joystickZone");
-        const joystickKnob = document.getElementById("joystickKnob");
-        const maxJoyRadius = 36;
-
-        function updateJoystick(clientX, clientY) {
-            const rect = joystickZone.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            let dx = clientX - cx;
-            let dy = clientY - cy;
-            const dist = Math.hypot(dx, dy);
-            if (dist > maxJoyRadius) {
-                dx = (dx / dist) * maxJoyRadius;
-                dy = (dy / dist) * maxJoyRadius;
-            }
-            joystickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-            joyX = dx / maxJoyRadius;
-            joyY = dy / maxJoyRadius;
-        }
-
-        function resetJoystick() {
-            activeJoyTouchId = null;
-            joyX = 0;
-            joyY = 0;
-            joystickKnob.style.transform = "translate(0px, 0px)";
-        }
-
-        joystickZone.addEventListener("touchstart", (e) => {
-            e.preventDefault();
-            const t = e.changedTouches[0];
-            activeJoyTouchId = t.identifier;
-            updateJoystick(t.clientX, t.clientY);
-        }, { passive: false });
-
-        window.addEventListener("touchstart", (e) => {
-            if (!isTabletMode || isShopOpen || isOwnerOpen || isGamemodeOpen) return;
-            for (const t of e.changedTouches) {
-                if (t.identifier === activeJoyTouchId) continue;
-                const target = t.target;
-                if (target.closest("#tabletControls") || target.closest("#topRightBtns") || target.closest("#hotbar") || target.closest("#tabletShop") || target.closest("#ownerModal") || target.closest("#gamemodeMenu")) {
-                    continue;
-                }
-                if (activeLookTouchId === null) {
-                    activeLookTouchId = t.identifier;
-                    lastLookX = t.clientX;
-                    lastLookY = t.clientY;
-                }
-            }
-        }, { passive: true });
-
-        window.addEventListener("touchmove", (e) => {
-            if (!isTabletMode || isShopOpen || isOwnerOpen || isGamemodeOpen) return;
-            for (const t of e.changedTouches) {
-                if (t.identifier === activeJoyTouchId) {
-                    e.preventDefault();
-                    updateJoystick(t.clientX, t.clientY);
-                } else if (t.identifier === activeLookTouchId && lastLookX !== null) {
-                    const dx = t.clientX - lastLookX;
-                    const dy = t.clientY - lastLookY;
-                    lastLookX = t.clientX;
-                    lastLookY = t.clientY;
-                    yaw -= dx * 0.0055;
-                    if (!isThirdPerson) {
-                        pitch -= dy * 0.0045;
-                        pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, pitch));
-                    }
-                }
-            }
-        }, { passive: false });
-
-        function handleTouchEnd(e) {
-            for (const t of e.changedTouches) {
-                if (t.identifier === activeJoyTouchId) {
-                    resetJoystick();
-                }
-                if (t.identifier === activeLookTouchId) {
-                    activeLookTouchId = null;
-                    lastLookX = null;
-                    lastLookY = null;
-                }
-            }
-        }
-        window.addEventListener("touchend", handleTouchEnd);
-        window.addEventListener("touchcancel", handleTouchEnd);
-
-        document.getElementById("btnAttack").addEventListener("touchstart", (e) => {
-            e.preventDefault();
-            tryBreakOrInteract();
-        }, { passive: false });
-
-        document.getElementById("btnJump").addEventListener("touchstart", (e) => {
-            e.preventDefault();
-            triggerJump();
-        }, { passive: false });
-
-        document.getElementById("btnPlaceWood").addEventListener("touchstart", (e) => {
-            e.preventDefault();
-            placeSelectedItem();
-        }, { passive: false });
-
-        document.getElementById("btnBreakWood").addEventListener("touchstart", (e) => {
-            e.preventDefault();
-            tryBreakOrInteract();
-        }, { passive: false });
-
-        document.getElementById("btnDoor").addEventListener("touchstart", (e) => {
-            e.preventDefault();
-            toggleNearestDoor();
-        }, { passive: false });
-
-        document.getElementById("btnTnt").addEventListener("touchstart", (e) => {
-            e.preventDefault();
-            placeTnt();
-        }, { passive: false });
-
-        btnShield.addEventListener("touchstart", (e) => {
-            e.preventDefault();
-            touchShieldActive = !touchShieldActive;
-            updateUI();
-        }, { passive: false });
-
-        btnHide.addEventListener("touchstart", (e) => {
-            e.preventDefault();
-            toggleInvisibility();
-        }, { passive: false });
-
-        function triggerJump() {
-            if (isPaused || isShopOpen || isJumping) return;
-            if (hasSuperJump) {
-                verticalVelocity = 0.38 + superJumpLevel * 0.10;
-            } else {
-                verticalVelocity = 0.26;
-            }
-            isJumping = true;
-        }
-
-        renderer.domElement.addEventListener("mousedown", (e) => {
-            if (isShopOpen || isOwnerOpen || isGamemodeOpen || isTabletMode) return;
-            if (e.button === 0) {
-                if (!isThirdPerson && !isPointerLocked) {
-                    renderer.domElement.requestPointerLock();
-                    return;
-                }
-                if (!isPaused) {
-                    tryBreakOrInteract();
-                }
-            } else if (e.button === 2 && !isPaused) {
-                placeSelectedItem();
-            }
-        });
-
-        window.addEventListener("contextmenu", (e) => {
-            e.preventDefault();
-        });
-
-        document.addEventListener("pointerlockchange", () => {
-            isPointerLocked = (document.pointerLockElement === renderer.domElement);
-            if (isTabletMode || isShopOpen || isOwnerOpen || isGamemodeOpen) return;
-            if (!isPointerLocked && !isThirdPerson) {
-                isPaused = true;
-                pauseScreen.style.display = "flex";
-                openShopPrompt.style.display = "none";
-            } else {
-                isPaused = false;
-                pauseScreen.style.display = "none";
-                openShopPrompt.style.display = "block";
-            }
-        });
-
-        document.addEventListener("mousemove", (e) => {
-            if (isPointerLocked && !isThirdPerson && !isPaused && !isShopOpen && !isOwnerOpen && !isGamemodeOpen && !isTabletMode) {
-                yaw -= e.movementX * 0.003;
-                pitch -= e.movementY * 0.003;
-                pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, pitch));
-            }
-        });
-
-        function toggleCamera() {
-            isThirdPerson = !isThirdPerson;
-            if (isThirdPerson) {
-                if (document.pointerLockElement) document.exitPointerLock();
-                viewToggleBtn.textContent = "Switch to 1st Person";
-                playerGroup.visible = !isInvisible;
-                crosshair.style.display = "none";
-                if (!isTabletMode) openShopPrompt.style.display = "block";
-            } else {
-                viewToggleBtn.textContent = "Switch to 3rd Person";
-                playerGroup.visible = false;
-                crosshair.style.display = "block";
-                openShopPrompt.style.display = "none";
-                if (!isTabletMode) renderer.domElement.requestPointerLock();
-            }
-        }
-
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Shift") {
-                holdingShift = true;
-                updateUI();
-            }
-            if (isOwnerOpen) {
-                if (e.code === "Escape") closeOwnerBtn.click();
-                return;
-            }
-            if (e.code === "KeyM") {
-                if (isGamemodeOpen) closeGamemodeMenu();
-                else openGamemodeMenu();
-                return;
-            }
-            if (e.code === "F5") {
-                e.preventDefault();
-                toggleCamera();
-                return;
-            }
-            if (e.code === "KeyB") {
-                if (isShopOpen) closeTabletShop();
-                else openTabletShop();
-                return;
-            }
-            if (e.code === "KeyE") {
-                toggleNearestDoor();
-                return;
-            }
-            if (e.code.startsWith("Digit")) {
-                const digit = parseInt(e.code.replace("Digit", ""), 10);
-                const idx = digit === 0 ? 9 : digit - 1;
-                if (idx >= 0 && idx < blockCatalog.length) {
-                    selectedSlotIndex = idx;
-                    updateUI();
-                }
-                return;
-            }
-            if (e.code === "Space") {
-                e.preventDefault();
-                triggerJump();
-                return;
-            }
-            if (e.code === "KeyQ") {
-                if (hasSuperJump && !isJumping && !isPaused && !isShopOpen) {
-                    verticalVelocity = 0.42 + superJumpLevel * 0.12;
-                    isJumping = true;
-                }
-                return;
-            }
-            if (e.code === "KeyT") {
-                toggleInvisibility();
-                return;
-            }
-            if (e.code === "KeyF") {
-                tryBreakOrInteract();
-                return;
-            }
-            if (e.code === "KeyW") keys.w = true;
-            if (e.code === "KeyA") keys.a = true;
-            if (e.code === "KeyS") keys.s = true;
-            if (e.code === "KeyD") keys.d = true;
-        });
-
-        document.addEventListener("keyup", (e) => {
-            if (e.key === "Shift") {
-                holdingShift = false;
-                updateUI();
-            }
-            if (e.code === "KeyW") keys.w = false;
-            if (e.code === "KeyA") keys.a = false;
-            if (e.code === "KeyS") keys.s = false;
-            if (e.code === "KeyD") keys.d = false;
-        });
-
-        function isSolidAtXZ(x, z, footY) {
-            const radius = 0.42;
-            for (const p of placedItems) {
-                const bx = p.mesh.position.x;
-                const by = p.mesh.position.y;
-                const bz = p.mesh.position.z;
-
-                if (p.kind === "door") {
-                    if (p.isOpen) continue; // Open doors can be walked through!
-                    const blockBottom = by - 0.5;
-                    const blockTop = by + 1.4;
-                    if (footY < blockTop - 0.15 && footY + 1.6 > blockBottom + 0.1) {
-                        if (Math.abs(x - bx) < radius + 0.25 && Math.abs(z - bz) < radius + 0.25) {
-                            return true;
-                        }
-                    }
-                } else {
-                    const blockBottom = by - 0.5;
-                    const blockTop = by + 0.5;
-                    if (footY < blockTop - 0.15 && footY + 1.6 > blockBottom + 0.1) {
-                        if (Math.abs(x - bx) < radius + 0.5 && Math.abs(z - bz) < radius + 0.5) {
-                            return true;
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-
-        function getSupportHeightAt(x, z, currentY) {
-            let supportY = 0;
-            for (const p of placedItems) {
-                if (p.kind === "door") continue;
-                const topY = p.mesh.position.y + 0.5;
-                if (
-                    Math.abs(x - p.mesh.position.x) < 0.65 &&
-                    Math.abs(z - p.mesh.position.z) < 0.65 &&
-                    currentY >= topY - 0.35 &&
-                    topY > supportY
-                ) {
-                    supportY = topY;
-                }
-            }
-            return supportY;
-        }
-
-        function animate() {
-            requestAnimationFrame(animate);
-
-            if (!isPaused && !isShopOpen && !isOwnerOpen && !isGamemodeOpen) {
-                let moveForward = (keys.w ? 1 : 0) - (keys.s ? 1 : 0);
-                let moveRight = (keys.d ? 1 : 0) - (keys.a ? 1 : 0);
-
-                if (isTabletMode && (Math.abs(joyX) > 0.08 || Math.abs(joyY) > 0.08)) {
-                    moveForward = -joyY;
-                    moveRight = joyX;
-                }
-
-                const forwardVec = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
-                const rightVec = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
-
-                const dxMove = (forwardVec.x * moveForward + rightVec.x * moveRight) * speed;
-                const dzMove = (forwardVec.z * moveForward + rightVec.z * moveRight) * speed;
-
-                const nextX = Math.max(-39, Math.min(39, playerGroup.position.x + dxMove));
-                if (!isSolidAtXZ(nextX, playerGroup.position.z, playerGroup.position.y)) {
-                    playerGroup.position.x = nextX;
-                }
-
-                const nextZ = Math.max(-39, Math.min(39, playerGroup.position.z + dzMove));
-                if (!isSolidAtXZ(playerGroup.position.x, nextZ, playerGroup.position.y)) {
-                    playerGroup.position.z = nextZ;
-                }
-
-                playerGroup.rotation.y = yaw;
-
-                if (stepSoundCooldown > 0) stepSoundCooldown--;
-                if (!isJumping && Math.hypot(dxMove, dzMove) > 0.02 && stepSoundCooldown === 0) {
-                    playMoveSound();
-                    stepSoundCooldown = 18;
-                }
-
-                const supportY = getSupportHeightAt(playerGroup.position.x, playerGroup.position.z, playerGroup.position.y);
-                verticalVelocity -= 0.015;
-              <!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Blocky Zombie Survival — 100 Swords & 50 Modes</title>
-    <style>
-        body {
-            background-color: #111;
-            color: white;
-            text-align: center;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            overflow: hidden;
-            user-select: none;
-            touch-action: none;
-        }
-        #hud {
-            position: absolute;
             top: 8px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(15, 20, 28, 0.78);
-            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(15, 20, 28, 0.85);
+            border: 1px solid rgba(255,255,255,0.22);
             border-radius: 8px;
             padding: 6px 12px;
             font-size: 12px;
@@ -2040,13 +40,13 @@
             right: 12px;
             display: flex;
             gap: 8px;
-            z-index: 22;
+            z-index: 25;
         }
         #shopToggleBtn, #gamemodeToggleBtn {
             width: auto;
             margin-top: 0;
             padding: 7px 12px;
-            background: rgba(25, 32, 42, 0.92);
+            background: rgba(25, 32, 42, 0.95);
             border: 2px solid #ffd700;
             color: #ffd700;
             font-weight: bold;
@@ -2068,7 +68,7 @@
             max-width: 96vw;
             overflow-x: auto;
             padding: 4px;
-            background: rgba(15, 20, 28, 0.65);
+            background: rgba(15, 20, 28, 0.72);
             border-radius: 8px;
             z-index: 16;
         }
@@ -2076,7 +76,7 @@
             position: relative;
             min-width: 48px;
             height: 50px;
-            background: rgba(30, 36, 46, 0.9);
+            background: rgba(30, 36, 46, 0.92);
             border: 2px solid #666;
             border-radius: 6px;
             display: flex;
@@ -2119,12 +119,12 @@
             left: 50%;
             transform: translateX(-50%);
             background: rgba(0, 0, 0, 0.72);
-            border: 1px solid rgba(255,255,255,0.5);
+            border: 1px solid rgba(255,255,255,0.45);
             padding: 4px 10px;
             border-radius: 6px;
             font-size: 11px;
             pointer-events: none;
-            display: none;
+            display: block;
             z-index: 12;
             white-space: nowrap;
         }
@@ -2206,18 +206,6 @@
             pointer-events: none;
             z-index: 10;
         }
-        #pauseScreen {
-            position: absolute;
-            inset: 0;
-            font-size: 28px;
-            font-weight: bold;
-            z-index: 20;
-            pointer-events: none;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            background: rgba(0,0,0,0.6);
-        }
         #tabletControls {
             display: none;
             position: absolute;
@@ -2276,8 +264,7 @@
         <button id="gamemodeToggleBtn">🎮 50 Modes</button>
         <button id="shopToggleBtn">🛒 Shop</button>
     </div>
-    <div id="openShopPrompt">Shop: <b>B</b> | Modes: <b>M</b> | Place: <b>Right-Click</b> | Hit/Break: <b>Left-Click</b> | Door: <b>E</b> | Shield: <b>Shift</b></div>
-    <div id="pauseScreen">PAUSED - Click screen to resume</div>
+    <div id="openShopPrompt">Move: <b>WASD</b> | Jump: <b>Space</b> | Place: <b>Right-Click</b> | Hit/Break: <b>Left-Click</b> | Door: <b>E</b> | Shield: <b>Shift</b></div>
 
     <div id="hud">
         Life: <span id="lifeNum">10</span> |
@@ -2286,7 +273,7 @@
         Mobs: <span id="zombieCount">0</span> |
         Coins: <span id="coins">0</span> |
         Arrows: <span id="arrowCount">0</span> |
-        Sword: <span id="hudSwordName">Tier 1 Wood</span> |
+        Sword: <span id="hudSwordName">Lv.1 (1 Dmg)</span> |
         Held: <span id="heldBlockName">Wood</span>
     </div>
 
@@ -2366,7 +353,7 @@
         </div>
 
         <div class="shop-item">
-            <span id="superJumpText">Super Jump (Press Q or Tap Jump)</span>
+            <span id="superJumpText">Super Jump (Press Q or Jump)</span>
             <button id="buySuperJumpBtn">Buy Super Jump (10 Coins)</button>
             <button id="upgradeSuperJumpBtn" style="display: none;">Upgrade Super Jump (15 Coins)</button>
         </div>
@@ -2427,7 +414,7 @@
             if (soundEnabled && !musicInterval) startCalmMusic();
         }
         function playTone(freq, endFreq, type, duration, vol) {
-            if (!soundEnabled || isPaused) return;
+            if (!soundEnabled) return;
             ensureAudioContext();
             if (!audioCtx) return;
             const now = audioCtx.currentTime;
@@ -2442,12 +429,18 @@
             osc.start(now); osc.stop(now + duration + 0.02);
         }
         function playCalmNote() {
-            if (!soundEnabled || !audioCtx || isPaused) return;
+            if (!soundEnabled || !audioCtx) return;
             playTone(calmNotes[musicNoteIndex % calmNotes.length], null, "sine", 2.0, 0.03);
             musicNoteIndex++;
         }
-        function startCalmMusic() { playCalmNote(); musicInterval = setInterval(playCalmNote, 1800); }
-        function stopCalmMusic() { if (musicInterval) { clearInterval(musicInterval); musicInterval = null; } }
+        function startCalmMusic() {
+            if (musicInterval) return;
+            playCalmNote();
+            musicInterval = setInterval(playCalmNote, 1800);
+        }
+        function stopCalmMusic() {
+            if (musicInterval) { clearInterval(musicInterval); musicInterval = null; }
+        }
         const playMoveSound = () => playTone(120 + Math.random() * 20, 55, "triangle", 0.08, 0.06);
         const playBreakBlockSound = () => playTone(170, 65, "square", 0.14, 0.1);
         const playZombieKillSound = () => playTone(240, 75, "sawtooth", 0.22, 0.11);
@@ -2484,7 +477,6 @@
         arena.position.set(0, -0.5, 0);
         scene.add(arena);
 
-        // Decorative pillars & ruined walls around the map
         const decorGroup = new THREE.Group();
         const pillarMat = new THREE.MeshStandardMaterial({ color: 0x7a7f87 });
         const pillarSpots = [
@@ -2500,7 +492,7 @@
         });
         scene.add(decorGroup);
 
-        // --- Better Blocky Player Mesh ---
+        // --- Player Mesh ---
         const playerGroup = new THREE.Group();
         const head = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.62, 0.62), new THREE.MeshStandardMaterial({ color: 0xd8a078 }));
         head.position.y = 1.72;
@@ -2532,9 +524,10 @@
         shieldMesh.position.set(-0.4, 1.12, 0.36);
         shieldMesh.visible = false;
         playerGroup.add(shieldMesh);
+        playerGroup.visible = false;
         scene.add(playerGroup);
 
-        // --- 100 Swords Generator ---
+        // --- 100 Swords ---
         const swordMaterials = [
             { name: "Wood", color: 0x8b5a2b },
             { name: "Stone", color: 0x808080 },
@@ -2564,15 +557,14 @@
             });
         }
 
-        // --- 50 Gamemodes (Every Mob Has an Ability) ---
+        // --- 50 Gamemodes ---
         const mobArchetypes = [
-            { type: "zombie", ability: "Leap Rush", abilityCooldown: 140 },
-            { type: "creeper", ability: "Shockwave Blast", abilityCooldown: 120 },
-            { type: "skeleton", ability: "Triple Arrow Volley", abilityCooldown: 130 },
-            { type: "phantom", ability: "Blink Dash", abilityCooldown: 125 },
-            { type: "brute", ability: "Ground Slam", abilityCooldown: 150 }
+            { type: "zombie", ability: "Leap Rush" },
+            { type: "creeper", ability: "Shockwave Blast" },
+            { type: "skeleton", ability: "Triple Arrow Volley" },
+            { type: "phantom", ability: "Blink Dash" },
+            { type: "brute", ability: "Ground Slam" }
         ];
-        const gamemodes = [];
         const modeThemes = [
             "Classic Zombie", "Creeper Blitz", "Skeleton Archer", "Phantom Dash", "Brute Smash",
             "Night Horde", "Rapid Swarm", "Glass Cannon", "Armored Legion", "Twin Spawns",
@@ -2585,6 +577,7 @@
             "Overdrive", "Double Trouble", "Boss Vanguard", "Stealth Ambush", "Turbo Mobs",
             "Heavy Artillery", "Blitzkrieg", "Ultra Swarm", "Nightmare Fuel", "Final Gauntlet"
         ];
+        const gamemodes = [];
         for (let m = 0; m < 50; m++) {
             const primary = mobArchetypes[m % mobArchetypes.length];
             const secondary = mobArchetypes[(m + 2) % mobArchetypes.length];
@@ -2593,9 +586,9 @@
                 name: `${m + 1}. ${modeThemes[m]}`,
                 primaryMob: primary.type,
                 secondaryMob: m % 3 === 0 ? secondary.type : primary.type,
-                speedMult: 0.85 + (m % 10) * 0.06 + m * 0.01,
-                hpMult: 1 + Math.floor(m / 5) * 0.45,
-                abilityLabel: `${primary.ability}`
+                speedMult: 0.85 + (m % 10) * 0.05 + m * 0.008,
+                hpMult: 1 + Math.floor(m / 5) * 0.4,
+                abilityLabel: primary.ability
             });
         }
 
@@ -2619,7 +612,7 @@
 
         const inventory = {};
         blockCatalog.forEach(b => { inventory[b.id] = 0; });
-        inventory.wood = 6;
+        inventory.wood = 8;
         inventory.glass = 4;
         inventory.door = 2;
 
@@ -2629,7 +622,7 @@
         let hasShield = false, holdingShift = false, touchShieldActive = false;
         let swordLevel = 1, tntLevel = 1;
         let placedItems = [], tntBlocks = [], zombies = [], projectiles = [];
-        let isThirdPerson = false, isPaused = false, isShopOpen = false, isOwnerOpen = false, isGamemodeOpen = false, isTabletMode = false;
+        let isThirdPerson = false, isShopOpen = false, isOwnerOpen = false, isGamemodeOpen = false, isTabletMode = false;
         let hasSuperJump = false, superJumpLevel = 0, verticalVelocity = 0, isJumping = false;
         let hasInvisibility = false, isInvisible = false;
 
@@ -2656,9 +649,7 @@
         const tabletControls = document.getElementById("tabletControls");
         const gamemodeMenu = document.getElementById("gamemodeMenu");
         const tabletShop = document.getElementById("tabletShop");
-        const openShopPrompt = document.getElementById("openShopPrompt");
         const crosshair = document.getElementById("crosshair");
-        const pauseScreen = document.getElementById("pauseScreen");
         const ownerModal = document.getElementById("ownerModal");
         const ownerPinBox = document.getElementById("ownerPinBox");
         const ownerPinInput = document.getElementById("ownerPinInput");
@@ -2679,7 +670,7 @@
         blockCatalog.filter(b => b.kind !== "bow" && b.kind !== "arrows").forEach(b => {
             const opt = document.createElement("option");
             opt.value = b.id;
-            opt.textContent = `${b.name} (Currently: ${inventory[b.id] || 0})`;
+            opt.textContent = `${b.name} (Count: ${inventory[b.id] || 0})`;
             ownerBlockSelect.appendChild(opt);
         });
 
@@ -2690,9 +681,8 @@
             });
         }
 
-        function isShieldBlocking() {
-            return hasShield && (holdingShift || touchShieldActive);
-        }
+        const isShieldBlocking = () => hasShield && (holdingShift || touchShieldActive);
+        const isMenuOpen = () => isShopOpen || isOwnerOpen || isGamemodeOpen;
 
         function buildHotbarAndShop() {
             hotbarEl.innerHTML = "";
@@ -2774,7 +764,6 @@
             refreshOwnerBlockDropdown();
         }
 
-        // --- Detailed Mob Meshes (5 Distinct Archetypes with Abilities) ---
         function createMobMesh(type) {
             const g = new THREE.Group();
             if (type === "creeper") {
@@ -2840,7 +829,6 @@
                 type,
                 mesh,
                 hp: Math.round((baseHp + (stage - 1) * 2) * gm.hpMult),
-                shootCooldown: 70 + Math.floor(Math.random() * 60),
                 abilityCooldown: 110 + Math.floor(Math.random() * 70)
             });
         }
@@ -2907,7 +895,7 @@
 
         function placeSelectedItem() {
             const item = blockCatalog[selectedSlotIndex] || blockCatalog[0];
-            if (item.kind === "bow" || item.kind === "arrows" || (inventory[item.id] || 0) <= 0 || isPaused || isShopOpen) return;
+            if (item.kind === "bow" || item.kind === "arrows" || (inventory[item.id] || 0) <= 0 || isMenuOpen()) return;
             const pos = getTargetBlockSpot();
             if (item.kind !== "door") {
                 if (Math.abs(pos.x - playerGroup.position.x) < 0.7 && Math.abs(pos.z - playerGroup.position.z) < 0.7 && pos.y - playerGroup.position.y > -0.5 && pos.y - playerGroup.position.y < 1.8) return;
@@ -2924,7 +912,7 @@
         }
 
         function toggleNearestDoor() {
-            if (isPaused || isShopOpen || isGamemodeOpen) return;
+            if (isMenuOpen()) return;
             const origin = new THREE.Vector3(playerGroup.position.x, playerGroup.position.y + 1.2, playerGroup.position.z);
             let nearest = null, best = 4.2;
             for (const p of placedItems) {
@@ -2954,7 +942,7 @@
         }
 
         function tryBreakOrInteract() {
-            if (isPaused || isShopOpen || isGamemodeOpen) return;
+            if (isMenuOpen()) return;
             const activeItem = blockCatalog[selectedSlotIndex] || blockCatalog[0];
             if (activeItem.kind === "bow") { shootArrowFromPlayer(); return; }
             const target = getTargetBlockSpot();
@@ -2991,7 +979,7 @@
         }
 
         function placeTnt() {
-            if (coins < 50 || isPaused || isShopOpen) return;
+            if (coins < 50 || isMenuOpen()) return;
             coins -= 50; updateUI(); playTntFuseSound();
             const pos = getTargetBlockSpot();
             const tntMesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0xd92626 }));
@@ -3015,7 +1003,7 @@
         }
 
         function attackZombies() {
-            if (isPaused || isShopOpen) return;
+            if (isMenuOpen()) return;
             const dmg = swords[swordLevel - 1].dmg;
             swordPivot.rotation.x = 1.25;
             setTimeout(() => { swordPivot.rotation.x = 0.45; }, 140);
@@ -3043,12 +1031,10 @@
             isShopOpen = false; isOwnerOpen = false; isGamemodeOpen = false;
             tabletShop.style.display = "none"; ownerModal.style.display = "none"; gamemodeMenu.style.display = "none";
             if (isTabletMode) tabletControls.style.display = "block";
-            else if (!isThirdPerson) renderer.domElement.requestPointerLock();
-            else openShopPrompt.style.display = "block";
         }
         function openGamemodeMenu() {
             closeAllMenus(); isGamemodeOpen = true; gamemodeMenu.style.display = "block";
-            tabletControls.style.display = "none"; openShopPrompt.style.display = "none";
+            tabletControls.style.display = "none";
             if (document.pointerLockElement) document.exitPointerLock();
         }
         function selectGamemode(id) {
@@ -3058,7 +1044,7 @@
         }
         function openTabletShop() {
             closeAllMenus(); isShopOpen = true; tabletShop.style.display = "block";
-            tabletControls.style.display = "none"; openShopPrompt.style.display = "none";
+            tabletControls.style.display = "none";
             if (document.pointerLockElement) document.exitPointerLock();
             updateUI();
         }
@@ -3116,9 +1102,10 @@
             tabletModeText.textContent = `Tablet Touch Controls: ${isTabletMode ? "ON" : "OFF"}`;
             document.getElementById("toggleTabletModeBtn").textContent = isTabletMode ? "Turn Tablet Mode OFF" : "Turn Tablet Mode ON";
             if (isTabletMode && document.pointerLockElement) document.exitPointerLock();
+            if (isTabletMode && !isMenuOpen()) tabletControls.style.display = "block";
+            else tabletControls.style.display = "none";
         });
 
-        // Owner PIN controls
         document.getElementById("ownerOnlyBtn").addEventListener("click", () => {
             isOwnerOpen = true; ownerPinInput.value = ""; pinError.style.display = "none";
             ownerCoinsInput.value = coins; ownerSwordSelect.value = swordLevel;
@@ -3147,7 +1134,7 @@
         document.getElementById("closeOwnerBtn").addEventListener("click", () => { isOwnerOpen = false; ownerModal.style.display = "none"; });
 
         function toggleInvisibility() {
-            if (!hasInvisibility || isPaused || isShopOpen) return;
+            if (!hasInvisibility || isShopOpen) return;
             isInvisible = !isInvisible;
             playerGroup.visible = !isInvisible && isThirdPerson;
             updateUI();
@@ -3155,7 +1142,7 @@
 
         // Controls
         const keys = { w: false, a: false, s: false, d: false };
-        let joyX = 0, joyY = 0, activeJoyId = null, activeLookId = null, lastLookX = null, lastLookY = null;
+        let joyX = 0, joyY = 0, activeJoyId = null, activeLookId = null, lastLookX = null, lastLookY = null, isMouseDragging = false, lastMouseX = null, lastMouseY = null;
         let yaw = 0, pitch = 0, isPointerLocked = false;
         const joystickZone = document.getElementById("joystickZone");
         const joystickKnob = document.getElementById("joystickKnob");
@@ -3170,7 +1157,7 @@
         }
         joystickZone.addEventListener("touchstart", e => { e.preventDefault(); const t = e.changedTouches[0]; activeJoyId = t.identifier; updateJoystick(t.clientX, t.clientY); }, { passive: false });
         window.addEventListener("touchstart", e => {
-            if (!isTabletMode || isShopOpen || isOwnerOpen || isGamemodeOpen) return;
+            if (!isTabletMode || isMenuOpen()) return;
             for (const t of e.changedTouches) {
                 if (t.identifier !== activeJoyId && !t.target.closest("button,#joystickZone,#hotbar,#tabletShop,#ownerModal,#gamemodeMenu") && activeLookId === null) {
                     activeLookId = t.identifier; lastLookX = t.clientX; lastLookY = t.clientY;
@@ -3205,31 +1192,39 @@
         btnHide.addEventListener("touchstart", e => { e.preventDefault(); toggleInvisibility(); }, { passive: false });
 
         function triggerJump() {
-            if (isPaused || isShopOpen || isJumping) return;
+            if (isMenuOpen() || isJumping) return;
             verticalVelocity = hasSuperJump ? 0.38 + superJumpLevel * 0.1 : 0.26;
             isJumping = true;
         }
 
         renderer.domElement.addEventListener("mousedown", e => {
-            if (isShopOpen || isOwnerOpen || isGamemodeOpen || isTabletMode) return;
+            if (isMenuOpen() || isTabletMode) return;
             if (e.button === 0) {
-                if (!isThirdPerson && !isPointerLocked) { renderer.domElement.requestPointerLock(); return; }
-                if (!isPaused) tryBreakOrInteract();
-            } else if (e.button === 2 && !isPaused) placeSelectedItem();
+                isMouseDragging = true;
+                lastMouseX = e.clientX;
+                lastMouseY = e.clientY;
+                tryBreakOrInteract();
+            } else if (e.button === 2) {
+                placeSelectedItem();
+            }
         });
+        window.addEventListener("mouseup", () => { isMouseDragging = false; lastMouseX = null; lastMouseY = null; });
         window.addEventListener("contextmenu", e => e.preventDefault());
 
         document.addEventListener("pointerlockchange", () => {
             isPointerLocked = document.pointerLockElement === renderer.domElement;
-            if (isTabletMode || isShopOpen || isOwnerOpen || isGamemodeOpen) return;
-            if (!isPointerLocked && !isThirdPerson) { isPaused = true; pauseScreen.style.display = "flex"; openShopPrompt.style.display = "none"; }
-            else { isPaused = false; pauseScreen.style.display = "none"; openShopPrompt.style.display = "block"; }
         });
 
         document.addEventListener("mousemove", e => {
-            if (isPointerLocked && !isThirdPerson && !isPaused && !isShopOpen && !isOwnerOpen && !isGamemodeOpen && !isTabletMode) {
+            if (isMenuOpen() || isTabletMode) return;
+            if (isPointerLocked && !isThirdPerson) {
                 yaw -= e.movementX * 0.003;
                 pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, pitch - e.movementY * 0.003));
+            } else if (isMouseDragging && lastMouseX !== null) {
+                yaw -= (e.clientX - lastMouseX) * 0.005;
+                if (!isThirdPerson) pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, pitch - (e.clientY - lastMouseY) * 0.004));
+                lastMouseX = e.clientX;
+                lastMouseY = e.clientY;
             }
         });
 
@@ -3238,12 +1233,12 @@
             if (isThirdPerson) {
                 if (document.pointerLockElement) document.exitPointerLock();
                 viewToggleBtn.textContent = "Switch to 1st Person";
-                playerGroup.visible = !isInvisible; crosshair.style.display = "none";
-                if (!isTabletMode) openShopPrompt.style.display = "block";
+                playerGroup.visible = !isInvisible;
+                crosshair.style.display = "none";
             } else {
                 viewToggleBtn.textContent = "Switch to 3rd Person";
-                playerGroup.visible = false; crosshair.style.display = "block"; openShopPrompt.style.display = "none";
-                if (!isTabletMode) renderer.domElement.requestPointerLock();
+                playerGroup.visible = false;
+                crosshair.style.display = "block";
             }
         }
 
@@ -3261,7 +1256,7 @@
                 return;
             }
             if (e.code === "Space") { e.preventDefault(); triggerJump(); return; }
-            if (e.code === "KeyQ") { if (hasSuperJump && !isJumping && !isPaused && !isShopOpen) { verticalVelocity = 0.42 + superJumpLevel * 0.12; isJumping = true; } return; }
+            if (e.code === "KeyQ") { if (hasSuperJump && !isJumping && !isMenuOpen()) { verticalVelocity = 0.42 + superJumpLevel * 0.12; isJumping = true; } return; }
             if (e.code === "KeyT") { toggleInvisibility(); return; }
             if (e.code === "KeyF") { tryBreakOrInteract(); return; }
             if (e.code === "KeyW") keys.w = true;
@@ -3308,7 +1303,7 @@
 
         function animate() {
             requestAnimationFrame(animate);
-            if (!isPaused && !isShopOpen && !isOwnerOpen && !isGamemodeOpen) {
+            if (!isMenuOpen()) {
                 const gm = gamemodes[currentModeIndex];
                 let mf = (keys.w ? 1 : 0) - (keys.s ? 1 : 0);
                 let mr = (keys.d ? 1 : 0) - (keys.a ? 1 : 0);
@@ -3337,7 +1332,6 @@
 
                 if (hurtCooldown > 0) hurtCooldown--;
 
-                // Mobs + Abilities
                 for (let i = zombies.length - 1; i >= 0; i--) {
                     const z = zombies[i];
                     if (isInvisible) continue;
@@ -3356,25 +1350,20 @@
                         z.abilityCooldown = 135;
                         const aim = new THREE.Vector3(playerGroup.position.x - z.mesh.position.x, (playerGroup.position.y + 1.1) - (z.mesh.position.y + 1.2), playerGroup.position.z - z.mesh.position.z).normalize();
                         if (z.type === "zombie") {
-                            // Ability: Leap Rush
                             z.mesh.position.addScaledVector(toP, 2.2);
                         } else if (z.type === "creeper") {
-                            // Ability: Shockwave projectile ring
                             [-0.35, 0, 0.35].forEach(ang => {
                                 const d = aim.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), ang);
                                 spawnEnemyProjectile(z.mesh.position.clone().add(new THREE.Vector3(0, 1.2, 0)), d, 0.34, 1);
                             });
                         } else if (z.type === "skeleton") {
-                            // Ability: Triple Arrow Volley
                             [-0.16, 0, 0.16].forEach(ang => {
                                 const d = aim.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), ang);
                                 spawnEnemyProjectile(z.mesh.position.clone().add(new THREE.Vector3(0, 1.3, 0)), d, 0.38, 2);
                             });
                         } else if (z.type === "phantom") {
-                            // Ability: Blink Dash closer
                             z.mesh.position.addScaledVector(toP, 3.6);
                         } else if (z.type === "brute") {
-                            // Ability: Ground Slam shockwave
                             if (dist < 4.5 && !isShieldBlocking() && hurtCooldown === 0) {
                                 life -= 2; hurtCooldown = 40; updateUI();
                                 if (life <= 0) { resetToStageOne(); break; }
@@ -3394,7 +1383,6 @@
                     }
                 }
 
-                // Projectiles
                 for (let pIdx = projectiles.length - 1; pIdx >= 0; pIdx--) {
                     const pr = projectiles[pIdx];
                     pr.mesh.position.add(pr.vel);
