@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Blocky Zombie Survival</title>
+    <title>Blocky Zombie Survival — Minecraft Textures & 4-Tab Shop</title>
     <style>
         body {
             background-color: #111;
@@ -20,7 +20,7 @@
             top: 8px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(15, 20, 28, 0.85);
+            background: rgba(15, 20, 28, 0.82);
             border: 1px solid rgba(255,255,255,0.22);
             border-radius: 8px;
             padding: 6px 12px;
@@ -137,7 +137,7 @@
             border: 4px solid #556270;
             border-radius: 12px;
             padding: 18px;
-            width: 370px;
+            width: 390px;
             max-width: 92vw;
             max-height: 82vh;
             overflow-y: auto;
@@ -155,6 +155,27 @@
             font-size: 18px;
         }
         #gamemodeMenu h2 { color: #4dd0e1; }
+        .shop-category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .shop-cat-card {
+            background: #2f3847;
+            border: 2px solid #5c6b82;
+            border-radius: 8px;
+            padding: 12px 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 0;
+        }
+        .shop-cat-card:hover {
+            border-color: #ffd700;
+            background: #3b4659;
+        }
         .shop-item {
             background: #303846;
             border: 1px solid #4c576b;
@@ -268,6 +289,7 @@
 
     <div id="hud">
         Life: <span id="lifeNum">10</span> |
+        Armor: <span id="hudArmorName">None (0% Red.)</span> |
         Mode: <span id="modeNum">1. Classic Zombie</span> |
         Stage: <span id="stageNum">1</span> |
         Mobs: <span id="zombieCount">0</span> |
@@ -305,62 +327,89 @@
             Coins: <span id="tabletCoins">0</span>
         </div>
 
-        <div class="shop-item">
-            <span id="shieldShopText">Shield (Hold Shift to block & survive blasts)</span>
-            <button id="buyShieldBtn">Buy Shield (100 Coins)</button>
+        <div id="shopMainView">
+            <div class="shop-category-grid">
+                <button class="shop-cat-card" id="openBlocksCatBtn">🧱 Blocks</button>
+                <button class="shop-cat-card" id="openSwordsCatBtn">⚔️ Swords</button>
+                <button class="shop-cat-card" id="openArmorCatBtn">🛡️ Armor</button>
+                <button class="shop-cat-card" id="openAbilityCatBtn">⚡ Ability</button>
+            </div>
+
+            <div class="shop-item">
+                <span>Bow & Arrows</span>
+                <button id="buyBowBtn">Buy Bow (20 Coins)</button>
+                <button id="buyArrowsBtn">Buy 5 Arrows (5 Coins)</button>
+            </div>
+
+            <div class="shop-item">
+                <span id="soundStatusText">Sound & Calm Music: ON</span>
+                <button id="toggleSoundBtn">🔊 Turn Sound OFF</button>
+            </div>
+
+            <div class="shop-item">
+                <span>Owner Controls (PIN Required)</span>
+                <button id="ownerOnlyBtn" style="background: #b86b00;">🔐 For Owner Only</button>
+            </div>
+
+            <div class="shop-item">
+                <span id="tabletModeText">Tablet Touch Controls: OFF</span>
+                <button id="toggleTabletModeBtn">Turn Tablet Mode ON</button>
+            </div>
+
+            <div class="shop-item">
+                <span>Camera Perspective</span>
+                <button id="viewToggleBtn">Switch to 3rd Person</button>
+            </div>
         </div>
 
-        <div class="shop-item">
-            <span>Bow & Arrows</span>
-            <button id="buyBowBtn">Buy Bow (20 Coins)</button>
-            <button id="buyArrowsBtn">Buy 5 Arrows (5 Coins)</button>
+        <div id="shopBlocksPage" style="display: none;">
+            <button class="back-to-shop-btn" style="background: #374151; margin-bottom: 8px;">⬅ Back to Shop Menu</button>
+            <div class="shop-item">
+                <strong>🧱 Blocks & Doors (Place Anywhere Including Air)</strong>
+                <div id="blockShopList"></div>
+            </div>
         </div>
 
-        <div class="shop-item">
-            <span id="soundStatusText">Sound & Calm Music: ON</span>
-            <button id="toggleSoundBtn">🔊 Turn Sound OFF</button>
+        <div id="shopSwordsPage" style="display: none;">
+            <button class="back-to-shop-btn" style="background: #374151; margin-bottom: 8px;">⬅ Back to Shop Menu</button>
+            <div class="shop-item">
+                <div id="currentSwordText" style="margin-bottom: 6px; font-weight: bold;">Sword: Tier 1 Wood (Dmg: 1)</div>
+                <button id="buySwordBtn">Buy Next Sword</button>
+            </div>
+            <div class="shop-item">
+                <strong>⚔️ All Swords (1–100)</strong>
+                <div id="allSwordsList" style="max-height: 240px; overflow-y: auto; margin-top: 6px;"></div>
+            </div>
         </div>
 
-        <div class="shop-item">
-            <span>Owner Controls (PIN Required)</span>
-            <button id="ownerOnlyBtn" style="background: #b86b00;">🔐 For Owner Only</button>
+        <div id="shopArmorPage" style="display: none;">
+            <button class="back-to-shop-btn" style="background: #374151; margin-bottom: 8px;">⬅ Back to Shop Menu</button>
+            <div class="shop-item">
+                <div id="currentArmorText" style="margin-bottom: 6px; font-weight: bold;">Armor: None (0% Damage Reduction)</div>
+                <div id="armorShopList"></div>
+            </div>
+            <div class="shop-item">
+                <span id="shieldShopText">Shield (Hold Shift to block & survive blasts)</span>
+                <button id="buyShieldBtn">Buy Shield (100 Coins)</button>
+            </div>
         </div>
 
-        <div class="shop-item">
-            <span id="tabletModeText">Tablet Touch Controls: OFF</span>
-            <button id="toggleTabletModeBtn">Turn Tablet Mode ON</button>
-        </div>
-
-        <div class="shop-item">
-            <span>Camera Perspective</span>
-            <button id="viewToggleBtn">Switch to 3rd Person</button>
-        </div>
-
-        <div class="shop-item">
-            <span id="currentSwordText">Sword: Tier 1 Wood (Dmg: 1)</span>
-            <button id="buySwordBtn">Buy Next Sword</button>
-        </div>
-
-        <div class="shop-item">
-            <strong>Blocks & Doors (Place Anywhere Including Air)</strong>
-            <div id="blockShopList"></div>
-        </div>
-
-        <div class="shop-item">
-            <span id="tntText">TNT Level 1 (Radius: 6.5)</span>
-            <button id="buyTntBtn">Place TNT (50 Coins)</button>
-            <button id="upgradeTntBtn">Upgrade TNT Radius (40 Coins)</button>
-        </div>
-
-        <div class="shop-item">
-            <span id="superJumpText">Super Jump (Press Q or Jump)</span>
-            <button id="buySuperJumpBtn">Buy Super Jump (10 Coins)</button>
-            <button id="upgradeSuperJumpBtn" style="display: none;">Upgrade Super Jump (15 Coins)</button>
-        </div>
-
-        <div class="shop-item">
-            <span>Invisibility (Press T or Tap Hide)</span>
-            <button id="buyInvisibilityBtn">Buy Invisibility (20 Coins)</button>
+        <div id="shopAbilityPage" style="display: none;">
+            <button class="back-to-shop-btn" style="background: #374151; margin-bottom: 8px;">⬅ Back to Shop Menu</button>
+            <div class="shop-item">
+                <span>👻 Invisibility (Press T or Tap Hide)</span>
+                <button id="buyInvisibilityBtn">Buy Invisibility (20 Coins)</button>
+            </div>
+            <div class="shop-item">
+                <span id="tntText">TNT Level 1 (Radius: 6.5)</span>
+                <button id="buyTntBtn">Place TNT (50 Coins)</button>
+                <button id="upgradeTntBtn">Upgrade TNT Radius (40 Coins)</button>
+            </div>
+            <div class="shop-item">
+                <span id="superJumpText">Super Jump (Press Q or Jump)</span>
+                <button id="buySuperJumpBtn">Buy Super Jump (10 Coins)</button>
+                <button id="upgradeSuperJumpBtn" style="display: none;">Upgrade Super Jump (15 Coins)</button>
+            </div>
         </div>
 
         <button id="closeShopBtn" style="background: #a93226; margin-top: 10px;">Close Tablet</button>
@@ -391,6 +440,12 @@
             </div>
 
             <div class="shop-item">
+                <span>Equip Any Armor Tier:</span>
+                <select id="ownerArmorSelect"></select>
+                <button id="setOwnerArmorBtn">Equip Armor</button>
+            </div>
+
+            <div class="shop-item">
                 <span>Set Your Money (Coins):</span>
                 <input type="number" id="ownerCoinsInput" min="0" value="500">
                 <button id="setOwnerCoinsBtn">Set Coins</button>
@@ -402,6 +457,104 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
+        // --- Pixelated Minecraft Texture Generator ---
+        const textureCache = {};
+        function hexToRgb(hex) {
+            const n = parseInt(hex.replace("#", ""), 16);
+            return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+        }
+        function clampByte(v) { return Math.max(0, Math.min(255, Math.round(v))); }
+        function pseudoNoise(x, y, seed) {
+            const s = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453123;
+            return s - Math.floor(s);
+        }
+
+        function getMinecraftTexture(style, hexOrCss, seed = 1) {
+            const key = `${style}_${hexOrCss}_${seed}`;
+            if (textureCache[key]) return textureCache[key];
+
+            const size = 16;
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+
+            const baseHex = hexOrCss.startsWith("#") ? hexOrCss : "#9c6b3f";
+            const [r, g, b] = hexToRgb(baseHex);
+
+            for (let y = 0; y < size; y++) {
+                for (let x = 0; x < size; x++) {
+                    const n = pseudoNoise(x, y, seed);
+                    let shade = 0.86 + n * 0.28;
+
+                    if (style === "plank") {
+                        if (y % 4 === 0) shade *= 0.68;
+                        const row = Math.floor(y / 4);
+                        const seamX = (row * 6 + 3) % size;
+                        if (x === seamX) shade *= 0.68;
+                    } else if (style === "cobble" || style === "brick") {
+                        const isHoriz = (y % 4 === 0);
+                        const offset = Math.floor(y / 4) % 2 === 0 ? 0 : 4;
+                        const isVert = ((x + offset) % 8 === 0);
+                        if (isHoriz || isVert) shade *= 0.62;
+                    } else if (style === "grass") {
+                        if (y < 4) {
+                            // Grass top edge
+                            ctx.fillStyle = `rgb(${clampByte(92 * shade)},${clampByte(168 * shade)},${clampByte(58 * shade)})`;
+                            ctx.fillRect(x, y, 1, 1);
+                            continue;
+                        } else if (y === 4 && n > 0.45) {
+                            ctx.fillStyle = `rgb(${clampByte(92 * shade)},${clampByte(168 * shade)},${clampByte(58 * shade)})`;
+                            ctx.fillRect(x, y, 1, 1);
+                            continue;
+                        }
+                    } else if (style === "ore") {
+                        // Stone background + ore specks
+                        const stoneShade = 0.84 + pseudoNoise(x + 10, y + 10, seed) * 0.26;
+                        ctx.fillStyle = `rgb(${clampByte(122 * stoneShade)},${clampByte(122 * stoneShade)},${clampByte(122 * stoneShade)})`;
+                        ctx.fillRect(x, y, 1, 1);
+                        const isOre = (x >= 3 && x <= 6 && y >= 3 && y <= 5) ||
+                                      (x >= 9 && x <= 12 && y >= 8 && y <= 11) ||
+                                      (x === 5 && y === 12);
+                        if (isOre) {
+                            ctx.fillStyle = `rgb(${clampByte(r * shade)},${clampByte(g * shade)},${clampByte(b * shade)})`;
+                            ctx.fillRect(x, y, 1, 1);
+                        }
+                        continue;
+                    } else if (style === "glass") {
+                        const border = x === 0 || y === 0 || x === size - 1 || y === size - 1;
+                        const glint = (x === 3 && y === 3) || (x === 4 && y === 3) || (x === 3 && y === 4);
+                        if (border || glint) {
+                            ctx.fillStyle = `rgba(225, 248, 255, 0.92)`;
+                        } else {
+                            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.28)`;
+                        }
+                        ctx.fillRect(x, y, 1, 1);
+                        continue;
+                    }
+
+                    ctx.fillStyle = `rgb(${clampByte(r * shade)},${clampByte(g * shade)},${clampByte(b * shade)})`;
+                    ctx.fillRect(x, y, 1, 1);
+                }
+            }
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.magFilter = THREE.NearestFilter;
+            tex.minFilter = THREE.NearestFilter;
+            tex.needsUpdate = true;
+            textureCache[key] = tex;
+            return tex;
+        }
+
+        function mcMat(style, hex, extra = {}) {
+            const map = getMinecraftTexture(style, hex, extra.seed || 1);
+            return new THREE.MeshStandardMaterial(Object.assign({
+                map,
+                roughness: extra.roughness ?? 0.85,
+                metalness: extra.metalness ?? 0.05
+            }, extra));
+        }
+
         // --- Audio ---
         let audioCtx = null, soundEnabled = true, musicInterval = null, musicNoteIndex = 0;
         const calmNotes = [261.63, 329.63, 392.00, 493.88, 440.00, 329.63, 392.00, 293.66];
@@ -433,14 +586,8 @@
             playTone(calmNotes[musicNoteIndex % calmNotes.length], null, "sine", 2.0, 0.03);
             musicNoteIndex++;
         }
-        function startCalmMusic() {
-            if (musicInterval) return;
-            playCalmNote();
-            musicInterval = setInterval(playCalmNote, 1800);
-        }
-        function stopCalmMusic() {
-            if (musicInterval) { clearInterval(musicInterval); musicInterval = null; }
-        }
+        function startCalmMusic() { playCalmNote(); musicInterval = setInterval(playCalmNote, 1800); }
+        function stopCalmMusic() { if (musicInterval) { clearInterval(musicInterval); musicInterval = null; } }
         const playMoveSound = () => playTone(120 + Math.random() * 20, 55, "triangle", 0.08, 0.06);
         const playBreakBlockSound = () => playTone(170, 65, "square", 0.14, 0.1);
         const playZombieKillSound = () => playTone(240, 75, "sawtooth", 0.22, 0.11);
@@ -470,15 +617,20 @@
 
         const ARENA_SIZE = 120;
         const ARENA_HALF = ARENA_SIZE / 2 - 2;
+        const arenaTex = getMinecraftTexture("noise", "#688c48", 9);
+        arenaTex.repeat.set(30, 30);
+        arenaTex.wrapS = THREE.RepeatWrapping;
+        arenaTex.wrapT = THREE.RepeatWrapping;
         const arena = new THREE.Mesh(
             new THREE.BoxGeometry(ARENA_SIZE, 1, ARENA_SIZE),
-            new THREE.MeshStandardMaterial({ color: 0x5c6f52 })
+            new THREE.MeshStandardMaterial({ map: arenaTex })
         );
         arena.position.set(0, -0.5, 0);
         scene.add(arena);
 
         const decorGroup = new THREE.Group();
-        const pillarMat = new THREE.MeshStandardMaterial({ color: 0x7a7f87 });
+        const pillarMat = mcMat("cobble", "#7a7f87", { seed: 4 });
+        const capMat = mcMat("plank", "#9aa0a6", { seed: 5 });
         const pillarSpots = [
             [-28, -28], [28, -28], [-28, 28], [28, 28],
             [-45, 0], [45, 0], [0, -45], [0, 45]
@@ -486,40 +638,72 @@
         pillarSpots.forEach(([px, pz]) => {
             const p = new THREE.Mesh(new THREE.BoxGeometry(2.4, 5, 2.4), pillarMat);
             p.position.set(px, 2.5, pz);
-            const cap = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.6, 3.0), new THREE.MeshStandardMaterial({ color: 0x9aa0a6 }));
+            const cap = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.6, 3.0), capMat);
             cap.position.set(px, 5.3, pz);
             decorGroup.add(p, cap);
         });
         scene.add(decorGroup);
 
+        // --- 5 Armor Tiers ---
+        const armorTiers = [
+            { level: 0, name: "None", reduction: 0, cost: 0, color: 0x6b7280 },
+            { level: 1, name: "Leather Armor", reduction: 0.15, cost: 25, color: 0x9c5a2b },
+            { level: 2, name: "Chainmail Armor", reduction: 0.30, cost: 60, color: 0x9ca3af },
+            { level: 3, name: "Iron Armor", reduction: 0.45, cost: 120, color: 0xd8d8d8 },
+            { level: 4, name: "Gold Armor", reduction: 0.60, cost: 200, color: 0xffd700 },
+            { level: 5, name: "Diamond Armor", reduction: 0.75, cost: 350, color: 0x22d3ee }
+        ];
+        let armorLevel = 0;
+
+        function applyDamageToPlayer(rawAmount) {
+            if (isInvisible || isShieldBlocking()) return;
+            const red = armorTiers[armorLevel]?.reduction || 0;
+            const reduced = rawAmount * (1 - red);
+            const finalDmg = Math.max(0.5, Math.round(reduced * 10) / 10);
+            life -= finalDmg;
+            if (life <= 0) {
+                life = 0;
+                resetToStageOne();
+            }
+        }
+
         // --- Player Mesh ---
         const playerGroup = new THREE.Group();
-        const head = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.62, 0.62), new THREE.MeshStandardMaterial({ color: 0xd8a078 }));
+        const head = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.62, 0.62), mcMat("noise", "#d8a078", { seed: 2 }));
         head.position.y = 1.72;
-        const visor = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.16, 0.65), new THREE.MeshStandardMaterial({ color: 0x2563eb }));
+        const visor = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.16, 0.65), mcMat("noise", "#2563eb", { seed: 3 }));
         visor.position.set(0, 1.92, 0);
-        const body = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.82, 0.34), new THREE.MeshStandardMaterial({ color: 0x0f766e }));
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.82, 0.34), mcMat("noise", "#0f766e", { seed: 6 }));
         body.position.y = 1.1;
-        const belt = new THREE.Mesh(new THREE.BoxGeometry(0.67, 0.14, 0.37), new THREE.MeshStandardMaterial({ color: 0x451a03 }));
+        const belt = new THREE.Mesh(new THREE.BoxGeometry(0.67, 0.14, 0.37), mcMat("noise", "#451a03", { seed: 7 }));
         belt.position.y = 0.74;
-        const legMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a });
-        const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.8, 0.32), legMat);
-        leftLeg.position.set(-0.16, 0.4, 0);
+        const legMat = mcMat("noise", "#1e3a8a", { seed: 8 });
+        const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.8, 0.32), legMat);   leftLeg.position.set(-0.16, 0.4, 0);
         const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.8, 0.32), legMat);
         rightLeg.position.set(0.16, 0.4, 0);
 
+        const armorOverlayMat = new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            transparent: true,
+            opacity: 0.45,
+            roughness: 0.4
+        });
+        const armorChestMesh = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.88, 0.4), armorOverlayMat);
+        armorChestMesh.position.y = 1.1;
+        armorChestMesh.visible = false;
+
         const swordPivot = new THREE.Group();
         swordPivot.position.set(0.42, 1.15, 0.25);
-        const hilt = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.08, 0.12), new THREE.MeshStandardMaterial({ color: 0xfacc15 }));
-        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.95, 0.11), new THREE.MeshStandardMaterial({ color: 0x8b5a2b }));
+        const hilt = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.08, 0.12), mcMat("noise", "#facc15", { seed: 11 }));
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.95, 0.11), mcMat("noise", "#8b5a2b", { seed: 12 }));
         blade.position.y = 0.5;
         swordPivot.add(hilt, blade);
         swordPivot.rotation.x = 0.45;
-        playerGroup.add(head, visor, body, belt, leftLeg, rightLeg, swordPivot);
+        playerGroup.add(head, visor, body, belt, leftLeg, rightLeg, armorChestMesh, swordPivot);
 
         const shieldMesh = new THREE.Mesh(
             new THREE.BoxGeometry(0.68, 0.92, 0.14),
-            new THREE.MeshStandardMaterial({ color: 0x3b82f6 })
+            mcMat("plank", "#3b82f6", { seed: 13 })
         );
         shieldMesh.position.set(-0.4, 1.12, 0.36);
         shieldMesh.visible = false;
@@ -594,20 +778,20 @@
 
         // --- Blocks & Inventory ---
         const blockCatalog = [
-            { id: "wood", name: "Wood", color: "#9c6b3f", hex: 0x9c6b3f, cost: 5, kind: "block" },
-            { id: "glass", name: "Glass", color: "#9be7ff", hex: 0x9be7ff, cost: 8, kind: "glass" },
-            { id: "door", name: "Door", color: "#b5763a", hex: 0xb5763a, cost: 12, kind: "door" },
-            { id: "bow", name: "Bow", color: "#c27d38", hex: 0xc27d38, cost: 20, kind: "bow" },
-            { id: "arrows", name: "Arrows", color: "#e5e7eb", hex: 0xe5e7eb, cost: 5, kind: "arrows" },
-            { id: "stone", name: "Stone", color: "#858585", hex: 0x858585, cost: 6, kind: "block" },
-            { id: "cobble", name: "Cobble", color: "#696969", hex: 0x696969, cost: 6, kind: "block" },
-            { id: "brick", name: "Brick", color: "#b84a39", hex: 0xb84a39, cost: 8, kind: "block" },
-            { id: "glowstone", name: "Glow", color: "#ffd859", hex: 0xffd859, cost: 12, kind: "glow" },
-            { id: "sand", name: "Sand", color: "#e6cf8a", hex: 0xe6cf8a, cost: 5, kind: "block" },
-            { id: "snow", name: "Snow", color: "#f2f8ff", hex: 0xf2f8ff, cost: 5, kind: "block" },
-            { id: "ice", name: "Ice", color: "#7fd8ff", hex: 0x7fd8ff, cost: 7, kind: "ice" },
-            { id: "gold", name: "Gold", color: "#ffd700", hex: 0xffd700, cost: 20, kind: "block" },
-            { id: "diamond", name: "Diamond", color: "#00ffff", hex: 0x00ffff, cost: 30, kind: "block" }
+            { id: "wood", name: "Wood", color: "#9c6b3f", hex: 0x9c6b3f, style: "plank", cost: 5, kind: "block" },
+            { id: "glass", name: "Glass", color: "#9be7ff", hex: 0x9be7ff, style: "glass", cost: 8, kind: "glass" },
+            { id: "door", name: "Door", color: "#b5763a", hex: 0xb5763a, style: "plank", cost: 12, kind: "door" },
+            { id: "bow", name: "Bow", color: "#c27d38", hex: 0xc27d38, style: "plank", cost: 20, kind: "bow" },
+            { id: "arrows", name: "Arrows", color: "#e5e7eb", hex: 0xe5e7eb, style: "noise", cost: 5, kind: "arrows" },
+            { id: "stone", name: "Stone", color: "#858585", hex: 0x858585, style: "noise", cost: 6, kind: "block" },
+            { id: "cobble", name: "Cobble", color: "#696969", hex: 0x696969, style: "cobble", cost: 6, kind: "block" },
+            { id: "brick", name: "Brick", color: "#b84a39", hex: 0xb84a39, style: "brick", cost: 8, kind: "block" },
+            { id: "glowstone", name: "Glow", color: "#ffd859", hex: 0xffd859, style: "noise", cost: 12, kind: "glow" },
+            { id: "sand", name: "Sand", color: "#e6cf8a", hex: 0xe6cf8a, style: "noise", cost: 5, kind: "block" },
+            { id: "snow", name: "Snow", color: "#f2f8ff", hex: 0xf2f8ff, style: "noise", cost: 5, kind: "block" },
+            { id: "ice", name: "Ice", color: "#7fd8ff", hex: 0x7fd8ff, style: "glass", cost: 7, kind: "ice" },
+            { id: "gold", name: "Gold", color: "#ffd700", hex: 0xffd700, style: "ore", cost: 20, kind: "block" },
+            { id: "diamond", name: "Diamond", color: "#00ffff", hex: 0x00ffff, style: "ore", cost: 30, kind: "block" }
         ];
 
         const inventory = {};
@@ -628,6 +812,7 @@
 
         // DOM refs
         const lifeNumEl = document.getElementById("lifeNum");
+        const hudArmorNameEl = document.getElementById("hudArmorName");
         const modeNumEl = document.getElementById("modeNum");
         const stageNumEl = document.getElementById("stageNum");
         const zombieCountEl = document.getElementById("zombieCount");
@@ -638,6 +823,9 @@
         const tabletCoinsEl = document.getElementById("tabletCoins");
         const hotbarEl = document.getElementById("hotbar");
         const blockShopListEl = document.getElementById("blockShopList");
+        const allSwordsListEl = document.getElementById("allSwordsList");
+        const armorShopListEl = document.getElementById("armorShopList");
+        const currentArmorTextEl = document.getElementById("currentArmorText");
         const gamemodeListEl = document.getElementById("gamemodeList");
         const currentSwordText = document.getElementById("currentSwordText");
         const buySwordBtn = document.getElementById("buySwordBtn");
@@ -649,6 +837,12 @@
         const tabletControls = document.getElementById("tabletControls");
         const gamemodeMenu = document.getElementById("gamemodeMenu");
         const tabletShop = document.getElementById("tabletShop");
+        const shopMainView = document.getElementById("shopMainView");
+        const shopBlocksPage = document.getElementById("shopBlocksPage");
+        const shopSwordsPage = document.getElementById("shopSwordsPage");
+        const shopArmorPage = document.getElementById("shopArmorPage");
+        const shopAbilityPage = document.getElementById("shopAbilityPage");
+        const openShopPrompt = document.getElementById("openShopPrompt");
         const crosshair = document.getElementById("crosshair");
         const ownerModal = document.getElementById("ownerModal");
         const ownerPinBox = document.getElementById("ownerPinBox");
@@ -658,6 +852,7 @@
         const ownerBlockSelect = document.getElementById("ownerBlockSelect");
         const ownerBlockCountInput = document.getElementById("ownerBlockCountInput");
         const ownerSwordSelect = document.getElementById("ownerSwordSelect");
+        const ownerArmorSelect = document.getElementById("ownerArmorSelect");
         const ownerCoinsInput = document.getElementById("ownerCoinsInput");
 
         swords.forEach(s => {
@@ -665,6 +860,13 @@
             opt.value = s.tier;
             opt.textContent = `${s.name} (Dmg: ${s.dmg})`;
             ownerSwordSelect.appendChild(opt);
+        });
+
+        armorTiers.forEach(a => {
+            const opt = document.createElement("option");
+            opt.value = a.level;
+            opt.textContent = `${a.name} (${Math.round(a.reduction * 100)}% Reduction)`;
+            ownerArmorSelect.appendChild(opt);
         });
 
         blockCatalog.filter(b => b.kind !== "bow" && b.kind !== "arrows").forEach(b => {
@@ -679,6 +881,14 @@
                 const b = blockCatalog.find(x => x.id === opt.value);
                 if (b) opt.textContent = `${b.name} (Count: ${inventory[b.id] || 0})`;
             });
+        }
+
+        function showShopSubpage(pageId) {
+            shopMainView.style.display = pageId === "main" ? "block" : "none";
+            shopBlocksPage.style.display = pageId === "blocks" ? "block" : "none";
+            shopSwordsPage.style.display = pageId === "swords" ? "block" : "none";
+            shopArmorPage.style.display = pageId === "armor" ? "block" : "none";
+            shopAbilityPage.style.display = pageId === "ability" ? "block" : "none";
         }
 
         const isShieldBlocking = () => hasShield && (holdingShift || touchShieldActive);
@@ -709,6 +919,36 @@
                     blockShopListEl.appendChild(btn);
                 }
             });
+
+            allSwordsListEl.innerHTML = "";
+            swords.forEach(s => {
+                if (s.tier === 1) return;
+                const btn = document.createElement("button");
+                btn.id = `buySwordRow_${s.tier}`;
+                btn.addEventListener("click", () => {
+                    if (swordLevel < s.tier && coins >= s.cost) {
+                        coins -= s.cost;
+                        swordLevel = s.tier;
+                        syncSwordUI();
+                        updateUI();
+                    }
+                });
+                allSwordsListEl.appendChild(btn);
+            });
+
+            armorShopListEl.innerHTML = "";
+            armorTiers.slice(1).forEach(a => {
+                const btn = document.createElement("button");
+                btn.id = `buyArmorRow_${a.level}`;
+                btn.addEventListener("click", () => {
+                    if (armorLevel < a.level && coins >= a.cost) {
+                        coins -= a.cost;
+                        armorLevel = a.level;
+                        updateUI();
+                    }
+                });
+                armorShopListEl.appendChild(btn);
+            });
         }
 
         function buildGamemodeList() {
@@ -724,6 +964,34 @@
 
         const getTntRadius = () => 6.5 + (tntLevel - 1) * 2.5;
 
+        function syncArmorUI() {
+            const cur = armorTiers[armorLevel] || armorTiers[0];
+            const pct = Math.round(cur.reduction * 100);
+            hudArmorNameEl.textContent = `${cur.name} (${pct}% Red.)`;
+            currentArmorTextEl.textContent = `Armor: ${cur.name} (${pct}% Damage Reduction)`;
+            ownerArmorSelect.value = armorLevel;
+
+            if (armorLevel > 0) {
+                armorChestMesh.visible = true;
+                armorOverlayMat.color.setHex(cur.color);
+            } else {
+                armorChestMesh.visible = false;
+            }
+
+            armorTiers.slice(1).forEach(a => {
+                const btn = document.getElementById(`buyArmorRow_${a.level}`);
+                if (!btn) return;
+                const aPct = Math.round(a.reduction * 100);
+                if (armorLevel >= a.level) {
+                    btn.textContent = `${a.name} (${aPct}% Red.) — Unlocked`;
+                    btn.disabled = true;
+                } else {
+                    btn.textContent = `Buy ${a.name} — ${aPct}% Red. (${a.cost} Coins)`;
+                    btn.disabled = false;
+                }
+            });
+        }
+
         function syncSwordUI() {
             const cur = swords[swordLevel - 1];
             currentSwordText.textContent = `Sword: ${cur.name} (Dmg: ${cur.dmg})`;
@@ -732,17 +1000,30 @@
             ownerSwordSelect.value = swordLevel;
             if (swordLevel < swords.length) {
                 const nxt = swords[swordLevel];
-                buySwordBtn.textContent = `Buy ${nxt.name} (${nxt.cost} Coins)`;
+                buySwordBtn.textContent = `Buy Next: ${nxt.name} (${nxt.cost} Coins)`;
                 buySwordBtn.disabled = false;
             } else {
                 buySwordBtn.textContent = "All 100 Swords Unlocked!";
                 buySwordBtn.disabled = true;
             }
+
+            swords.forEach(s => {
+                if (s.tier === 1) return;
+                const btn = document.getElementById(`buySwordRow_${s.tier}`);
+                if (!btn) return;
+                if (swordLevel >= s.tier) {
+                    btn.textContent = `${s.name} (Dmg: ${s.dmg}) — Owned`;
+                    btn.disabled = true;
+                } else {
+                    btn.textContent = `${s.name} (Dmg: ${s.dmg}) — ${s.cost} Coins`;
+                    btn.disabled = false;
+                }
+            });
         }
 
         function updateUI() {
             const gm = gamemodes[currentModeIndex];
-            lifeNumEl.textContent = life;
+            lifeNumEl.textContent = Math.ceil(life);
             modeNumEl.textContent = gm.name;
             stageNumEl.textContent = stage;
             zombieCountEl.textContent = zombies.length;
@@ -761,13 +1042,14 @@
                 const cntEl = document.getElementById(`count_${item.id}`);
                 if (cntEl) cntEl.textContent = inventory[item.id];
             });
+            syncArmorUI();
             refreshOwnerBlockDropdown();
         }
 
         function createMobMesh(type) {
             const g = new THREE.Group();
             if (type === "creeper") {
-                const mat = new THREE.MeshStandardMaterial({ color: 0x2e8b37 });
+                const mat = mcMat("noise", "#2e8b37", { seed: 21 });
                 const headM = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.6), mat); headM.position.y = 1.65;
                 const bodyM = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.85, 0.35), mat); bodyM.position.y = 0.95;
                 g.add(headM, bodyM);
@@ -777,36 +1059,36 @@
                     g.add(leg);
                 });
             } else if (type === "skeleton") {
-                const bMat = new THREE.MeshStandardMaterial({ color: 0xe5e7eb });
+                const bMat = mcMat("noise", "#e5e7eb", { seed: 22 });
                 const headM = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.58, 0.58), bMat); headM.position.y = 1.7;
                 const bodyM = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.78, 0.28), bMat); bodyM.position.y = 1.1;
                 const arm = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.65, 0.18), bMat); arm.position.set(0.36, 1.25, 0.25); arm.rotation.x = Math.PI / 2.2;
-                const bowM = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.75, 0.22), new THREE.MeshStandardMaterial({ color: 0x8b5a2b })); bowM.position.set(0.36, 1.25, 0.5);
+                const bowM = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.75, 0.22), mcMat("plank", "#8b5a2b", { seed: 23 })); bowM.position.set(0.36, 1.25, 0.5);
                 const legL = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.78, 0.22), bMat); legL.position.set(-0.14, 0.4, 0);
                 const legR = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.78, 0.22), bMat); legR.position.set(0.14, 0.4, 0);
                 g.add(headM, bodyM, arm, bowM, legL, legR);
             } else if (type === "phantom") {
-                const pMat = new THREE.MeshStandardMaterial({ color: 0x6366f1, emissive: 0x312e81, emissiveIntensity: 0.4 });
+                const pMat = mcMat("noise", "#6366f1", { seed: 24, emissive: new THREE.Color(0x312e81), emissiveIntensity: 0.4 });
                 const core = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.5, 0.8), pMat); core.position.y = 1.4;
                 const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.14, 0.5), pMat); wingL.position.set(-0.72, 1.45, 0);
                 const wingR = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.14, 0.5), pMat); wingR.position.set(0.72, 1.45, 0);
                 g.add(core, wingL, wingR);
             } else if (type === "brute") {
-                const brMat = new THREE.MeshStandardMaterial({ color: 0x7f1d1d });
-                const armorMat = new THREE.MeshStandardMaterial({ color: 0x9ca3af });
+                const brMat = mcMat("noise", "#7f1d1d", { seed: 25 });
+                const armorMat = mcMat("cobble", "#9ca3af", { seed: 26 });
                 const headM = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.78, 0.78), brMat); headM.position.y = 2.15;
                 const bodyM = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.15, 0.55), armorMat); bodyM.position.y = 1.25;
                 const legL = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.7, 0.4), brMat); legL.position.set(-0.28, 0.35, 0);
                 const legR = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.7, 0.4), brMat); legR.position.set(0.28, 0.35, 0);
                 g.add(headM, bodyM, legL, legR);
             } else {
-                const zMat = new THREE.MeshStandardMaterial({ color: 0x4c9a2a });
-                const shirt = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.8, 0.3), new THREE.MeshStandardMaterial({ color: 0x2b6cb0 })); shirt.position.y = 1.1;
+                const zMat = mcMat("noise", "#4c9a2a", { seed: 27 });
+                const shirt = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.8, 0.3), mcMat("noise", "#2b6cb0", { seed: 28 })); shirt.position.y = 1.1;
                 const headM = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.6), zMat); headM.position.y = 1.7;
                 const armL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.7, 0.22), zMat); armL.position.set(-0.42, 1.25, 0.25); armL.rotation.x = Math.PI / 2.2;
                 const armR = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.7, 0.22), zMat); armR.position.set(0.42, 1.25, 0.25); armR.rotation.x = Math.PI / 2.2;
-                const legL = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), new THREE.MeshStandardMaterial({ color: 0x2d3748 })); legL.position.set(-0.15, 0.4, 0);
-                const legR = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), new THREE.MeshStandardMaterial({ color: 0x2d3748 })); legR.position.set(0.15, 0.4, 0);
+                const legL = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), mcMat("noise", "#2d3748", { seed: 29 })); legL.position.set(-0.15, 0.4, 0);
+                const legR = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.8, 0.3), mcMat("noise", "#2d3748", { seed: 29 })); legR.position.set(0.15, 0.4, 0);
                 g.add(headM, shirt, armL, armR, legL, legR);
             }
             return g;
@@ -872,25 +1154,23 @@
         function createItemMesh(item) {
             if (item.kind === "door") {
                 const dg = new THREE.Group();
-                const panel = new THREE.Mesh(new THREE.BoxGeometry(0.92, 1.92, 0.16), new THREE.MeshStandardMaterial({ color: item.hex }));
+                const panel = new THREE.Mesh(new THREE.BoxGeometry(0.92, 1.92, 0.16), mcMat("plank", item.color, { seed: 31 }));
                 panel.position.y = 0.45;
-                const knob = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.24), new THREE.MeshStandardMaterial({ color: 0xffd700 }));
+                const knob = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.24), mcMat("noise", "#ffd700", { seed: 32 }));
                 knob.position.set(0.32, 0.45, 0);
                 dg.add(panel, knob);
                 return dg;
             }
             const geo = new THREE.BoxGeometry(1, 1, 1);
             if (item.kind === "glass") {
-                const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
-                    color: item.hex, transparent: true, opacity: 0.35, roughness: 0.1, depthWrite: false
+                return new THREE.Mesh(geo, mcMat("glass", item.color, {
+                    seed: 33, transparent: true, opacity: 0.45, roughness: 0.1, depthWrite: false
                 }));
-                m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0xdff6ff, transparent: true, opacity: 0.85 })));
-                return m;
             }
-            const matParams = { color: item.hex };
-            if (item.kind === "ice") { matParams.transparent = true; matParams.opacity = 0.68; }
+            const matParams = { seed: 34 };
+            if (item.kind === "ice") { matParams.transparent = true; matParams.opacity = 0.72; }
             if (item.kind === "glow") { matParams.emissive = new THREE.Color(item.hex); matParams.emissiveIntensity = 0.35; }
-            return new THREE.Mesh(geo, new THREE.MeshStandardMaterial(matParams));
+            return new THREE.Mesh(geo, mcMat(item.style || "noise", item.color, matParams));
         }
 
         function placeSelectedItem() {
@@ -933,7 +1213,7 @@
             inventory.arrows--;
             playBowSound();
             const dir = getAimDirection();
-            const arrowMesh = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.8), new THREE.MeshStandardMaterial({ color: 0xfacc15 }));
+            const arrowMesh = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.8), mcMat("noise", "#facc15", { seed: 35 }));
             arrowMesh.position.set(playerGroup.position.x + dir.x * 0.9, playerGroup.position.y + 1.5 + dir.y * 0.9, playerGroup.position.z + dir.z * 0.9);
             arrowMesh.lookAt(arrowMesh.position.clone().add(dir));
             scene.add(arrowMesh);
@@ -970,9 +1250,8 @@
             scene.remove(mob.mesh);
             zombies.splice(mobIndex, 1);
             playTntExplosionSound();
-            if (playerGroup.position.distanceTo(blastPos) <= 4.6 && !isInvisible && !isShieldBlocking()) {
-                life -= 4;
-                if (life <= 0) { resetToStageOne(); return; }
+            if (playerGroup.position.distanceTo(blastPos) <= 4.6) {
+                applyDamageToPlayer(4);
             }
             updateUI();
             checkStageClear();
@@ -982,7 +1261,7 @@
             if (coins < 50 || isMenuOpen()) return;
             coins -= 50; updateUI(); playTntFuseSound();
             const pos = getTargetBlockSpot();
-            const tntMesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0xd92626 }));
+            const tntMesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mcMat("brick", "#d92626", { seed: 36 }));
             tntMesh.position.copy(pos);
             scene.add(tntMesh); tntBlocks.push(tntMesh);
 
@@ -1043,11 +1322,20 @@
             closeAllMenus(); spawnStage();
         }
         function openTabletShop() {
-            closeAllMenus(); isShopOpen = true; tabletShop.style.display = "block";
+            closeAllMenus(); isShopOpen = true; showShopSubpage("main");
+            tabletShop.style.display = "block";
             tabletControls.style.display = "none";
             if (document.pointerLockElement) document.exitPointerLock();
             updateUI();
         }
+
+        document.getElementById("openBlocksCatBtn").addEventListener("click", () => showShopSubpage("blocks"));
+        document.getElementById("openSwordsCatBtn").addEventListener("click", () => showShopSubpage("swords"));
+        document.getElementById("openArmorCatBtn").addEventListener("click", () => showShopSubpage("armor"));
+        document.getElementById("openAbilityCatBtn").addEventListener("click", () => showShopSubpage("ability"));
+        document.querySelectorAll(".back-to-shop-btn").forEach(btn => {
+            btn.addEventListener("click", () => showShopSubpage("main"));
+        });
 
         document.getElementById("gamemodeToggleBtn").addEventListener("click", () => isGamemodeOpen ? closeAllMenus() : openGamemodeMenu());
         document.getElementById("closeGamemodeBtn").addEventListener("click", closeAllMenus);
@@ -1108,7 +1396,7 @@
 
         document.getElementById("ownerOnlyBtn").addEventListener("click", () => {
             isOwnerOpen = true; ownerPinInput.value = ""; pinError.style.display = "none";
-            ownerCoinsInput.value = coins; ownerSwordSelect.value = swordLevel;
+            ownerCoinsInput.value = coins; ownerSwordSelect.value = swordLevel; ownerArmorSelect.value = armorLevel;
             ownerModal.style.display = "block";
         });
         document.getElementById("submitPinBtn").addEventListener("click", () => {
@@ -1126,6 +1414,10 @@
         document.getElementById("setOwnerSwordBtn").addEventListener("click", () => {
             const lvl = parseInt(ownerSwordSelect.value, 10);
             if (lvl >= 1 && lvl <= swords.length) { swordLevel = lvl; syncSwordUI(); updateUI(); }
+        });
+        document.getElementById("setOwnerArmorBtn").addEventListener("click", () => {
+            const lvl = parseInt(ownerArmorSelect.value, 10);
+            if (lvl >= 0 && lvl < armorTiers.length) { armorLevel = lvl; updateUI(); }
         });
         document.getElementById("setOwnerCoinsBtn").addEventListener("click", () => {
             const v = parseInt(ownerCoinsInput.value, 10);
@@ -1294,7 +1586,7 @@
         }
 
         function spawnEnemyProjectile(originPos, dirVec, speedVal, dmgVal) {
-            const arrow = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.75), new THREE.MeshStandardMaterial({ color: 0xf43f5e }));
+            const arrow = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.75), mcMat("noise", "#f43f5e", { seed: 37 }));
             arrow.position.copy(originPos);
             arrow.lookAt(originPos.clone().add(dirVec));
             scene.add(arrow);
@@ -1364,9 +1656,8 @@
                         } else if (z.type === "phantom") {
                             z.mesh.position.addScaledVector(toP, 3.6);
                         } else if (z.type === "brute") {
-                            if (dist < 4.5 && !isShieldBlocking() && hurtCooldown === 0) {
-                                life -= 2; hurtCooldown = 40; updateUI();
-                                if (life <= 0) { resetToStageOne(); break; }
+                            if (dist < 4.5 && hurtCooldown === 0) {
+                                applyDamageToPlayer(2); hurtCooldown = 40; updateUI();
                             }
                         }
                     }
@@ -1376,10 +1667,7 @@
                         continue;
                     }
                     if (dist < 1.35 && Math.abs(playerGroup.position.y - z.mesh.position.y) < 1.3 && hurtCooldown === 0) {
-                        if (!isShieldBlocking()) {
-                            life--; hurtCooldown = 45; updateUI();
-                            if (life <= 0) { resetToStageOne(); break; }
-                        }
+                        applyDamageToPlayer(1); hurtCooldown = 45; updateUI();
                     }
                 }
 
@@ -1401,9 +1689,8 @@
                     } else if (!removeProj && !pr.fromPlayer && !isInvisible) {
                         if (pr.mesh.position.distanceTo(new THREE.Vector3(playerGroup.position.x, playerGroup.position.y + 1.1, playerGroup.position.z)) < 0.95) {
                             removeProj = true;
-                            if (!isShieldBlocking() && hurtCooldown === 0) {
-                                life -= pr.dmg; hurtCooldown = 35; updateUI();
-                                if (life <= 0) { resetToStageOne(); break; }
+                            if (hurtCooldown === 0) {
+                                applyDamageToPlayer(pr.dmg); hurtCooldown = 35; updateUI();
                             }
                         }
                     }
@@ -1431,6 +1718,7 @@
         buildHotbarAndShop();
         buildGamemodeList();
         syncSwordUI();
+        syncArmorUI();
         updateUI();
         spawnStage();
         animate();
